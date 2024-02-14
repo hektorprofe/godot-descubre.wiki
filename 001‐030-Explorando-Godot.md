@@ -1,36 +1,36 @@
-1. **Abrir Godot por Primera Vez**
+01. **Abrir Godot por Primera Vez**
 
 Observar y describir lo que ven en la pantalla.
 
-2. **Crear un Nuevo Proyecto**
+02. **Crear un Nuevo Proyecto**
 
 Aprender a nombrarlo y seleccionar un directorio.
 
-3. **Navegación Básica por el Editor**
+03. **Navegación Básica por el Editor**
 
 Identificar las áreas principales (Viewport, Scene Tree, Inspector).
 
-4. **Añadir un Nodo 2D al Proyecto**
+04. **Añadir un Nodo 2D al Proyecto**
 
 Arrastrar y soltar un Nodo 2D en la escena.
 
-5. **Mover el Nodo 2D**
+05. **Mover el Nodo 2D**
 
 Usar el mouse para mover el nodo por la pantalla.
 
-6. **Cambiar el Color de Fondo**
+06. **Cambiar el Color de Fondo**
 
 Modificar el color de fondo de la escena.
 
-7. **Guardar y Cargar Proyectos**
+07. **Guardar y Cargar Proyectos**
 
 Practicar guardando su escena y volviéndola a abrir.
 
-8. **Añadir un Sprite Nodo**
+08. **Añadir un Sprite Nodo**
 
 Aprender a añadir un nodo Sprite y asignarle una imagen (puede ser una imagen predeterminada de Godot).
 
-9. **Escala y Rotación**
+09. **Escala y Rotación**
 
 Experimentar con escalar y rotar el Sprite usando el mouse.
 
