@@ -24,7 +24,7 @@
 1. Cambio de Escenas: Crear dos escenas y aprender a cambiar entre ellas con un clic.
 1. Animación Simple: Usar AnimationPlayer para hacer una animación simple (como un Sprite que parpadea).
 
-# GDScript y Lógica (Ejercicios 21-30)
+# GDScript y Lógica (21-30)
 
 1. Variables Simples: Crear variables para almacenar puntuaciones o contadores.
 1. Funciones Sencillas: Escribir una función que resetee el contador a 0.
