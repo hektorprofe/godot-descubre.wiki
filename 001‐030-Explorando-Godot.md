@@ -1,4 +1,4 @@
-1. **Abrir Godot por Primera Vez**
+* **Abrir Godot por Primera Vez**
 
 Observar y describir lo que ven en la pantalla.
 
