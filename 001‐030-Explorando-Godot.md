@@ -1,5 +1,6 @@
 1. **Abrir Godot por Primera Vez**
 Observar y describir lo que ven en la pantalla.
+
 2. ** Crear un Nuevo Proyecto**: Aprender a nombrarlo y seleccionar un directorio.
 3. ** Navegación Básica por el Editor**: Identificar las áreas principales (Viewport, Scene Tree, Inspector).
 1. **Añadir un Nodo 2D al Proyecto**: Arrastrar y soltar un Nodo 2D en la escena.
