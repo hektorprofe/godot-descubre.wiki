@@ -11,7 +11,7 @@
 1. Escala y Rotación: Experimentar con escalar y rotar el Sprite usando el mouse.
 1. Introducción a GDScript: Escribir un script simple que imprima "¡Hola, Godot!" en la consola.
 
-# Primeros Pasos con Interactividad (11-20)
+# Primeros Pasos (11-20)
 
 1. Movimiento Básico: Crear un script que mueva un Sprite de izquierda a derecha continuamente.
 1. Interacción con el Teclado: Cambiar la dirección del movimiento con las flechas del teclado.
