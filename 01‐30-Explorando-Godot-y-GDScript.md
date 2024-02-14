@@ -1,4 +1,4 @@
-## Exploración Inicial (Ejercicios 1-10)
+# Exploración Inicial (Ejercicios 1-10)
 
 1. Abrir Godot por Primera Vez: Observar y describir lo que ven en la pantalla.
 1. Crear un Nuevo Proyecto: Aprender a nombrarlo y seleccionar un directorio.
@@ -11,6 +11,8 @@
 1. Escala y Rotación: Experimentar con escalar y rotar el Sprite usando el mouse.
 1. Introducción a GDScript: Escribir un script simple que imprima "¡Hola, Godot!" en la consola.
 
+# Primeros Pasos con Interactividad (Ejercicios 11-20)
+
 1. Movimiento Básico: Crear un script que mueva un Sprite de izquierda a derecha continuamente.
 1. Interacción con el Teclado: Cambiar la dirección del movimiento con las flechas del teclado.
 1. Usar Timers: Hacer que un Sprite aparezca y desaparezca cada segundo.
@@ -21,6 +23,8 @@
 1. Colisiones Básicas: Hacer que un Sprite 'rebote' al llegar al borde de la pantalla.
 1. Cambio de Escenas: Crear dos escenas y aprender a cambiar entre ellas con un clic.
 1. Animación Simple: Usar AnimationPlayer para hacer una animación simple (como un Sprite que parpadea).
+
+# 3. Introducción a Conceptos Básicos de GDScript y Lógica (Ejercicios 21-30)
 
 1. Variables Simples: Crear variables para almacenar puntuaciones o contadores.
 1. Funciones Sencillas: Escribir una función que resetee el contador a 0.
