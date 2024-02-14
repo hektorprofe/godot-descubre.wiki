@@ -1,3 +1,5 @@
+## Exploración Inicial (Ejercicios 1-10)
+
 1. Abrir Godot por Primera Vez: Observar y describir lo que ven en la pantalla.
 1. Crear un Nuevo Proyecto: Aprender a nombrarlo y seleccionar un directorio.
 1. Navegación Básica por el Editor: Identificar las áreas principales (Viewport, Scene Tree, Inspector).
@@ -19,3 +21,14 @@
 1. Colisiones Básicas: Hacer que un Sprite 'rebote' al llegar al borde de la pantalla.
 1. Cambio de Escenas: Crear dos escenas y aprender a cambiar entre ellas con un clic.
 1. Animación Simple: Usar AnimationPlayer para hacer una animación simple (como un Sprite que parpadea).
+
+1. Variables Simples: Crear variables para almacenar puntuaciones o contadores.
+1. Funciones Sencillas: Escribir una función que resetee el contador a 0.
+1. If/Else Básico: Cambiar el color de un Sprite basado en la puntuación.
+1. Bucles For Simples: Usar un bucle para crear múltiples Sprites automáticamente.
+1. Arrays Básicos: Almacenar varios Sprites en un array y modificarlos todos a la vez (por ejemplo, cambiar su visibilidad).
+1. Diccionarios para Almacenar Datos: Crear un diccionario para almacenar nombres de Sprites y sus puntuaciones.
+1. Señales Simples: Conectar un botón para que realice una acción (por ejemplo, cambiar de escena o reiniciar el juego).
+1. Uso de match para Control de Flujo: Similar a un switch, usar match para ejecutar diferentes acciones basadas en una variable.
+1. Vectores para Movimiento Diagonal: Mover un Sprite diagonalmente ajustando sus vectores de velocidad.
+1. Input del Mouse para Arrastrar y Soltar: Mover un Sprite arrastrándolo con el mouse.
