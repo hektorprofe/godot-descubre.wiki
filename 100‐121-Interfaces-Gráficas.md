@@ -46,34 +46,4 @@
 
     Mostrar una ventana emergente con información o ayuda.
 
-113. **Ajustes de Sonido con HSlider**
-
-    Controlar el volumen del juego con un deslizador horizontal.
-
-114. **Selector de Personajes con TextureRect**
-
-    Elegir un personaje de varios mostrados en pantalla.
-
-115. **Navegación con TabContainer**
-
-    Usar pestañas para cambiar entre diferentes pantallas de configuración o menús.
-
-116. **Visualización de Imágenes con Sprite**
-
-    Mostrar y cambiar imágenes en respuesta a la interacción del usuario.
-
-117. **Tutorial Paso a Paso**
-
-    Crear una serie de pantallas de tutorial que el usuario puede avanzar.
-
-118. **Menú Pausa**
-
-    Implementar un menú de pausa que detiene el tiempo de juego y muestra opciones.
-
-119. **Estrellas de Calificación**
-
-    Permitir a los usuarios calificar con estrellas y mostrar la calificación promedio.
-
-120. **Vista de Cuadrícula de Elementos**
-
-    Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
+113. **Ajustes de Sonido con HSlider
