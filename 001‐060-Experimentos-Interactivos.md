@@ -58,9 +58,10 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/a6cb45c3-8c10-4f36-8ab4-1ab626f34d19)
 
-05. **Mover el Nodo 2D**: __Arrastrar y soltar un Nodo 2D en la escena y moverlo con el mouse y las herramientas.__
+05. **Crear y Mover un Nodo 2D**: _Arrastrar y soltar un Nodo 2D en la escena y moverlo con el mouse y las herramientas._
 
-Usar el mouse para mover el nodo por la pantalla.
+* Para trabajar con Nodos 2D debemos establecer la pantalla 2D en el Viewport, de la misma forma que si trabajamos con Nodos 3D haremos lo propio cambiando a la pantalla 3D. Vamos a cambiar a 2D porque es más sencillo de aprender.
+* Crear un Nodo2D para utilizarlo como base desde "Otro Nodo > Node2D" o seleccionando "Escena 2D" directamente.
 
 06. **Cambiar el Color de Fondo**
 
