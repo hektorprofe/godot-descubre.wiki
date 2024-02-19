@@ -58,7 +58,7 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/a6cb45c3-8c10-4f36-8ab4-1ab626f34d19)
 
-05. **Crear y Mover un Nodo 2D**: _Aprender sobre los Nodos 2D, arrastrar y soltar un Nodo 2D y moverlo._
+05. **Crear y Mover un Nodo 2D**: _Aprender sobre los Nodos 2D, sus propiedades y clases heredadas._
 
 * Trabajar con Nodos 2D requiere establecer la pantalla 2D en el Viewport.
 * Creamos un Nodo2D para utilizarlo como Nodo raíz desde "Otro Nodo > Node2D" o seleccionando "Escena 2D" directamente.
