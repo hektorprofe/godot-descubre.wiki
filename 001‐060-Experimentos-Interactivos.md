@@ -45,15 +45,16 @@
 
 04. **Explorar los Nodos**: _Aprender sobre los Nodos de Godot._
 
-* Explicar que el funcionamiento de Godot se basa en crear escenas y cómo una escena puede a su vez formar parte de otra escena. 
-* Una escena no es solo un escenario, sino un conjunto de Nodos para moldear las entidades del proyecto. Por ejemplo un personaje, un enemigo, un objeto interactivo o incluso un elemento de la interfaz gráfica.
-* Observar el área "Tree View" y la opción "Crear Nodo Raiz". 
-* Un Nodo en Godot es como un bloque de lego, por si solo no sirve para mucho, pero uniendo varios podemos dar forma a objetos más complejos. 
-* Desplegar la opción "Otro Nodo" y observar la clase base "Node" y sus herederas, especialmente:
+* El funcionamiento de Godot se basa en crear escenas que a su vez pueden formar parte de otras escenas, como una jerarquía.
+* Una escena sirve solo para representar un escenario, sino que en ellas podemos moldear las entidades que forman el proyecto. Por ejemplo los personajes, enemigos, objetos decorativos, interactivos y muchísimo más.
+* Observar como en una escena vacía el área "Tree View" y la opción "Crear Nodo Raiz". 
+* Un "Nodo" en Godot es como un bloque de lego, por si solo no tiene mucha utilidad, pero uniendo varios podemos dar forma a objetos. 
+* Al desplegar la opción "Otro Nodo" podemos observar la jerqrquía de clases de Nodos, empezando con la clase base "Node".
+* Dependiendo de si estamos trabajando en proyectos 2D o 3D encontramos dos subclases esenciales:
     * **Node2D**: Los nodos que heredan esta clase representan objetos de juego en 2D. 
     * **Node3D**: Los nodos que heredan esta clase representan objetos de juego en 3D. 
-    * **Control**: Los nodos que heredan esta clase representan objetos de la interfaz gráfica de usuario.
-    * **Otros**: Hay para controlar la ventana, las animaciones, la reproducción de audio, agentes de navegación, temporizadores y mucho más.
+* También tenemos la subclase de **Control** que engloba los nodos relacionados con la interfaz gráfica de usuario.
+* Y otras subclases más especificas para controlar la ventana, las animaciones, la reproducción de audio, agentes de navegación, temporizadores y mucho más.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/a6cb45c3-8c10-4f36-8ab4-1ab626f34d19)
 
