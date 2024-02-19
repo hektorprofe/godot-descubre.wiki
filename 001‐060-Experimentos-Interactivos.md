@@ -1,6 +1,8 @@
 01. **Abrir Godot por Primera Vez**
 
-Descargar y abrir Godot, observar y describir lo que se ve en la pantalla.
+_Descargar y abrir Godot, observar y describir lo que se ve en la pantalla._
+
+Para empezar a trabajar necesitamos descargar Godot. La web es https://godotengine.org. Hay dos versiones, la última disponible (Latest) y la versión con soporte a largo plazo (LTS), considerada la más estable. En Godot 4.0 se han añadida tantas novedades que casi se puede considerar un motor nuevo, así que vamos a estar trabajando con la última versión disponible. Se supone que todos los experimentos deberían ser compatibles con las próximas versiones, pero si alguno no funciona lo actualizaré debidamente.
 
 02. **Crear un Nuevo Proyecto**
 
