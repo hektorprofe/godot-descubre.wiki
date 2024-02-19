@@ -14,7 +14,8 @@ Por último veréis que tenemos proyectos locales y proyectos de la librería. E
 
 02. **Crear un Nuevo Proyecto**: _Aprender a nombrarlo y seleccionar un directorio._
 
-
+* Abrir el "Administrador de Proyectos".
+* Bla
 
 03. **Navegación Básica por el Editor**: _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
