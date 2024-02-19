@@ -45,7 +45,7 @@
 
 04. **Explorar los Nodos**: _Aprender sobre los Nodos de Godot._
 
-* El funcionamiento de Godot se basa en crear escenas que a su vez pueden formar parte de otras escenas, como una jerarquía.
+* Godot se basa en la idea de crear escenas que a su vez pueden formar parte de otras escenas, como una jerarquía.
 * Una escena sirve solo para representar un escenario, sino que en ellas podemos moldear las entidades que forman el proyecto. Por ejemplo los personajes, enemigos, objetos decorativos, interactivos y muchísimo más.
 * Observar como en una escena vacía el área "Tree View" y la opción "Crear Nodo Raiz". 
 * Un "Nodo" en Godot es como un bloque de lego, por si solo no tiene mucha utilidad, pero uniendo varios podemos dar forma a objetos. 
