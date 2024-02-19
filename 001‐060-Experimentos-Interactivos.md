@@ -49,7 +49,7 @@
 * Una escena sirve solo para representar un escenario, sino que en ellas podemos moldear las entidades que forman el proyecto. Por ejemplo los personajes, enemigos, objetos decorativos, interactivos y muchísimo más.
 * Observar como en una escena vacía el área "Tree View" y la opción "Crear Nodo Raiz". 
 * Un "Nodo" en Godot es como un bloque de lego, por si solo no tiene mucha utilidad, pero uniendo varios podemos dar forma a objetos. 
-* Al desplegar la opción "Otro Nodo" podemos observar la jerqrquía de clases de Nodos, empezando con la clase base "Node".
+* Al desplegar la opción "Otro Nodo" podemos observar la jerarquía de clases, empezando con la superclase "Node".
 * Dependiendo de si estamos trabajando en proyectos 2D o 3D encontramos dos subclases esenciales:
     * **Node2D**: Los nodos que heredan esta clase representan objetos de juego en 2D. 
     * **Node3D**: Los nodos que heredan esta clase representan objetos de juego en 3D. 
