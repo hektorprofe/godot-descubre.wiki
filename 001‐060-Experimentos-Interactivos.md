@@ -32,7 +32,7 @@
 * Abrir el proyecto "Descubre Godot".
 * Explicar que un motor es un programa complejo con muchas posibilidades, fácilmente abrudmador.
 * Identificar las 4 áreas más importantes del editor.
-   * **Top Panel***: Área superior con acceso a los menús de configuración de la escena, el proyecto, el modo debug, el editor y la ayuda. Más a la derecha tenemos opciones para reproducir el proyecto, la escena actual, detener la ejecución, etc.
+   * **Top Panel**: Área superior con acceso a los menús de configuración de la escena, el proyecto, el modo debug, el editor y la ayuda. Más a la derecha tenemos opciones para reproducir el proyecto, la escena actual, detener la ejecución, etc.
    * **Viewport**: Área de visualización central, muestra el contenido de la escena actual, es interactivo y refleja cambios en tiempo real. Nos permite alternar entre cuatro pantallas: Escena en modo 2D, en modo 3D, el editor de Scripts y la librería de recursos. Los Viewports 2D y 3D incluyen una **Toolbar** (barra de herramientas) con opciones de visualización y transformación de los nodos seleccionados. Por ejemplo moverlos, rotarlos, escalarlos...
    * **Scene Tree**: Área que representa la jerarquía de nodos de la escena, facilita la gestión y organización de los nodos.
    * **Inspector**: Área que permite ver y editar las propiedades de los nodos seleccionados en la Scene Tree, sus componentes y scripts.
