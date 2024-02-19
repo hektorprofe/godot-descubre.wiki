@@ -1,4 +1,4 @@
-01. **Descargar y Abrir Godot por Primera Vez**: _Descargar y abrir Godot, observar y describir lo que se ve en la pantalla._
+01. **Ejecutar Godot por Primera Vez**: _Descargar y ejecutar Godot, observar y describir lo que se ve en la pantalla inicial._
 
 Lo primero es descargar Godot desde la web oficial [https://godotengine.org](https://godotengine.org), también es posible instalarlo desde Steam, aunque para trabajar con múltiples versiones recomiendo la primera opción. En la web encontraremos dos versiones, la última disponible (Latest) y la versión con soporte a largo plazo (LTS) considerada la más estable, otras versiones se pueden encontrar en el apartado de Descargar. 
 
@@ -8,7 +8,9 @@ Como veréis después de descargarlo, Godot no se instala sino que viene en un f
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
 
-Esta ventana es el "Administrador de Proyectos", desde aquí es posible crear nuevos proyectos, importar otros ya creados, eliminarlos, etc. Podemos cambiar el idioma en la esquina superior derecha. Nada más por ahora, solo tened presente que los proyectos creados con este ejecutable concreto, solo aparecerán aquí. Si queremos abrirlos en otras versiones de Godot deberemos importarlos a partir del directorio.
+Esta ventana es el "Administrador de Proyectos", desde aquí es posible crear nuevos proyectos, importar otros ya creados, eliminarlos, etc. Podemos cambiar el idioma en la esquina superior derecha y consultar información sobre Godot en el botón "Acerca de".
+
+Con esto hemos completado este primer experimento, os espero en el siguiente.
 
 02. **Crear un Nuevo Proyecto**
 
