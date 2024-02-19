@@ -43,7 +43,7 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/97aedccd-c8e8-4d57-97f2-83b8b3cb57eb)
 
-04. **Explorar los Nodos**: __Aprender sobre los Nodos de Godot.__
+04. **Explorar los Nodos**: _Aprender sobre los Nodos de Godot._
 
 * Explicar que el funcionamiento de Godot se basa en crear escenas y cómo una escena puede a su vez formar parte de otra escena. 
 * Una escena no es solo un escenario, sino un conjunto de Nodos para moldear las entidades del proyecto. Por ejemplo un personaje, un enemigo, un objeto interactivo o incluso un elemento de la interfaz gráfica.
