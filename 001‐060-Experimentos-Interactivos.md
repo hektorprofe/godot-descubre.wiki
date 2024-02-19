@@ -1,10 +1,10 @@
 01. **Descargar y Abrir Godot por Primera Vez**: _Descargar y abrir Godot, observar y describir lo que se ve en la pantalla._
 
-Para empezar a trabajar necesitamos descargar Godot desde la web oficial [https://godotengine.org](https://godotengine.org), también es posible instalarlo desde Steam, aunque para trabajar con múltiples versiones recomiendo la primera opción. En la web encontraremos dos versiones, la última disponible (Latest) y la versión con soporte a largo plazo (LTS), considerada la más estable. Otras versiones se pueden encontrar en el apartado de Descargar. 
+Lo primero es descargar Godot desde la web oficial [https://godotengine.org](https://godotengine.org), también es posible instalarlo desde Steam, aunque para trabajar con múltiples versiones recomiendo la primera opción. En la web encontraremos dos versiones, la última disponible (Latest) y la versión con soporte a largo plazo (LTS) considerada la más estable, otras versiones se pueden encontrar en el apartado de Descargar. 
 
-En Godot 4.0 se han añadido tantas novedades que casi se puede considerar un motor nuevo, así que vamos a estar trabajando con la última disponible. Se supone que todos los experimentos de la serie deberían ser compatibles con las próximas versiones, si alguno os diese problemas me lo hacéis saber por Discord y lo revisamos.
+En Godot 4.0 se han añadido tantas novedades que casi se puede considerar un motor nuevo, así que vamos a estar trabajando con la última disponible. Todos los experimentos de esta serie deberían ser compatibles con futuras versiones, si alguno os diese problemas me lo hacéis saber por Discord y lo revisamos.
 
-Algo interesante es que Godot no se instala, viene comprimido en un fichero ZIP, por tanto solo hay que descomprimirlo y ejecutarlo directamente. Mi recomendación es que tengáis un directorio Godot con todas las versiones dentro, ya que la idea es que los proyectos creados con una versión especifica se trabajen con ella de principio a fin, pero hablaremos de eso luego. Lo único que vamos a hacer en este experimento es abrir Godot por primera vez y observarlo ligeramente.
+Como veréis después de descargarlo, Godot no se instala sino que viene en un fichero ZIP, por lo que solo hay que descomprimirlo y ejecutarlo. Una vez lo tengáis descomprimido lo abrimos y observamos la ventana principal.
 
 02. **Crear un Nuevo Proyecto**
 
