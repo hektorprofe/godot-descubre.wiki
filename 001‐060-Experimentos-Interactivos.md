@@ -15,7 +15,13 @@ Por último veréis que tenemos proyectos locales y proyectos de la librería. E
 02. **Crear un Nuevo Proyecto**: _Aprender a nombrarlo y seleccionar un directorio._
 
 * Abrir el "Administrador de Proyectos".
-* Bla
+* Crear un proyecto llamado "Descubre Godot", crear su carpeta y comentar las opciones del Renderizador.
+* Dejar Git como metadatos de control de versión, útil para subirlo a un repositorio como Github.
+* Presionar "Crear y editar", luego cerrar Godot y localizar el proyecto en el disco duro.
+* Abrir de nuevo el "Administrador de Proyectos".
+* Eliminar proyecto de la lista y volver a importarlo.
+* Crear un Tag "Fundamentos" y ver como filtrarlo.
+* Añadir el proyecto como "Favorito" para que siempre salga arriba del todo.
 
 03. **Navegación Básica por el Editor**: _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
