@@ -12,13 +12,11 @@ Esta ventana es el "Administrador de Proyectos", desde aquí es posible crear nu
 
 Con esto hemos completado este primer experimento, os espero en el siguiente.
 
-02. **Crear un Nuevo Proyecto**
+02. **Crear un Nuevo Proyecto**: _Aprender a nombrarlo y seleccionar un directorio._
 
-Aprender a nombrarlo y seleccionar un directorio.
 
-03. **Navegación Básica por el Editor**
 
-Identificar las áreas principales (Viewport, Scene Tree, Inspector).
+03. **Navegación Básica por el Editor**: _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
 04. **Añadir un Nodo 2D al Proyecto**
 
