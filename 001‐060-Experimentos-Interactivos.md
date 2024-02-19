@@ -25,6 +25,8 @@
 * Crear un Tag "fundamentos" y ver como filtrarlo.
 * Añadir el proyecto como "Favorito" para que siempre salga arriba del todo.
 
+![image](https://github.com/hcosta/godot-descubre/assets/748822/75e2f1b7-0b0e-4797-9a80-2435e1a807f7)
+
 03. **Navegación Básica por el Editor**: _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
 04. **Añadir un Nodo 2D al Proyecto**
