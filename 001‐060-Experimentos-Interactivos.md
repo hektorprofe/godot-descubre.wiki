@@ -43,11 +43,21 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/97aedccd-c8e8-4d57-97f2-83b8b3cb57eb)
 
-04. **Añadir un Nodo 2D al Proyecto**
+04. **Explorar los Nodos**: __Aprender sobre los Nodos de Godot.__
 
-Arrastrar y soltar un Nodo 2D en la escena.
+* Explicar que el funcionamiento de Godot se basa en crear escenas y cómo una escena puede a su vez formar parte de otra escena. 
+* Una escena no es solo un escenario, sino un conjunto de Nodos para moldear las entidades del proyecto. Por ejemplo un personaje, un enemigo, un objeto interactivo o incluso un elemento de la interfaz gráfica.
+* Observar el área "Tree View" y la opción "Crear Nodo Raiz". 
+* Un Nodo en Godot es como un bloque de lego, por si solo no sirve para mucho, pero uniendo varios podemos dar forma a objetos más complejos. 
+* Desplegar la opción "Otro Nodo" y observar la clase base "Node" y sus herederas, especialmente:
+    * **Node2D**: Los nodos que heredan esta clase representan objetos de juego en 2D. 
+    * **Node3D**: Los nodos que heredan esta clase representan objetos de juego en 3D. 
+    * **Control**: Los nodos que heredan esta clase representan objetos de la interfaz gráfica de usuario.
+    * **Otros**: Hay para controlar la ventana, las animaciones, la reproducción de audio, agentes de navegación, temporizadores y mucho más.
 
-05. **Mover el Nodo 2D**
+![image](https://github.com/hcosta/godot-descubre/assets/748822/a6cb45c3-8c10-4f36-8ab4-1ab626f34d19)
+
+05. **Mover el Nodo 2D**: __Arrastrar y soltar un Nodo 2D en la escena y moverlo con el mouse y las herramientas.__
 
 Usar el mouse para mover el nodo por la pantalla.
 
