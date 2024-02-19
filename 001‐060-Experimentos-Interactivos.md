@@ -37,7 +37,7 @@
    * **Inspector**: Área que permite ver y editar las propiedades de los nodos seleccionados en la Scene Tree, sus componentes y scripts.
 * Otras áreas dignas de mención (barra inferior): 
    * **File System**: Área con la jerarquía de directorios y ficheros multimedia que forman el proyecto.
-   * **Output y Debug**: Áreas para mostrar mensajes y datos de salida, impresiones y analizar la ejecución del proyecto.
+   * **Barra inferior (Output y Debug)**: Áreas para mostrar mensajes y datos de salida, impresiones y analizar la ejecución del proyecto.
 * Las demás áreas son para usos más específicos como Audio, Animación, Editor de Shaders... Es mejor aprender sobre ellas sobre la marcha.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/97aedccd-c8e8-4d57-97f2-83b8b3cb57eb)
