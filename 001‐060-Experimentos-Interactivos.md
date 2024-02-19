@@ -58,10 +58,17 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/a6cb45c3-8c10-4f36-8ab4-1ab626f34d19)
 
-05. **Crear y Mover un Nodo 2D**: _Arrastrar y soltar un Nodo 2D en la escena y moverlo con el mouse y las herramientas._
+05. **Crear y Mover un Nodo 2D**: _Aprender sobre los Nodos 2D, arrastrar y soltar un Nodo 2D y moverlo._
 
-* Para trabajar con Nodos 2D debemos establecer la pantalla 2D en el Viewport, de la misma forma que si trabajamos con Nodos 3D haremos lo propio cambiando a la pantalla 3D. Vamos a cambiar a 2D porque es más sencillo de aprender.
-* Crear un Nodo2D para utilizarlo como base desde "Otro Nodo > Node2D" o seleccionando "Escena 2D" directamente.
+* Trabajar con Nodos 2D requiere establecer la pantalla 2D en el Viewport.
+* Creamos un Nodo2D para utilizarlo como Nodo raíz desde "Otro Nodo > Node2D" o seleccionando "Escena 2D" directamente.
+* Al seleccionar el "Nodo 2D" creado observamos el área "Inspector".
+* La clase "Nodo 2D" tiene un grupo de propiedades llamado "Transform", pero también hereda los grupos de propiedades "CanvasItem" y "Node". Si revisamos de nuevo la jerarquía, la clase "CanvasItem" es subclase de "Node" y su vez es la superclase de "Node2D" y "Control", de ahí que heredemos las propiedades de ambas. Haciendo una metáfora, la clase "CanvasItem" sería la madre de "Node2D" y "Node" su abuela.
+* Desplegar el grupo "Transform" y observar las propiedades de transformación.
+* Mover el "Nodo2D" con el mouse arrastrándolo con el modo de selección activo (tecla Q).
+* Observar como se modifican las propiedades de posición X e Y, para el alto y ancho respectivo de la esquina superior izquierda.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/e4346c18-84e2-4440-9b9f-2a1c118cadf7)
 
 06. **Cambiar el Color de Fondo**
 
