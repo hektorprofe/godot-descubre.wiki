@@ -1,6 +1,10 @@
+00. **Descargar y ejecutar Godot**
+
 01. **Abrir Godot por Primera Vez**
 
 Observar y describir lo que ven en la pantalla.
+
+
 
 02. **Crear un Nuevo Proyecto**
 
