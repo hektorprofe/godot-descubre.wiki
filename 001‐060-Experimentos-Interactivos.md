@@ -27,7 +27,7 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/75e2f1b7-0b0e-4797-9a80-2435e1a807f7)
 
-03. **Explorar la interfaz del Editor**: _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
+03. **Explorar la Interfaz del Motor**: _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
 * Abrir el proyecto "Descubre Godot".
 * Explicar que un motor es un programa complejo con muchas posibilidades, fácilmente abrudmador.
