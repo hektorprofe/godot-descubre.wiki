@@ -71,25 +71,15 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/e4346c18-84e2-4440-9b9f-2a1c118cadf7)
 
-06. **Cambiar el Color de Fondo**
+06. **Explorar la Configuración del Proyecto**: _Aprender más sobre el proyecto y modificar el color de fondo._
 
-Modificar el color de fondo de la escena.
+07. **Guardar y Cargar Proyectos**: _Practicar guardando su escena y volviéndola a abrir._
 
-07. **Guardar y Cargar Proyectos**
+08. **Añadir un Nodo Sprite2D** Aprender a añadir un nodo Sprite2D y asignarle una imagen.
 
-Practicar guardando su escena y volviéndola a abrir.
+09. **Escala y Rotación**: _Experimentar con escalar y rotar el Sprite con el mouse y las propiedades._
 
-08. **Añadir un Sprite Nodo**
-
-Aprender a añadir un nodo Sprite y asignarle una imagen (puede ser una imagen predeterminada de Godot).
-
-09. **Escala y Rotación**
-
-Experimentar con escalar y rotar el Sprite usando el mouse.
-
-10. **Introducción a GDScript**
-
-Escribir un script simple que imprima "¡Hola, Godot!" en la consola.
+10. **Introducción a GDScript**: _Escribir un script simple que imprima "¡Hola, Godot!" en la consola._
 
 11. **Movimiento Básico**
 
