@@ -8,9 +8,7 @@ Como veréis después de descargarlo, Godot no se instala sino que viene en un f
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
 
-Esta ventana es el "Administrador de Proyectos", desde aquí es posible crear nuevos proyectos, importar otros ya creados, eliminarlos, etc. Podemos cambiar el idioma en la esquina superior derecha y consultar información sobre Godot en el botón "Acerca de".
-
-Con esto hemos completado este primer experimento, os espero en el siguiente.
+Esta ventana es el "Administrador de Proyectos", desde aquí es posible crear nuevos proyectos, importar otros ya creados, eliminarlos, etc. Podemos cambiar el idioma en la esquina superior derecha y consultar información sobre Godot en el botón "Acerca de". Por último veréis que tenemos proyectos locales y proyectos de la librería. Estos últimos se pueden descargar desde el repositorio de Godot y se copian a los proyectos locales para ejecutarlos. Son una fuente inagotable de referencias y ejemplos al alcance de cualquier, así que no dudéis en hacer uso de ellos. 
 
 02. **Crear un Nuevo Proyecto**: _Aprender a nombrarlo y seleccionar un directorio._
 
