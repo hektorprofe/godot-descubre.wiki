@@ -75,7 +75,7 @@
 
 07. **Guardar y Cargar Proyectos**: _Practicar guardando su escena y volviéndola a abrir._
 
-08. **Añadir un Nodo Sprite2D** Aprender a añadir un nodo Sprite2D y asignarle una imagen.
+08. **Añadir un Nodo Sprite2D**: _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
 
 09. **Escala y Rotación**: _Experimentar con escalar y rotar el Sprite con el mouse y las propiedades._
 
