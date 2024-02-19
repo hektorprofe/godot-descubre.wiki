@@ -1,6 +1,6 @@
 01. **Ejecutar Godot por Primera Vez**: _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
-* Descargar Godot des la web oficial [https://godotengine.org](https://godotengine.org). 
+* Descargar Godot desde la web oficial [https://godotengine.org](https://godotengine.org). 
 * Comentar que es posible instalarlo desde Steam pero no es tan recomendable (múltiples versiones). 
 * Explicar las dos versiones Latest y Long Time Support (estable). Otras versiones en "Descargas".
 * Explicar que Godot 4.0 es casi un nuevo motor, en la serie usaremos la versión Latests. 
