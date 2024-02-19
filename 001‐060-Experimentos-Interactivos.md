@@ -1,5 +1,7 @@
 01. **Ejecutar Godot por Primera Vez**: _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
+![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
+
 * Descargar Godot des la web oficial [https://godotengine.org](https://godotengine.org). 
 * Comentar que es posible instalarlo desde Steam pero no es tan recomendable (múltiples versiones). 
 * Explicar las dos versiones Latest y Long Time Support (estable). Otras versiones en "Descargas".
@@ -11,8 +13,6 @@
 * Cambiar el idioma a español si no lo está desde la esquina superior derecha.
 * Consultar la información de Godot desde el botón "Acerca de".
 * Explicar la diferencia entre los proyectos locales y de librería. 
-
-![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
 
 02. **Crear un Nuevo Proyecto**: _Aprender a nombrarlo y seleccionar un directorio._
 
