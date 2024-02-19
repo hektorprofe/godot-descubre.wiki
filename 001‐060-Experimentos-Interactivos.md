@@ -1,16 +1,18 @@
 01. **Ejecutar Godot por Primera Vez**: _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
-Lo primero es descargar Godot desde la web oficial [https://godotengine.org](https://godotengine.org), también es posible instalarlo desde Steam, aunque para trabajar con múltiples versiones recomiendo la primera opción. En la web encontraremos dos versiones, la última disponible (Latest) y la versión con soporte a largo plazo (LTS) considerada la más estable, otras versiones se pueden encontrar en el apartado de Descargar. 
-
-En Godot 4.0 se han añadido tantas novedades que casi se puede considerar un motor nuevo, así que vamos a estar trabajando con la última disponible. Todos los experimentos de esta serie deberían ser compatibles con futuras versiones, si alguno os diese problemas me lo hacéis saber por Discord y lo revisamos.
-
-Como veréis después de descargarlo, Godot no se instala sino que viene en un fichero ZIP, por lo que solo hay que descomprimirlo y ejecutarlo. Una vez lo tengáis descomprimido lo abrimos y observamos la ventana principal.
+* Descargar Godot des la web oficial [https://godotengine.org](https://godotengine.org). 
+* Comentar que es posible instalarlo desde Steam pero no es tan recomendable (múltiples versiones). 
+* Explicar las dos versiones Latest y Long Time Support (estable). Otras versiones en "Descargas".
+* Explicar que Godot 4.0 es casi un nuevo motor, en la serie usaremos la versión Latests. 
+* Si un experimento deja de funcionar hacerlo saber por Discord.
+* Godot viene comprimido, descomprimirlo y ejecutarlo.
+* Observar y comentar la ventana principal, el "Administrador de Proyectos".
+* Desde ahí se pueden crear, importar, eliminar proyectos.
+* Cambiar el idioma a español si no lo está desde la esquina superior derecha.
+* Consultar la información de Godot desde el botón "Acerca de".
+* Explicar la diferencia entre los proyectos locales y de librería. 
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
-
-Esta ventana es el "Administrador de Proyectos", desde aquí es posible crear nuevos proyectos, importar otros ya creados, eliminarlos, etc. Podemos cambiar el idioma en la esquina superior derecha y consultar información sobre Godot en el botón "Acerca de". 
-
-Por último veréis que tenemos proyectos locales y proyectos de la librería. Estos últimos se pueden descargar desde el repositorio de Godot y se copian a los proyectos locales para ejecutarlos. Son una fuente inagotable de referencias y ejemplos al alcance de cualquier, así que no dudéis en hacer uso de ellos. 
 
 02. **Crear un Nuevo Proyecto**: _Aprender a nombrarlo y seleccionar un directorio._
 
