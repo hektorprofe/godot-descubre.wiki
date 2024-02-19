@@ -6,6 +6,10 @@ En Godot 4.0 se han añadido tantas novedades que casi se puede considerar un mo
 
 Como veréis después de descargarlo, Godot no se instala sino que viene en un fichero ZIP, por lo que solo hay que descomprimirlo y ejecutarlo. Una vez lo tengáis descomprimido lo abrimos y observamos la ventana principal.
 
+![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
+
+Esta ventana es el gestor de proyectos, desde aquí es posible crear nuevos proyectos, importar otros ya creados, eliminarlos, etc. Podemos cambiar el idioma en la esquina superior derecha. Nada más por ahora, solo tened presente que los proyectos creados con este ejecutable concreto, solo aparecerán aquí. Si queremos abrirlos en otras versiones de Godot deberemos importarlos a partir del directorio.
+
 02. **Crear un Nuevo Proyecto**
 
 Aprender a nombrarlo y seleccionar un directorio.
