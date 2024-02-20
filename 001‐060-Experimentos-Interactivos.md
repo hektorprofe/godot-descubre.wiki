@@ -146,7 +146,7 @@ _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
 
 _Experimentar con posicionar, rotar, escalar y torcer un Sprite._
 
-* Los `Nodos2D` soportan cuatro operaciones de transformación. Cada una se traduce en una serie de cálculos matemáticos que los motores realizan por nosotros:
+* Todos los nodos derivados de un `Node2D`, como son los `Sprite2D, soportan cuatro operaciones de transformación. Se trata de una serie de cálculos matemáticos que los motores realizan por nosotros:
     * **Posicionar**: Desde el inspector o usando el modo movimiento `Q`.
     * **Rotar**: Desde el inspector o usando el modo rotación `E`.
     * **Escalar**: Desde el inspector o usando el modo escalar `S`
