@@ -155,7 +155,54 @@ _Experimentar con posicionar, rotar, escalar y torcer un Sprite._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/7214d9bf-26f9-4426-b464-a8c07dfc729b)
 
-10. **Introducción a GDScript**: _Escribir un script simple que imprima "¡Hola, Godot!" en la consola._
+# 10. **Introducción a GDScript**
+
+_Escribir un script simple que imprima "¡Hola Godot!" en la consola._
+
+* Mediante la programación podemos modificar el valor de las propiedades de los nodos.
+* En Godot cada `Nodo` permite enlazar un bloque de código con las instrucciones que debe ejecutar.
+* Estos bloques de código se denominan `Scripts` y Godot permite programarlos en GDScript, C#, C y C++.
+* En esta serie vamos a utilizar el lenguaje GDScript, se parece mucho a Python y es muy amigable.
+* Podemos crear un `Script` en el nodo seleccionado presionando el icono del pergamino o desde el inspector.
+* Vamos a añadir un `Script` a nuestro nodo `Main` y lo guardaremos en el directorio `scripts/Main.gd`.
+* Dejaremos marcada la opción `Plantilla`, eso generará un código inicial de prueba.
+* Al crearlo se abrirá el editor integrado de `Scripts` con el código de prueba: 
+
+```gdscript
+extends Node2D
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+```
+
+* Si nunca habéis programado esto será muy confuso, pero no os preocupéis. 
+* Lo más importante es entender lo que el código está explicando.
+* Arriba del todo la línea `extends Node2D` indica que el script extiende un `Nodo2D`, eso significa que desde el código del script tenemos acceso a las propiedades de esa clase de Nodo.
+* A continuación se definen dos conjuntos de código `_ready` y `_process`. La palabra delante `func` nos indica que esos conjuntos son `funciones` de código y están enlazadas, tal y como se explica en los comentarios encima de ellas.
+* Los comentarios no se interpretan, empiezan con un corchete `#` y nos permiten realizar anotaciones en el script.
+* Estas dos funciones están enlazadas a dos momentos durante la ejecución del nodo`. 
+* La función que nos interesa por ahora es `_ready`, la otra podemos borrarla. `Ready`, del inglés `preparado`, se llama cuando el nodo entra al árbol de escenas por primera vez, es decir, se ejecuta una sola vez al cargar la escena actual.
+* Dentro de la función encontramos una instrucción llamada `pass`, ésta no hace nada y solo se utiliza para indicar que la función está vacía. Es necesaria porque una función debe tener por lo menos una instrucción.
+* Vamos a borrar ese `pass` y a escribir nuestra primera instrucción de código, que como manda la tradición es un saludo.
+* Escribiremos `print()` y ejecutaremos el programa, veremos que no pasa nada.
+* Esto que hemos escrito es la llamda de una función llamada `print`. 
+* Las funciones son bloques de código con un nombre, sirven para organizar código en su interior y eso las hace reutilizables.
+* La función `print` permite mostrar datos en la terminal de `Salida`. Como no le hemos indicado ningún dato no se muestra nada.
+* Pero si le pasamos un número la cosa cambiará `print(12345)`.
+* Un número no dice mucho, mejor intentemos escribr un texto `print(¡Hola Godot!)`.
+* Veréis que no es necesario ejecutar el programa para ver que tenemos un error, la línea es incorrecta.
+* Un texto es un tipo de dato especial con sus propias normas de escritura.
+* Para que Godot sepa que ese mensaje es un texto debemos escribirlo entre comillas dobles o simples, como en Python.
+* Si ejecutamos el programa los cambios en el `Script` se guardarán automáticamente, también podemos hacer `Control+S`.
+* Felicidades, habéis creado vuestro primer programa utilizando código.
+
+```gdscript
+func _ready() -> void:
+	print(¡Hola Godot!)
+```
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/7d4de236-eb6b-4aef-8a5a-6672beb51112)
 
 11. **Movimiento Básico**
 
