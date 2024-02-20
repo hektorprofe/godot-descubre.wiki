@@ -89,7 +89,7 @@ _Practicar el guardado y carga de escenas._
 * Podemos guardar la actual desde `Escena > Guardar Escena` o haciendo `Control+S`.
 * Una buena práctica consiste en crear un directorio `scenes` para organizar ahí nuestras escenas.
 * Podemos guardarla como `Main.tscn`, que significa "principal" en inglés.
-* Presionamos el botón de reproducir o  `F5` y "Seleccionar actual" para establecerla como escena principal.
+* Presionamos el botón de reproducir o  `F5` y `Seleccionar actual` para establecerla como escena principal.
 * Se ejecutará el proyecto con ese color gris de fondo automáticamente.
 * Para detener el proyecto podemos cerrarlo o presionar `F8`.
 * Si tenemos cambios sin guardar en la escena, el título de la ventana empezará con `(*)`.
