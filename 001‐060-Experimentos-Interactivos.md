@@ -73,7 +73,8 @@
 
 06. **Guardado de Escenas**: _Practicar el guardado de escenas._
 
-* Para poder ejecutar el juego se requiere por lo menos una escena. Podemos guardar la actual en `Escena > Guardar Escena` o haciendo `Control+S`.
+* Para ejecutar el juego se requiere por lo menos una escena. 
+* Podemos guardar la actual desde `Escena > Guardar Escena` o haciendo `Control+S`.
 * Una buena práctica consiste en crear un directorio `scenes` para organizar ahí nuestras escenas.
 * Podemos guardarla como `Main.tscn`, que significa "principal" en inglés.
 * Presionamos el botón de reproducir o  `F5` y "Seleccionar actual" para establecerla como escena principal.
