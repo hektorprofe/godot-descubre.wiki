@@ -132,7 +132,7 @@ _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
 * Al hacerlo la textura se creará automáticamente como una `CompressedTexture2D`.
 * Si arrastramos el `icon.svg` al `Viewport` se creará un nodo `Sprite2D` automáticamente.
 * Ahora tenemos dos nodos `Sprite2D` hijos de `Node2D`, esto nos permite por ejemplo esconder sus nodos hijos utilizando el icono del `ojo`.
-* También podemos moverlos en conjunto (`W`), ya que los hijos siempre están posicionados en referencia a la posición del padre.
+* Podemos moverlos en conjunto (`W`), ya que los hijos siempre están posicionados en referencia a la posición del padre.
 * Vamos a dejar por defecto la posición `(0,0)` del nodo padre.
 * El nombre `Node2D` no dice mucho, podemos cambiarlo por el de la escena `Main`.
 * Si ejecutamos el proyecto `F5` podemos ver el resultado final.
