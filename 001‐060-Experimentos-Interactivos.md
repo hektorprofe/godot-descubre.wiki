@@ -2,35 +2,35 @@
 
 * Descargar Godot desde la web oficial [https://godotengine.org](https://godotengine.org). 
 * Comentar que es posible instalarlo desde Steam pero no es tan recomendable (múltiples versiones). 
-* Explicar las dos versiones Latest y Long Time Support (estable). Otras versiones en "Descargas".
-* Explicar que Godot 4.0 es casi un nuevo motor, en la serie usaremos la versión Latests. 
+* Explicar las dos versiones `Latest` y `Long Time Support` (estable). Otras versiones en `Descargas`.
+* Explicar que Godot 4.0 es casi un nuevo motor, en la serie usaremos la versión `Latests`. 
 * Si un experimento deja de funcionar hacerlo saber por Discord.
 * Godot viene comprimido, descomprimirlo y ejecutarlo.
-* Observar y comentar la ventana principal, el "Administrador de Proyectos".
+* Observar y comentar la ventana principal, el `Administrador de Proyectos`.
 * Desde ahí se pueden crear, importar, eliminar proyectos.
 * Cambiar el idioma a español si no lo está desde la esquina superior derecha.
-* Consultar la información de Godot desde el botón "Acerca de".
+* Consultar la información de Godot desde el botón `Acerca de`.
 * Explicar la diferencia entre los proyectos locales y de librería. 
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
 
 02. **Explorar el Administrador de Proyectos**: _Aprender a nombrarlo y seleccionar un directorio._
 
-* Abrir el "Administrador de Proyectos".
-* Crear un proyecto llamado "Descubre Godot", crear su carpeta y comentar las opciones del Renderizador.
-* Dejar Git como metadatos de control de versión, útil para subirlo a un repositorio como Github.
-* Presionar "Crear y editar", luego cerrar Godot y localizar el proyecto en el disco duro.
-* Abrir de nuevo el "Administrador de Proyectos".
+* Abrir el `Administrador de Proyectos`.
+* Crear un proyecto llamado `Descubre Godot`, crear su carpeta y comentar las opciones del `Renderizador`.
+* Dejar `Git` como metadatos de control de versión, útil para subirlo a un repositorio como Github.
+* Presionar `Crear y editar`, luego cerrar Godot y localizar el proyecto en el disco duro.
+* Abrir de nuevo el `Administrador de Proyectos`.
 * Eliminar proyecto de la lista y volver a importarlo.
-* Crear un Tag "fundamentos" y ver como filtrarlo.
-* Añadir el proyecto como "Favorito" para que siempre salga arriba del todo.
+* Crear un Tag `fundamentos` y ver como filtrarlo.
+* Añadir el proyecto como `Favorito` para que siempre salga arriba del todo.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/75e2f1b7-0b0e-4797-9a80-2435e1a807f7)
 
 03. **Explorar la Interfaz del Motor**: _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
-* Abrir el proyecto "Descubre Godot".
-* Explicar que un motor es un programa complejo con muchas posibilidades, fácilmente abrudmador.
+* Abrir el proyecto `Descubre Godot`.
+* Explicar que un motor es un programa complejo con muchas posibilidades, fácilmente abrumador.
 * Identificar las 4 áreas más importantes del editor.
    * **Top Panel**: Área superior con acceso a los menús de configuración de la escena, el proyecto, el modo debug, el editor y la ayuda. Más a la derecha tenemos opciones para reproducir el proyecto, la escena actual, detener la ejecución, etc.
    * **Viewport**: Área de visualización central, muestra el contenido de la escena actual, es interactivo y refleja cambios en tiempo real. Nos permite alternar entre cuatro pantallas: Escena en modo 2D, en modo 3D, el editor de Scripts y la librería de recursos. Los Viewports 2D y 3D incluyen una **Toolbar** (barra de herramientas) con opciones de visualización y transformación de los nodos seleccionados. Por ejemplo moverlos, rotarlos, escalarlos...
@@ -47,9 +47,9 @@
 
 * Godot se basa en la idea de crear escenas que a su vez pueden formar parte de otras escenas, como una jerarquía.
 * Una escena sirve solo para representar un escenario, sino que en ellas podemos moldear las entidades que forman el proyecto. Por ejemplo los personajes, enemigos, objetos decorativos, interactivos y muchísimo más.
-* Observar como en una escena vacía el área "Tree View" y la opción "Crear Nodo Raiz". 
-* Un "Nodo" en Godot es como un bloque de lego, por si solo no tiene mucha utilidad, pero uniendo varios podemos dar forma a objetos. 
-* Al desplegar la opción "Otro Nodo" podemos observar la jerarquía de clases, empezando con la superclase "Node".
+* Observar como en una escena vacía el área `Tree View` y la opción `Crear Nodo Raiz`. 
+* Un `Nodo` en Godot es como un bloque de lego, por si solo no tiene mucha utilidad, pero uniendo varios podemos dar forma a objetos. 
+* Al desplegar la opción `Otro Nodo` podemos observar la jerarquía de clases, empezando con la superclase `Node`.
 * Dependiendo de si estamos trabajando en proyectos 2D o 3D encontramos dos subclases esenciales:
     * **Node2D**: Los nodos que heredan esta clase representan objetos de juego en 2D. 
     * **Node3D**: Los nodos que heredan esta clase representan objetos de juego en 3D. 
@@ -60,14 +60,14 @@
 
 05. **Explorar un Nodo 2D**: _Aprender sobre los Nodos 2D, sus propiedades y clases heredadas._
 
-* Trabajar con Nodos 2D requiere establecer la pantalla 2D en el Viewport.
-* Creamos un Nodo2D para utilizarlo como Nodo raíz desde "Otro Nodo > Node2D" o seleccionando "Escena 2D" directamente.
-* Al seleccionar el "Nodo 2D" creado observamos el área "Inspector".
-* La clase "Nodo 2D" tiene un grupo de propiedades llamado "Transform", pero también hereda los grupos de propiedades "CanvasItem" y "Node". Si revisamos de nuevo la jerarquía, la clase "CanvasItem" es subclase de "Node" y su vez es la superclase de "Node2D" y "Control", de ahí que heredemos las propiedades de ambas. Haciendo una metáfora, la clase "CanvasItem" sería la madre de "Node2D" y "Node" su abuela.
-* Desplegar el grupo "Transform" y observar las propiedades de transformación.
-* Mover el "Nodo2D" con el mouse arrastrándolo con el modo de selección activo (tecla Q).
-* Observar como se modifican las propiedades de posición X e Y, para el alto y ancho respectivo de la esquina superior izquierda.
-* Reiniciar la posición usando el ícono de la "flecha giratoria" o Control+Z.
+* Trabajar con Nodos 2D requiere establecer la pantalla 2D en el `Viewport`.
+* Creamos un Nodo2D para utilizarlo como Nodo raíz desde `Otro Nodo > Node2D` o seleccionando `Escena 2D` directamente.
+* Al seleccionar el `Nodo 2D` creado observamos el área `Inspector`.
+* La clase `Nodo 2D` tiene un grupo de propiedades llamado `Transform`, pero también hereda los grupos de propiedades `CanvasItem` y `Node`. Si revisamos de nuevo la jerarquía, la clase `CanvasItem` es subclase de `Node` y su vez es la superclase de `Node2D` y `Control`, de ahí que heredemos las propiedades de ambas. Haciendo una metáfora, la clase `CanvasItem` sería la madre de `Node2D` y `Node` su abuela.
+* Desplegar el grupo `Transform` y observar las propiedades de transformación.
+* Mover el `Nodo2D` con el mouse arrastrándolo con el modo de selección activo (tecla `Q`).
+* Observar como se modifican las propiedades de posición `X` e `Y`, para el alto y ancho respectivo de la esquina superior izquierda.
+* Reiniciar la posición usando el ícono de la `flecha giratoria` o `Control+Z`.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/e4346c18-84e2-4440-9b9f-2a1c118cadf7)
 
