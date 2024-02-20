@@ -204,202 +204,202 @@ func _ready() -> void:
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/7d4de236-eb6b-4aef-8a5a-6672beb51112)
 
-11. **Movimiento Básico**
+# 11. **Variables Simples**
 
-Crear un script que mueva un Sprite de izquierda a derecha continuamente.
+_Explicar cómo declarar y usar variables para almacenar valores como números, cadenas, etc._
 
-12. **Interacción con el Teclado**
+# 12. **Funciones Sencillas**
 
-Cambiar la dirección del movimiento con las flechas del teclado.
+_Enseñar a definir y llamar funciones para ejecutar bloques de código._
 
-13. **Usar Timers**
+# 13. **If/Else Básico**
 
-Hacer que un Sprite aparezca y desaparezca cada segundo.
+_Mostrar cómo usar condiciones para ejecutar diferentes bloques de código basados en ciertas condiciones._
 
-14. **Detectar Clics del Mouse**
+# 14. **Bucles For Simples**
 
-Mover un Sprite al lugar donde el usuario hace clic en la pantalla.
+_Introducir bucles para ejecutar un bloque de código múltiples veces._
 
-15. **Cambiar Imágenes con el Teclado**
+# 15. **Arrays Básicos**
 
-Al presionar diferentes teclas, cambiar la imagen del Sprite.
+_Explicar cómo crear y manipular arrays para almacenar múltiples valores._
 
-16. **Sonidos Simples**
+# 16. **Diccionarios para Almacenar Datos**
 
-Reproducir un sonido corto cuando ocurra una acción específica (por ejemplo, al hacer clic).
+_Enseñar a usar diccionarios para almacenar pares de clave-valor._
 
-17. **Contador Simple**
+# 17. **Uso de match para Control de Flujo**
 
-Mostrar un contador en pantalla que aumente al hacer clic en un Sprite.
+_Mostrar cómo `match` puede usarse como una estructura de control de flujo similar a switch en otros lenguajes._
 
-18. **Colisiones Básicas**
+# 18. **Movimiento Básico**
 
-Hacer que un Sprite 'rebote' al llegar al borde de la pantalla.
+_Aplicar variables y funciones para crear movimiento básico de izquierda a derecha._
 
-19. **Cambio de Escenas**
+# 19. **Interacción con el Teclado**
 
-Crear dos escenas y aprender a cambiar entre ellas con un clic.
+_Implementar la entrada del teclado para controlar el movimiento o acciones de un Sprite._
 
-20. **Animación Simple**
+# 20. **Detectar Clics del Mouse**
 
-Usar AnimationPlayer para hacer una animación simple (como un Sprite que parpadea).
+_Usar el input del mouse para mover un Sprite al lugar clicado._
 
-21. **Variables Simples**
+# 21. **Cambiar Imágenes con el Teclado**
 
-Crear variables para almacenar puntuaciones o contadores.
+_Cambiar la imagen (textura) de un Sprite utilizando la entrada del teclado._
 
-22. **Funciones Sencillas**
+# 22. **Usar Timers**
 
-Escribir una función que resetee el contador a 0.
+_Introducir el uso de timers para hacer que un Sprite aparezca y desaparezca a intervalos._
 
-23. **If/Else Básico**
+# 23. **Sonidos Simples**
 
-Cambiar el color de un Sprite basado en la puntuación.
+_Reproducir sonidos en respuesta a eventos como clics del mouse o teclado._
 
-24. **Bucles For Simples**
+# 24. **Contador Simple**
 
-Usar un bucle para crear múltiples Sprites automáticamente.
+_Crear un contador que aumenta al interactuar con un Sprite, mostrando el uso de variables para llevar la cuenta._
 
-25. **Arrays Básicos**
+# 25. **Colisiones Básicas**
 
-Almacenar varios Sprites en un array y modificarlos todos a la vez (por ejemplo, cambiar su visibilidad).
+_Implementar detección de colisiones para hacer que un Sprite rebote al tocar los bordes de la pantalla._
 
-26. **Diccionarios para Almacenar Datos**
+# 26. **Cambio de Escenas**
 
-Crear un diccionario para almacenar nombres de Sprites y sus puntuaciones.
+_Usar señales o input del teclado para cambiar entre diferentes escenas._
 
-27. **Señales Simples**
+# 27. **Animación Simple**
 
-Conectar un botón para que realice una acción (por ejemplo, cambiar de escena o reiniciar el juego).
+_Introducir el AnimationPlayer para animar propiedades de los Sprites._
 
-28. **Uso de match para Control de Flujo**
+# 28. **Señales Simples**
 
-Similar a un switch, usar match para ejecutar diferentes acciones basadas en una variable.
+_Conectar señales para realizar acciones, como cambiar de escena o actualizar UI._
 
-29. **Vectores para Movimiento Diagonal**
+# 29. **Vectores para Movimiento Diagonal**
 
-Mover un Sprite diagonalmente ajustando sus vectores de velocidad.
+_Usar vectores para controlar el movimiento diagonal de un Sprite._
 
-30. **Input del Mouse para Arrastrar y Soltar**
+# 30. **Input del Mouse para Arrastrar y Soltar**
 
-Mover un Sprite arrastrándolo con el mouse.
+_Implementar funcionalidad para arrastrar y soltar un Sprite con el mouse._
 
-31. **Cambio de Tamaño con el Teclado**
+# 31. **Cambio de Tamaño con el Teclado**
 
-Aumentar o disminuir el tamaño de un Sprite con teclas específicas.
+_Ajustar el tamaño de un Sprite usando la entrada del teclado._
 
-32. **Rotación Continua**
+# 32. **Rotación Continua**
 
-Hacer que un Sprite rote constantemente.
+_Hacer que un Sprite rote constantemente._
 
-33. **Seguimiento del Mouse**
+# 33. **Seguimiento del Mouse**
 
-Un Sprite sigue el cursor del mouse en tiempo real.
+_Hacer que un Sprite siga la posición del cursor del mouse._
 
-34. **Juego de Atrapar Objetos**
+# 34. **Juego de Atrapar Objetos**
 
-Sprites caen y el jugador debe atraparlos con otro Sprite.
+_Crear un juego simple donde se deben atrapar objetos que caen._
 
-35. **Generador de Obstáculos**
+# 35. **Generador de Obstáculos**
 
-Crear obstáculos que el jugador debe esquivar.
+_Generar obstáculos que el jugador debe esquivar en un juego simple._
 
-36. **Uso Básico de Tween para Suavizar Movimientos**
+# 36. **Uso Básico de Tween para Suavizar Movimientos**
 
-Aplicar Tween para animar el movimiento de un Sprite.
+_Aplicar el nodo Tween para crear animaciones suaves de propiedades de objetos._
 
-37. **Simulación de Día y Noche**
+# 37. **Simulación de Día y Noche**
 
-Cambiar el color de fondo de la escena con el tiempo.
+_Cambiar el ambiente del juego (como el color de fondo) para simular el paso del día a la noche._
 
-38. **Juego de Saltos**
+# 38. **Juego de Saltos**
 
-Un Sprite salta cuando el usuario presiona una tecla.
+_Crear un juego simple donde el Sprite salta al presionar una tecla._
 
-39. **Control de Volumen con el Teclado**
+# 39. **Control de Volumen con el Teclado**
 
-Ajustar el volumen de la música de fondo con las teclas.
+_Ajustar el volumen de la música de fondo con la entrada del teclado._
 
-40. **Crea tu Propia Música**
+# 40. **Crea tu Propia Música**
 
-Usar diferentes sonidos para crear secuencias musicales con teclas.
+_Usar diferentes sonidos y la entrada del teclado para crear secuencias musicales._
 
-41. **Dibujar con el Mouse**
+# 41. **Dibujar con el Mouse**
 
-Dibujar en pantalla siguiendo el movimiento del mouse.
+_Permitir al usuario dibujar en pantalla siguiendo el movimiento del mouse._
 
-42. **Efecto de Invisibilidad**
+# 42. **Efecto de Invisibilidad**
 
-Hacer que un Sprite se vuelva invisible y luego visible nuevamente.
+_Alternar la visibilidad de un Sprite con la entrada del teclado._
 
-43. **Cambiar Escenas con Animación**
+# 43. **Cambiar Escenas con Animación**
 
-Animar la transición entre escenas.
+_Animar la transición entre escenas para crear una experiencia de usuario más fluida._
 
-44. **Juego de Memoria Visual**
+# 44. **Juego de Memoria Visual**
 
-Mostrar y ocultar Sprites, y el jugador debe recordar su ubicación.
+_Desarrollar un juego simple de memoria donde el jugador debe recordar y seleccionar Sprites ocultos._
 
-45. **Laberinto Sencillo**
+# 45. **Laberinto Sencillo**
 
-Crear un laberinto que el jugador debe navegar.
+_Crear un juego de laberinto simple donde el jugador navega a través de un laberinto para alcanzar un objetivo._
 
-46. **Temporizador de Cuenta Regresiva**
+# 46. **Temporizador de Cuenta Regresiva**
 
-Un temporizador que cuenta regresivamente y realiza una acción al terminar.
+_Implementar un temporizador que realiza una acción cuando llega a cero._
 
-47. **Simulador de Tráfico**
+# 47. **Simulador de Tráfico**
 
-Mover vehículos en diferentes direcciones y evitar colisiones.
+_Crear un juego simple donde se controla el tráfico para evitar colisiones._
 
-48. **Balanceo de Plataformas**
+# 48. **Balanceo de Plataformas**
 
-Crear plataformas que se inclinen con el peso del personaje.
+_Diseñar un juego que involucre plataformas que se inclinan basadas en el peso del jugador._
 
-49. **Simulador de Clima**
+# 49. **Simulador de Clima**
 
-Cambiar elementos visuales según el "clima" seleccionado.
+_Cambiar dinámicamente los efectos visuales para simular diferentes condiciones climáticas._
 
-50. **Juego de Pintar por Números**
+# 50. **Juego de Pintar por Números**
 
-Rellenar áreas de un dibujo con colores específicos.
+_Implementar un juego sencillo donde se colorean áreas basadas en números para revelar una imagen._
 
-51. **Crear un Sprite que Cambie de Forma**
+# 51. **Crear un Sprite que Cambie de Forma**
 
-Alternar entre diferentes formas o imágenes.
+_Alternar entre diferentes sprites o formas para un objeto._
 
-52. **Juego de Evitar la Lluvia**
+# 52. **Juego de Evitar la Lluvia**
 
-Mover un Sprite para evitar objetos que caen del cielo.
+_Mover un Sprite para esquivar objetos que caen del cielo._
 
-53. **Animación de Explosión Sencilla**
+# 53. **Animación de Explosión Sencilla**
 
-Mostrar una secuencia de Sprites para simular una explosión.
+_Crear una secuencia de animación para simular una explosión._
 
-54. **Crecimiento de Plantas**
+# 54. **Crecimiento de Plantas**
 
-Simular el crecimiento de una planta con diferentes etapas.
+_Simular el crecimiento de plantas con diferentes etapas de crecimiento._
 
-55. **Sistema Solar Básico**
+# 55. **Sistema Solar Básico**
 
-Mover planetas alrededor de un sol central.
+_Modelar un sistema solar básico con planetas orbitando alrededor de un sol._
 
-56. **Control de Sprite con Acelerómetro (si está disponible)**
+# 56. **Control de Sprite con Acelerómetro (si está disponible)**
 
-Usar datos del acelerómetro para mover un Sprite.
+_Usar el acelerómetro para controlar el movimiento de un Sprite._
 
-57. **Cambio de Gravedad**
+# 57. **Cambio de Gravedad**
 
-Invertir la gravedad en la escena con una tecla.
+_Permitir al usuario cambiar la dirección de la gravedad en el juego._
 
-58. **Juego de Disparos Simplificado**
+# 58. **Juego de Disparos Simplificado**
 
-Disparar proyectiles a objetivos en movimiento.
+_Crear un prototipo básico de un juego de disparos donde el jugador dispara a objetivos._
 
-59. **Patrones de Movimiento para Enemigos**
+# 59. **Patrones de Movimiento para Enemigos**
 
-Crear enemigos que se muevan en patrones específicos.
+_Diseñar enemigos que se muevan siguiendo patrones específicos._
 
-60. **Recoger y Usar Objetos**
+# 60. **Recoger y Usar Objetos**
 
-Recoger objetos que cambian la habilidad o apariencia del personaje.
+_Recoger objetos que cambian la habilidad o apariencia del personaje._
