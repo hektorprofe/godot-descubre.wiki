@@ -101,7 +101,25 @@ _Practicar el guardado y carga de escenas._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/4b893323-7ed6-441d-ad17-120ba0ab0538)
 
-07. **Explorar la Configuración del Proyecto**: _Aprender más sobre el proyecto y modificar el color de fondo._
+# 07. **Explorar la Configuración del Proyecto**
+
+_Aprender a configurar el proyecto y modificar el color de fondo._
+
+* En el menú `Proyecto` encontraremos diferentes opciones.
+* La más importante es `Configuración del Proyecto`, la abrimos.
+* En esta ventana podemos cambiar los parámetros del proyecto actual.
+* Tenemos muchas pestañas que iremos descubriendo a lo largo de la serie.
+* Vamos a centrarnos solo en la pestaña `General`.
+* Esta sección incluye muchas opciones para personalizar la aplicación.
+* Echemos un vistazo por encima a alguno de los grupos (`Aplicación` y `Monitor`).
+* Podemos cambiar el color de fondo del `Viewport` desed `Renderizado > Entorno`.
+* Un aviso que posiblemente os salga en la terminal de `Salida` es que el importador de Blender está activado, pero no configurado. 
+* Como no sabemos exactamente donde se encuentra la opción podemos filtrar por la palabra `blender`.
+* Si no tenéis el programa `Blender` desactivad la opción de `Sistema de archivos > Importar`.
+* Cerramos la ventana, `Guardar y reiniciar` y problema solucionado.
+* Ahora ya sabemos desde donde configurar el proyecto actual.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/49e39717-20c9-472a-a9d4-6fc0ec3e8c07)
 
 08. **Añadir un Nodo Sprite2D**: _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
 
