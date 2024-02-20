@@ -173,7 +173,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+    pass # Replace with function body.
 ```
 
 * Si nunca habéis programado esto será muy confuso, pero no os preocupéis. 
@@ -197,7 +197,7 @@ func _ready() -> void:
 
 ```gdscript
 func _ready() -> void:
-	print(¡Hola Godot!)
+    print("¡Hola Godot!")
 ```
 
 * Si ejecutamos el programa los cambios en el `Script` se guardarán automáticamente, también podemos hacer `Control+S`.
