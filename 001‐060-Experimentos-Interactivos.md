@@ -71,7 +71,7 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/e4346c18-84e2-4440-9b9f-2a1c118cadf7)
 
-06. **Guardado de Escenas**: _Practicar el guardado de escenas._
+06. **Guardado y Carga de Escenas**: _Practicar el guardado y carga de escenas._
 
 * Para ejecutar el juego se requiere por lo menos una escena. 
 * Podemos guardar la actual desde `Escena > Guardar Escena` o haciendo `Control+S`.
@@ -84,6 +84,8 @@
 * Si cerramos Godot, nos pedirá confirmar si queremos guardar los cambios.
 * En caso de que el sistema se detenga súbitamente los cambios pendientes no se guardarán.
 * Por eso es aconsejable guardar manualmente con `Control+S` después de cada modificación.
+* Cerramos la escena desde su pestaña en el `Viewport`.
+* Abrimos de nuevo la escena haciendo doble clic en ella desde el `File System`.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/4b893323-7ed6-441d-ad17-120ba0ab0538)
 
