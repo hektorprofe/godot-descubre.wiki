@@ -61,7 +61,7 @@
 05. **Explorar un Nodo 2D**: _Aprender sobre los Nodos 2D, sus propiedades y clases heredadas._
 
 * Trabajar con Nodos 2D requiere establecer la pantalla 2D en el `Viewport`.
-* Creamos un Nodo2D para utilizarlo como Nodo raíz desde `Otro Nodo > Node2D` o seleccionando `Escena 2D` directamente.
+* Creamos un `Nodo2D` para utilizarlo como Nodo raíz desde `Otro Nodo > Node2D` o seleccionando `Escena 2D` directamente.
 * Al seleccionar el `Nodo 2D` creado observamos el área `Inspector`.
 * La clase `Nodo 2D` tiene un grupo de propiedades llamado `Transform`, pero también hereda los grupos de propiedades `CanvasItem` y `Node`. Si revisamos de nuevo la jerarquía, la clase `CanvasItem` es subclase de `Node` y su vez es la superclase de `Node2D` y `Control`, de ahí que heredemos las propiedades de ambas. Haciendo una metáfora, la clase `CanvasItem` sería la madre de `Node2D` y `Node` su abuela.
 * Desplegar el grupo `Transform` y observar las propiedades de transformación.
