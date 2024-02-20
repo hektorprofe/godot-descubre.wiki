@@ -113,7 +113,7 @@ _Aprender a configurar el proyecto y modificar el color de fondo._
 * Esta sección incluye muchas opciones para personalizar la aplicación.
 * Echemos un vistazo por encima a alguno de los grupos (`Aplicación` y `Monitor`).
 * Podemos cambiar el color de fondo del `Viewport` desed `Renderizado > Entorno`.
-* Un aviso que posiblemente os salga en la terminal de `Salida` es que el importador de Blender está activado, pero no configurado. 
+* Un posible aviso en la terminal de `Salida` es que el importador de Blender está activado pero no configurado. 
 * Como no sabemos exactamente donde se encuentra la opción podemos filtrar por la palabra `blender`.
 * Si no tenéis el programa `Blender` desactivad la opción de `Sistema de archivos > Importar`.
 * Cerramos la ventana, `Guardar y reiniciar` y problema solucionado.
