@@ -142,7 +142,7 @@ _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/8bb1c172-1bec-411e-9a13-78155cfa7083)
 
-# 09. **Transformaciones de los Node2D**
+# 09. **Transformaciones de los Nodos 2D**
 
 _Experimentar con posicionar, rotar, escalar y torcer un Sprite._
 
