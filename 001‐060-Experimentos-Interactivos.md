@@ -142,7 +142,18 @@ _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/8bb1c172-1bec-411e-9a13-78155cfa7083)
 
-09. **Transformación de Rotación y Escalado:**: _Experimentar con rotar y escalar un Sprite._
+# 09. **Transformaciones de un Sprite2D:**
+
+_Experimentar con posicionar, rotar, escalar y torcer un Sprite._
+
+* Los `Nodos2D` soportan cuatro operaciones de transformación. Cada una se traduce en una serie de cálculos matemáticos que los motores realizan por nosotros:
+    * **Posicionar**: Desde el inspector o usando el modo movimiento `Q`.
+    * **Rotar**: Desde el inspector o usando el modo rotación `E`.
+    * **Escalar**: Desde el inspector o usando el modo escalar `S`
+    * **Torcer**: Desde el inspector.
+* Experimentar con los diferentes modos y transformaciones, observando las propiedades.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/7214d9bf-26f9-4426-b464-a8c07dfc729b)
 
 10. **Introducción a GDScript**: _Escribir un script simple que imprima "¡Hola, Godot!" en la consola._
 
