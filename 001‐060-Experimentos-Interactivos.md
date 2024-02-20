@@ -181,15 +181,15 @@ func _ready() -> void:
 * Arriba del todo la línea `extends Node2D` indica que el script extiende un `Nodo2D`, eso significa que desde el código del script tenemos acceso a las propiedades de esa clase de Nodo.
 * A continuación se definen dos conjuntos de código `_ready` y `_process`. La palabra delante `func` nos indica que esos conjuntos son `funciones` de código y están enlazadas, tal y como se explica en los comentarios encima de ellas.
 * Los comentarios no se interpretan, empiezan con un corchete `#` y nos permiten realizar anotaciones en el script.
-* Estas dos funciones están enlazadas a dos momentos durante la ejecución del nodo`. 
+* Estas dos funciones están enlazadas a dos momentos durante la ejecución del nodo. 
 * La función que nos interesa por ahora es `_ready`, la otra podemos borrarla. `Ready`, del inglés `preparado`, se llama cuando el nodo entra al árbol de escenas por primera vez, es decir, se ejecuta una sola vez al cargar la escena actual.
-* Dentro de la función encontramos una instrucción llamada `pass`, ésta no hace nada y solo se utiliza para indicar que la función está vacía. Es necesaria porque una función debe tener por lo menos una instrucción.
+* Dentro de la función encontramos una instrucción llamada `pass`, ésta no hace nada y solo se utiliza para indicar que la función está vacía. Es necesaria porque una función debe tener por lo menos una instrucción. Sabemos que está dentro de la función porque está a una tabulación o cuatro espacios respecto al resto del código del script. El editor nos muestra las tabulaciones con una flecha, eso nos ayuda a entenderlo mejor.
 * Vamos a borrar ese `pass` y a escribir nuestra primera instrucción de código, que como manda la tradición es un saludo.
 * Escribiremos `print()` y ejecutaremos el programa, veremos que no pasa nada.
-* Esto que hemos escrito es la llamda de una función llamada `print`. 
+* Esto que hemos escrito es la llamada de una función que nos proporciona Godot identificada con el nombre `print`. 
 * Las funciones son bloques de código con un nombre, sirven para organizar código en su interior y eso las hace reutilizables.
-* La función `print` permite mostrar datos en la terminal de `Salida`. Como no le hemos indicado ningún dato no se muestra nada.
-* Pero si le pasamos un número la cosa cambiará `print(12345)`.
+* En este caso la función `print()` permite mostrar datos en la terminal de `Salida`. Como no le hemos indicado ningún dato no se muestra nada. Podemos consultar la documentación de la función `print()` presionando `Control+Clic` en ella, pero está en inglés.
+* Si le pasamos un número entre los paréntesis la cosa cambiará `print(12345)`.
 * Un número no dice mucho, mejor intentemos escribr un texto `print(¡Hola Godot!)`.
 * Veréis que no es necesario ejecutar el programa para ver que tenemos un error, la línea es incorrecta.
 * Un texto es un tipo de dato especial con sus propias normas de escritura.
