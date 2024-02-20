@@ -1,4 +1,4 @@
-### 01. **Ejecutar Godot por Primera Vez** 
+# 01. **Ejecutar Godot por Primera Vez** 
 
 _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
@@ -16,7 +16,9 @@ _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
 
-02. **Explorar el Administrador de Proyectos**: _Aprender a nombrarlo y seleccionar un directorio._
+### 02. **Explorar el Administrador de Proyectos**
+
+_Aprender a nombrarlo y seleccionar un directorio._
 
 * Abrir el `Administrador de Proyectos`.
 * Crear un proyecto llamado `Descubre Godot`, crear su carpeta y comentar las opciones del `Renderizador`.
@@ -29,7 +31,9 @@ _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/75e2f1b7-0b0e-4797-9a80-2435e1a807f7)
 
-03. **Explorar la Interfaz del Motor**: _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
+# 03. **Explorar la Interfaz del Motor**
+
+_Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
 * Abrir el proyecto `Descubre Godot`.
 * Explicar que un motor es un programa complejo con muchas posibilidades, fácilmente abrumador.
@@ -45,7 +49,9 @@ _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/97aedccd-c8e8-4d57-97f2-83b8b3cb57eb)
 
-04. **Explorar la jerarquía de Nodos**: _Aprender sobre los Nodos de Godot._
+# 04. **Explorar la jerarquía de Nodos**
+
+_Aprender sobre los Nodos de Godot._
 
 * Godot se basa en la idea de crear escenas que a su vez pueden formar parte de otras escenas, como una jerarquía.
 * Una escena sirve solo para representar un escenario, sino que en ellas podemos moldear las entidades que forman el proyecto. Por ejemplo los personajes, enemigos, objetos decorativos, interactivos y muchísimo más.
@@ -60,7 +66,9 @@ _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/a6cb45c3-8c10-4f36-8ab4-1ab626f34d19)
 
-05. **Explorar un Nodo 2D**: _Aprender sobre los Nodos 2D, sus propiedades y clases heredadas._
+# 05. **Explorar un Nodo 2D**
+
+_Aprender sobre los Nodos 2D, sus propiedades y clases heredadas._
 
 * Trabajar con Nodos 2D requiere establecer la pantalla 2D en el `Viewport`.
 * Creamos un `Nodo2D` para utilizarlo como Nodo raíz desde `Otro Nodo > Node2D` o seleccionando `Escena 2D` directamente.
@@ -73,7 +81,9 @@ _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/e4346c18-84e2-4440-9b9f-2a1c118cadf7)
 
-06. **Guardado y Carga de Escenas**: _Practicar el guardado y carga de escenas._
+# 06. **Guardado y Carga de Escenas**
+
+_Practicar el guardado y carga de escenas._
 
 * Para ejecutar el juego se requiere por lo menos una escena. 
 * Podemos guardar la actual desde `Escena > Guardar Escena` o haciendo `Control+S`.
