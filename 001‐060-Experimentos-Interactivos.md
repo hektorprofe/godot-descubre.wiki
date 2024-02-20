@@ -194,13 +194,14 @@ func _ready() -> void:
 * Veréis que no es necesario ejecutar el programa para ver que tenemos un error, la línea es incorrecta.
 * Un texto es un tipo de dato especial con sus propias normas de escritura.
 * Para que Godot sepa que ese mensaje es un texto debemos escribirlo entre comillas dobles o simples, como en Python.
-* Si ejecutamos el programa los cambios en el `Script` se guardarán automáticamente, también podemos hacer `Control+S`.
-* Felicidades, habéis creado vuestro primer programa utilizando código.
 
 ```gdscript
 func _ready() -> void:
 	print(¡Hola Godot!)
 ```
+
+* Si ejecutamos el programa los cambios en el `Script` se guardarán automáticamente, también podemos hacer `Control+S`.
+* Felicidades, habéis creado vuestro primer programa utilizando código.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/7d4de236-eb6b-4aef-8a5a-6672beb51112)
 
