@@ -67,7 +67,7 @@
 * Desplegar el grupo "Transform" y observar las propiedades de transformación.
 * Mover el "Nodo2D" con el mouse arrastrándolo con el modo de selección activo (tecla Q).
 * Observar como se modifican las propiedades de posición X e Y, para el alto y ancho respectivo de la esquina superior izquierda.
-* Reiniciar la posición usando el ícono de la "flecha giratoria".
+* Reiniciar la posición usando el ícono de la "flecha giratoria" o Control+Z.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/e4346c18-84e2-4440-9b9f-2a1c118cadf7)
 
