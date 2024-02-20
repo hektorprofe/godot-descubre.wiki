@@ -176,8 +176,7 @@ func _ready() -> void:
     pass # Replace with function body.
 ```
 
-* Si nunca habéis programado esto será muy confuso, pero no os preocupéis. 
-* Lo más importante es entender lo que el código está explicando.
+* Si nunca habéis programado esto será muy confuso, pero no os preocupéis. Más que saber de memoria las instrucciones, lo importante es hacerse una idea de lo que el código está haciendo.
 * Arriba del todo la línea `extends Node2D` indica que el script extiende un `Nodo2D`, eso significa que desde el código del script tenemos acceso a las propiedades de esa clase de Nodo.
 * A continuación se definen dos conjuntos de código `_ready` y `_process`. La palabra delante `func` nos indica que esos conjuntos son `funciones` de código y están enlazadas, tal y como se explica en los comentarios encima de ellas.
 * Los comentarios no se interpretan, empiezan con un corchete `#` y nos permiten realizar anotaciones en el script.
