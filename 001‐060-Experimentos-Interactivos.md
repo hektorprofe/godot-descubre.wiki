@@ -121,7 +121,26 @@ _Aprender a configurar el proyecto y modificar el color de fondo._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/49e39717-20c9-472a-a9d4-6fc0ec3e8c07)
 
-08. **Añadir un Nodo Sprite2D**: _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
+# 08. **Añadir un Nodo Sprite2D**
+
+_Aprender a añadir un nodo Sprite2D y asignarle una imagen._
+
+* Nuestro `Node2D` es muy aburrido, vamos a configurarle una imagen.
+* Para integrar una imagen en el espacio 2D del juego necesitamos establecerla como un `Sprite`.
+* Todos los proyectos de Godot traen una imagen `icon.svg` que podemos usar de referencia.
+* Podemos añadir un nuevo nodo de tipo `Sprite2D` y configurar su textura arrastrándola al campo.
+* Al hacerlo la textura se creará automáticamente como una `CompressedTexture2D`.
+* Si arrastramos el `icon.svg` al `Viewport` se creará un nodo `Sprite2D` automáticamente.
+* Ahora tenemos dos nodos `Sprite2D` hijos de `Node2D`, esto nos permite por ejemplo esconder sus nodos hijos utilizando el icono del `ojo`.
+* También podemos moverlos en conjunto (`W`), ya que los hijos siempre están posicionados en referencia a la posición del padre.
+* Vamos a dejar por defecto la posición `(0,0)` del nodo padre.
+* El nombre `Node2D` no dice mucho, podemos cambiarlo por el de la escena `Main`.
+* Si ejecutamos el proyecto `F5` podemos ver el resultado final.
+* Detenemos la ejecución `F8`
+* Borramos uno de los dos `Sprite2D` seleccionandolo (`Q`) y pulsando `Suprimir`.
+* Guardamos la escena `Control+S`.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/8bb1c172-1bec-411e-9a13-78155cfa7083)
 
 09. **Transformación de Rotación y Escalado:**: _Experimentar con rotar y escalar un Sprite._
 
