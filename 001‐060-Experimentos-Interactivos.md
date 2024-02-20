@@ -49,7 +49,7 @@ _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/97aedccd-c8e8-4d57-97f2-83b8b3cb57eb)
 
-# 04. **Explorar la jerarquía de Nodos**
+# 04. **Explorar la Jerarquía de Nodos**
 
 _Aprender sobre los Nodos de Godot._
 
