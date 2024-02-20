@@ -71,7 +71,20 @@
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/e4346c18-84e2-4440-9b9f-2a1c118cadf7)
 
-06. **Guardar y Cargar Proyectos y Escenas**: _Practicar el guardado y carga de proyecto y escenas._
+06. **Guardado de Escenas**: _Practicar el guardado de escenas._
+
+* Para poder ejecutar el juego se requiere por lo menos una escena. Podemos guardar la actual en `Escena > Guardar Escena` o haciendo `Control+S`.
+* Una buena práctica consiste en crear un directorio `scenes` para organizar ahí nuestras escenas.
+* Podemos guardarla como `Main.tscn`, que significa "principal" en inglés.
+* Presionamos el botón de reproducir o  `F5` y "Seleccionar actual" para establecerla como escena principal.
+* Se ejecutará el proyecto con ese color gris de fondo automáticamente.
+* Para detener el proyecto podemos cerrarlo o presionar `F8`.
+* Si tenemos cambios sin guardar en la escena, el título de la ventana empezará con `(*)`.
+* Si cerramos Godot, nos pedirá confirmar si queremos guardar los cambios.
+* En caso de que el sistema se detenga súbitamente los cambios pendientes no se guardarán.
+* Por eso es aconsejable guardar manualmente con `Control+S` después de cada modificación.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/4b893323-7ed6-441d-ad17-120ba0ab0538)
 
 07. **Explorar la Configuración del Proyecto**: _Aprender más sobre el proyecto y modificar el color de fondo._
 
