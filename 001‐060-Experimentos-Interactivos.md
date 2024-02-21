@@ -519,10 +519,11 @@ _Mostrar cómo `match` puede usarse como una estructura de control de flujo._
 * Las condiciones `if-elif-else` son perfectas para la mayoría de casos, especialmente cuando las condiciones implican variables. 
 * Ahora bien, existe otra forma de condicionar el código cuando queremos comprobar múltiples casos con valores literales.
 * En el desarrollo de videojuegos el caso más ilustrativo es lo que se conoce como una máquina de estados.
-* Supongamos que necesitamos gestionar los diferentes estados de un personaje que podemos codificar mediante cadenas de texto.
-* Podemos utilizar unos bloques `if-elif-else` para ejecutar el código pertinente en cada caso:
+* Supongamos que necesitamos gestionar los diferentes estados de un personaje que podemos codificar mediante cadenas de texto. Podemos utilizar unos bloques `if-elif-else` para ejecutar el código pertinente en cada caso:
 
  ```gdscript
+var estado = "parado"
+
 if estado == "parado":
     print("El personaje está parado")
 elif estado == "caminar":
