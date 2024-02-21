@@ -512,9 +512,50 @@ func comparar_numeros(numero1, numero2) -> void:
 
 * Como véis las condiciones nos permiten llevar el código por diferentes caminos, añadiendo todavía más dinamismo a nuestro código.
 
-# 14. **Uso de match para Control de Flujo**
+# 14. **Match para Controlar el Flujo**
 
-_Mostrar cómo `match` puede usarse como una estructura de control de flujo similar a switch en otros lenguajes._
+_Mostrar cómo `match` puede usarse como una estructura de control de flujo._
+
+* Las condiciones `if-elif-else` son perfectas para la mayoría de casos, especialmente cuando las condiciones implican variables. 
+* Ahora bien, existe otra forma de condicionar el código cuando queremos comprobar múltiples casos con valores literales.
+* En el desarrollo de videojuegos el caso más ilustrativo es lo que se conoce como una máquina de estados.
+* Supongamos que necesitamos gestionar los diferentes estados de un personaje que podemos codificar mediante cadenas de texto.
+* Podemos utilizar unos bloques `if-elif-else` para ejecutar el código pertinente en cada caso:
+
+ ```gdscript
+if estado == "parado":
+    print("El personaje está parado")
+elif estado == "caminar":
+    print("El personaje está caminando")
+elif estado == "correr":
+    print("El personaje está corriendo")
+elif estado == "atacar":
+    print("El personaje está atacando")
+else:
+    print("El personaje está haciendo otra cosa")
+```
+
+* Como véis el código es funcional pero tenemos que escribir constantemente `if estado ==` y lo que sea.
+* Godot incluye una instrucción llamada `match` para ejecutar casos específicos. La sintaxis de uso es la siguiente:
+
+ ```gdscript
+var estado = "parado"
+
+match estado:
+    "parado":
+        print("El personaje está parado")
+    "caminar":
+        print("El personaje está caminando")
+    "correr":
+        print("El personaje está corriendo")
+    "atacar":
+        print("El personaje está atacando")
+    _:
+        print("El personaje está haciendo otra cosa")
+```
+
+* Es una instrucción bastante sencilla, pero hay que prestar atención a la correcta indentación de cada bloque anidado. 
+* También fijaros que el caso por defecto se escribe con un simbolo `_`, lo que equivaldría al `else` de una condición `if`.
 
 # 15. **Arrays Básicos**
 
