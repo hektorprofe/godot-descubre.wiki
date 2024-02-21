@@ -558,7 +558,7 @@ match estado:
 * Es una instrucción bastante sencilla, pero hay que prestar atención a la correcta indentación de cada bloque anidado. 
 * También fijaros que el caso por defecto se escribe con un simbolo `_`, lo que equivaldría al `else` de una condición `if`.
 
-# 15. **Diccionarios de datos**
+# 15. **Diccionarios de Datos**
 
 _Enseñar a usar diccionarios para almacenar pares de clave-valor._
 
