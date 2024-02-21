@@ -204,7 +204,7 @@ func _ready() -> void:
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/7d4de236-eb6b-4aef-8a5a-6672beb51112)
 
-# 11. **Variables Simples**
+# 11. **Literales y Variables Simples**
 
 _Explicar cómo declarar y usar variables para almacenar valores como números y cadenas._
 
@@ -221,56 +221,56 @@ _Explicar cómo declarar y usar variables para almacenar valores como números y
 
 ```gdscript
 func _ready() -> void:
-	var mensaje = "¡Hola Godot!"
+    var mensaje = "¡Hola Godot!"
 ```
 
 * Al asignar mediante el operador igual un dato a la variable `mensaje`, podemos hacer uso de su valor donde lo necesitamos.
 
 ```gdscript
 func _ready() -> void:
-	var mensaje = "¡Hola Godot!"
-	print(mensaje)
-	print(mensaje)
-	print(mensaje)
+    var mensaje = "¡Hola Godot!"
+    print(mensaje)
+    print(mensaje)
+    print(mensaje)
 ```
 
 * Utilizar variables con diferentes datos nos permite organizar la información de forma lógica:
 
 ```gdscript
 func _ready() -> void:
-	var nombre = "Hector"
-	var nacimiento = 1989
-	print(nombre, nacimiento)  # Hector1989
+    var nombre = "Hector"
+    var nacimiento = 1989
+    print(nombre, nacimiento)  # Hector1989
 ```
 
 * La función `print()` nos permite pasar múltiples valores, tanto de variablesa como literales:
 
 ```gdscript
 func _ready() -> void:
-	var nombre = "Hector"
-	var nacimiento = 1989
-	print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
+    var nombre = "Hector"
+    var nacimiento = 1989
+    print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
 ```
 
 * De forma intuitiva podemos utilizar operadores matemáticos para operar números. Por ejemplo:	
 
 ```gdscript
 func _ready() -> void:
-	var nombre = "Hector"
-	var nacimiento = 1989
-	print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
-	var edad = 2024 - nacimiento
-	print("Tengo o voy a complir", edad, " años")  # Tengo o voy a complir 35 años
+    var nombre = "Hector"
+    var nacimiento = 1989
+    print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
+    var edad = 2024 - nacimiento
+    print("Tengo o voy a complir", edad, " años")  # Tengo o voy a complir 35 años
 ```
 
 * Si no necesitamos almacenar un dato en la memoria, no es necesario asignarlo a una variable:
 
 ```gdscript
 func _ready() -> void:
-	var nombre = "Hector"
-	var nacimiento = 1989
-	print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
-	print("Tengo o voy a complir ", 2024-nacimiento, " años")  # Tengo o voy a complir 35 años
+    var nombre = "Hector"
+    var nacimiento = 1989
+    print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
+    print("Tengo o voy a complir ", 2024-nacimiento, " años")  # Tengo o voy a complir 35 años
 ```
 
 * ¿Os ha quedado clara la diferencia entre un valor literal y una variable?
