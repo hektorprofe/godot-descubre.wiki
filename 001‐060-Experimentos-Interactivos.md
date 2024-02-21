@@ -558,17 +558,17 @@ match estado:
 * Es una instrucción bastante sencilla, pero hay que prestar atención a la correcta indentación de cada bloque anidado. 
 * También fijaros que el caso por defecto se escribe con un simbolo `_`, lo que equivaldría al `else` de una condición `if`.
 
-# 15. **Arrays Básicos**
+# 15. **Diccionarios de Datos**
+
+_Enseñar a usar diccionarios para almacenar pares de clave-valor._
+
+# 16. **Arrays de Datos**
 
 _Explicar cómo crear y manipular arrays para almacenar múltiples valores._
 
-# 16. **Bucles For Simples**
+# 17. **Bucles For Simples**
 
 _Introducir bucles para ejecutar un bloque de código múltiples veces._
-
-# 17. **Diccionarios para Almacenar Datos**
-
-_Enseñar a usar diccionarios para almacenar pares de clave-valor._
 
 # 18. **Movimiento Básico**
 
