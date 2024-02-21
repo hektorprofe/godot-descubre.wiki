@@ -375,9 +375,7 @@ func _ready() -> void:
     print(numero1, "+", numero2, "=", resultado)  # 15+7=22
 ```
 
-* Os reto a programar otras tres funciones llamadas `restar`, `multiplicar` y `dividir` para hacer lo propio con dos números.
-* Los símbolos de las operaciones son `-`, `*` y `/` respectivamente.
-* No olvidéis devolver un tipo decimal `float` en la función dividir.
+* Os reto a programar otras tres funciones llamadas `restar`, `multiplicar` y `dividir` para hacer lo propio con dos números. Los símbolos de las operaciones son `-`, `*` y `/` respectivamente y no olvidéis devolver un tipo decimal `float` en la función dividir. ¡Muchos ánimos!
 
 # 13. **If/Else Básico**
 
