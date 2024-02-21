@@ -558,9 +558,73 @@ match estado:
 * Es una instrucción bastante sencilla, pero hay que prestar atención a la correcta indentación de cada bloque anidado. 
 * También fijaros que el caso por defecto se escribe con un simbolo `_`, lo que equivaldría al `else` de una condición `if`.
 
-# 15. **Diccionarios de Datos**
+# 15. **Diccionarios de datos**
 
 _Enseñar a usar diccionarios para almacenar pares de clave-valor._
+
+* Con lo visto ya podemos crear `Scripts` para jugar con las propiedades de los Nodos, pero antes quiero enseñaros otro concepto importante.
+* Hemos aprendido que las variables nos permiten almacenar un dato en su interior, pudiendo ser estos números, cadenas de texto y booleanos
+* Pero, ¿y si necesitamos manejar múltiples datos? ¿Tenemos que crear una variable para cada uno? Pues no porque para eso existen las estructuras.
+* En esta serie aprenderemos dos estructuras de datos, los diccionarios y los arreglos. Empecemos por los primeros que son más sencillos.
+* Un diccionario es una estructura que permite almacenar pares en clave y valor. ¿Qué significa esto?
+* Pensad simplemente en un diccionario normal y corriente, las palabras son claves y los significados son sus valores.
+* Vamos a recrear un diccionario utilizando una estructura diccionario, es muy fácil:
+
+```gdscript
+var diccionario = {
+    'abeja': "Insecto amarillo y negro que fabrica miel y cera.",
+    'escalera': "Construcción que sirve para subir y bajar de un piso a otro.",
+    'hospital': "Lugar en el que se trata y cura a personas enfermas.",
+    'oro': "Metal de color amarillo muy utilizado para hacer joyas."
+}
+
+print(diccionario)
+```
+
+* Prestad atención a la sintaxis, entre llaves `{}` cada registro en clave-valor se separa con `:` y ente ellos se separan con `,`.
+* Ahora para utilizar el diccionario es tan fácil como utilizar hacer referencia a su clave entre corchetes:
+
+```gdscript
+print(diccionario['abeja'])
+print(diccionario['oro'])
+```
+
+* En el desarrollo de videojuegos, los diccionarios son una forma ágil de almacenar registros mapeados en conjunto con los arreglos.
+* No tienen mucha más dificultad, solo comentar que podemos crear y modificar los pares a través de la clave como si fueran variables:
+
+```gdscript
+diccionario['carretera'] = "Este registro lo creamos sobre la marcha."
+print(diccionario['carretera'])
+
+diccionario['carretera'] = "Camino asfaltado por el que circulan vehículos."
+print(diccionario['carretera'])
+```
+
+* Y si queremos borrar un registro utilizaremos un método llamado `.erase()` pasándole la clave.
+* Los métodos son funciones internas que tienen las estructuras y otros tipos de datos que se ejecutan con un `.`:
+
+```gdscript
+diccionario.erase('carretera')
+```
+
+* Si la clave no existe se mostrará un error al intentar acceder a su valor:
+
+```gdscript
+print(diccionario['carretera'])  # Error
+```
+
+* Una forma muy útil que tiene GDScript para saber si una clave existe en un diccionario antes de consultarla es con la sintaxis `if _ in`:
+
+```gdscript
+diccionario.erase('carretera')
+
+if "carretera" in diccionario:
+    print(diccionario['carretera'])
+else:
+    print("La clave 'carretera' no existe en el diccionario")
+```
+
+* Os animo a experimentar creando un diccionario de traducciones. Podéis almacenar en la clave palabras de colores como `azul`, `rojo`, `verde`... Y en los valores una traducción del color a otro idioma, por ejemplo en inglés `blue`, `red`, `green`... A ver qué se os ocurra para practicar.
 
 # 16. **Arrays de Datos**
 
