@@ -619,7 +619,7 @@ print(diccionario['carretera'])  # Error
 diccionario.erase('carretera')
 
 if "carretera" in diccionario:
-    print(diccionario['carretera'])
+    print(diccionario['carretera'])  # No falla
 else:
     print("La clave 'carretera' no existe en el diccionario")
 ```
