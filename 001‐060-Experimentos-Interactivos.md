@@ -281,6 +281,104 @@ func _ready() -> void:
 
 _Enseñar a definir y llamar funciones para ejecutar bloques de código._
 
+* ¿Recordáis cuando hablamos de que las funciones son bloques de código reutilizable?
+* Godot nos proporciona dos tipos de funciones, las de uso general y las especiales.
+* La función `print()` es una función de uso general disponible en cualquier lugar y momento. 
+* Mientras que las funciones como `_ready` son especiales y están ligadas a momentos de ejecución del programa.
+* Estas funciones especiales se llaman automáticamente y lo que hacemos al pregramarlas en un script es sobreescribirlas.
+* Al sobreescribir una función especial podemos ejecutar nuestro propio código en un momento especifico del ciclo de juego.
+* Pero quizá haya momentos en que necesitemos una función más personalizada que Godot no nos proporciona.
+* Es entonces cuando podemos optar por programar nuestras propias funciones de código reutilizable.
+* Para programar una función lo haremos en el bloque principal siguiendo el ejemplo de `_ready`:
+
+```gdscript
+func saludar() -> void:
+    print("¡Hola Godot!")
+
+func _ready() -> void:    
+    # ...
+```
+
+* La palabra `void` hace referencia a un tipo de dato vacío y al indicarla con la flecha después del nombre de la función significa que la función no retorna ningún valor explícito. Aunque no es obligatorio ponerlo, ayuda a entender de un vistazo si se retorna algo o no.
+* Una vez tenemos definida nuestra función tenemos que llamarla, hacerlo es tan sencillo como ejecutar su nombre con los paréntesis:
+
+```gdscript
+func saludar() -> void:
+    print("¡Hola Godot!")
+
+func _ready() -> void:    
+    saludar()   
+    saludar()   
+    saludar()
+```
+
+* Una función puede recibir y retornar datos, veamos como podemos recibir información para usarla en su interior de forma dinámica.
+* Si durante la definición indicamos el nombre de una o más variables, es como si definiéramos esas variables dentro de la función.
+* Estas variables se denominan parámetros de la función y permiten capturar los datos por el orden que se le envían:
+
+```gdscript
+func saludar(nombre) -> void:
+    print("¡Hola ", nombre, ", muchos ánimos aprendiendo Godot!")
+
+func _ready() -> void:    
+    saludar("Ana")   
+    saludar("Marcos")   
+```
+
+* Una misma función con distintos valores de entrada generando diferentes resultados, es es la clave del código dinámico y la reutilización.
+* Hagamos otro ejemplo muy sencillo para ilustrar como se retorna un valor desde una función.
+* Supongamos que necesitamos programar una función llamada `sumar` que recibe dos números y debe mostrar el resultado:
+
+```gdscript
+func sumar(a, b) -> void:    
+    print(a+b)
+
+func _ready() -> void:    
+    sumar(10, 5)  # 15
+    sumar(-3, 10)  # 7 
+```
+
+* Esta función es correcta, el problema es que no nos da mucho juego, porque imaginad que queremos sumar el resultado de la primera llamada `10 y 5` al resultado de la segunda `-3 y 10`. ¿Cómo podemos hacerlo?
+* Para conseguir esto podemos retornar el valor resultante en lugar de mostrarlo por pantalla con un `print()`, fijaros:
+
+```gdscript
+func sumar(a, b) -> void:    
+    return a+b
+```
+
+* Al retornar un valor podemos indicar de qué tipo es. En este caso se trata de un número entero, por lo que pondremos `int`. Si fuera un número decimal pondriamos `float` y para una cadena de texto el identificador sería `String`:
+
+```gdscript
+func sumar(a, b) -> int:    
+    return a+b
+
+func _ready() -> void:       
+    sumar(10, 5)  # 15
+    sumar(-3, 10)  # 7 
+```
+
+* Al ejecutar este código no se muestra ninguna salida, podemos pasar las llamadas directamente a un `print()` para que interprete el resultado de la llamada como un número:
+
+```gdscript
+func _ready() -> void:       
+    print(sumar(10, 5))  # 15
+    print(sumar(-3, 10))  # 7 
+```
+
+* Pero otra cosa más interesante que podemos hacer es asignar el resultado de las llamadas a dos variables para reutilizarlas:
+
+```gdscript
+func _ready() -> void:       
+    var numero1 = sumar(10, 5)  # 15
+    var numero2 = sumar(-3, 10)  # 7 
+    var resultado = numero1 + numero2  # 22
+    print(numero1, "+", numero2, "=", resultado)  # 15+7=22
+```
+
+* Os reto a programar otras tres funciones llamadas `restar`, `multiplicar` y `dividir` para hacer lo propio con dos números.
+* Los símbolos de las operaciones son `-`, `*` y `/` respectivamente.
+* No olvidéis devolver un tipo decimal `float` en la función dividir.
+
 # 13. **If/Else Básico**
 
 _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código basados en ciertas condiciones._
