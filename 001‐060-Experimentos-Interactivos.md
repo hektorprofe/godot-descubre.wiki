@@ -206,7 +206,76 @@ func _ready() -> void:
 
 # 11. **Variables Simples**
 
-_Explicar cómo declarar y usar variables para almacenar valores como números, cadenas, etc._
+_Explicar cómo declarar y usar variables para almacenar valores como números y cadenas._
+
+* En el anterior experimento nos ha quedado claro que al programar no es lo mismo referirnos a un número que a un texto. 
+* Mientras que un número se puede escribir directamente, una cadena de texto requiere delimitarla entre comillas simples o dobles.
+* Si sois nuevos en el mundo de la programación, tenéis que grabaros a fuego que la utilidad de programar es manipular información.
+* Una información que se representa en forma de datos de diferentes tipos, como por ejemplo los números y las cadenas de texto.
+* Cuando llamamos a la función `print("¡Hola Godot!")` con una cadena de texto, estamos pasando un dato con un valor literal.
+* Los datos literales se almacenan temporalmente en algún lugar desconocido de la memoria del sistema hasta que se utilizan.
+* Sin embargo, a veces queremos saber donde se encuentra ese dato para poder reutilizarlo y ahí es donde aparecen las variables.
+* Una variable es la consecuencia de almacenar un dato en un lugar de la memoria identificado con un nombre.
+* Siempre que sepamos el nombre de la variable podemos recuperar el valor del dato que hemos guardado en su interior.
+* En Godot podemos definir una variable con la palabra clave `var` de la siguiente forma:
+
+```gdscript
+func _ready() -> void:
+	var mensaje = "¡Hola Godot!"
+```
+
+* Al asignar mediante el operador igual un dato a la variable `mensaje`, podemos hacer uso de su valor donde lo necesitamos.
+
+```gdscript
+func _ready() -> void:
+	var mensaje = "¡Hola Godot!"
+	print(mensaje)
+	print(mensaje)
+	print(mensaje)
+```
+
+* Utilizar variables con diferentes datos nos permite organizar la información de forma lógica:
+
+```gdscript
+func _ready() -> void:
+	var nombre = "Hector"
+	var nacimiento = 1989
+	print(nombre, nacimiento)  # Hector1989
+```
+
+* La función `print()` nos permite pasar múltiples valores, tanto de variablesa como literales:
+
+```gdscript
+func _ready() -> void:
+	var nombre = "Hector"
+	var nacimiento = 1989
+	print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
+```
+
+* De forma intuitiva podemos utilizar operadores matemáticos para operar números. Por ejemplo:	
+
+```gdscript
+func _ready() -> void:
+	var nombre = "Hector"
+	var nacimiento = 1989
+	print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
+	var edad = 2024 - nacimiento
+	print("Tengo o voy a complir", edad, " años")  # Tengo o voy a complir 35 años
+```
+
+* Si no necesitamos almacenar un dato en la memoria, no es necesario asignarlo a una variable:
+
+```gdscript
+func _ready() -> void:
+	var nombre = "Hector"
+	var nacimiento = 1989
+	print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
+	print("Tengo o voy a complir ", 2024-nacimiento, " años")  # Tengo o voy a complir 35 años
+```
+
+* ¿Os ha quedado clara la diferencia entre un valor literal y una variable?
+* Aunque ambos representan información, los valores literales no se pueden reutilizar pero las variables sí.
+* Aprenderemos mucho más sobre la marcha así que por ahora dejémoslo aquí.
 
 # 12. **Funciones Sencillas**
 
