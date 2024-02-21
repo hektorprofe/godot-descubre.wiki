@@ -386,9 +386,131 @@ func _ready() -> void:
 
 * Os reto a programar otras tres funciones llamadas `restar`, `multiplicar` y `dividir` para hacer lo propio con dos números. Los símbolos de las operaciones son `-`, `*` y `/` respectivamente y no olvidéis devolver un tipo decimal `float` en la función dividir. ¡Muchos ánimos!
 
-# 13. **If/Else Básico**
+# 13. **Condición If/Else Básica**
 
-_Mostrar cómo usar condiciones para ejecutar diferentes bloques de código basados en ciertas condiciones._
+_Mostrar cómo usar condiciones para ejecutar diferentes bloques de código._
+
+* En la programación hay dos conceptos elementales relacionados con el control de flujo: las condiciones y los bucles. 
+* Centrémonos en las primeras, gracias a las cuales podemos ejecutar un bloque de código o no dependiendo del valor de una variable.
+* Para determinar si la condición se cumple es imprescindible saber comparar valores, así que empecemos por ahí.
+* A parte de los tipos de datos numéricos como enteros `int` o decimales `float` y textos `String`, existe otro tipo básico llamado `bool`.
+* Un dato booleano, también conocido como lógico, es un dato que solo puede representar dos valores: verdadero `true` y falso `false`.
+
+```gdscript
+func _ready() -> void:       
+    var booleano = true
+    print(booleano)  # true
+```
+
+* El tipo lógico es muy especial porque sus dos valores son lo contrario uno del otro.
+* Mediante el operador de negación `!` o `not` podemos cambiar de valor un booleano a su contrario:
+
+```gdscript
+func _ready() -> void:       
+    var booleano = true
+    print(booleano, !booleano, not booleano, !false)
+```
+
+* Lo interesante es que las operaciones comparativas siempre devuelven un booleano `true` o `false`.
+* Las dos operaciones comparativas básicas permiten saber si dos valores son iguales `==` o distintos `!=`:
+
+```gdscript
+func _ready() -> void:   
+    print(true == false)       # false
+    print(true != false)       # true
+    print("Godot" == "Godot")  # true
+    print("Godot" == "godot")  # false
+    print("Godot" != "godot")  # true
+    print(7 == 3)              # false
+    print(7 != 3)              # true
+```
+
+* Los datos numéricos permiten además las comparaciones mayor `>`, menor `<`, mayor o igual `>=` y menor o igual `<=`:
+
+```gdscript
+func _ready() -> void:   
+    print(true == false)       # false
+    print(true != false)       # true
+    print("Godot" == "Godot")  # true
+    print("Godot" == "godot")  # false
+    print("Godot" != "godot")  # true
+    print(7 == 3)              # false
+    print(7 != 3)              # true
+    print(7 > 3)               # true
+    print(7 >= 7)              # true
+    print(7 < 3)               # false
+    print(7 <= 3)              # false
+```
+
+* El quid de la cuestión es utilizar el resultado de una comparación como fuente para condicionar el código.
+* Mediante la instrucción `if` podemos crear un bloque de código condicionando a una expresión booleana verdadera `true`:
+
+```gdscript
+func _ready() -> void:   
+    if true:
+        print("if true se ejecuta?")
+    if false:
+        print("if false se ejecuta?")
+```
+
+* Si utilizamos una comparación en una función con un par de parámetros podemos hacerlo más dinámico:
+
+```gdscript
+func comparar_palabras(palabra1, palabra2) -> void:
+    if palabra1 == palabra2:
+        prints(palabra1, palabra2, "-> Es la misma palabra")
+    if palabra1 != palabra2:
+        prints(palabra1, palabra2, "-> Son palabras distintas")
+
+func _ready() -> void:   
+    comparar_palabras("Godot", "Godot")
+    comparar_palabras("Godot", "godot")
+```
+
+* El bloque que contiene las instrucciones del `if` tiene una contraparte llamada instrucción `else` que si la encadenamos al `if` permite ejecutar un código cuando la expresión evaluada es `false`. Esto nos ahorrarná escribir dos `if` contrarios:
+
+```gdscript
+func comparar_palabras(palabra1, palabra2) -> void:
+    if palabra1 == palabra2:
+        prints(palabra1, palabra2, "-> Es la misma palabra")
+    else:
+        prints(palabra1, palabra2, "-> Son palabras distintas")
+
+func _ready() -> void:   
+    comparar_palabras("Godot", "Godot")
+    comparar_palabras("Godot", "godot")
+```
+
+* Por último debéis saber que existe la posibilidad de encadenar una o múltiples instrucciones `elif` entre un `if` y un `else` para comprobar otros caso. Para ilustrarlo vamos a crear una función llamada `comparar_numeros` que te diga si un número es mayor, menor o igual que otro:
+
+```gdscript
+func comparar_numeros(numero1, numero2) -> void:
+    if numero1 > numero2:
+        prints(numero1, "es mayor que", numero2)
+    elif numero1 < numero2: 
+        prints(numero1, "es menor que", numero2)
+    elif numero1 == numero2: 
+       prints(numero1, "es igual que", numero2)
+
+func _ready() -> void:   
+    comparar_numeros(100, 99)
+    comparar_numeros(55, 72)
+    comparar_numeros(38, 38)
+```
+
+* Cuando sabemos que no hay más posibilidades, siempre podemos programar un `else` al final como caso por defecto y funcionará igual:
+
+```gdscript
+func comparar_numeros(numero1, numero2) -> void:
+    if numero1 > numero2:
+        prints(numero1, "es mayor que", numero2)
+    elif numero1 < numero2: 
+        prints(numero1, "es menor que", numero2)
+    else:
+        prints(numero1, "es igual que", numero2)
+```
+
+* Como véis las condiciones nos permiten llevar el código por diferentes caminos, añadiendo todavía más dinamismo a nuestro código.
 
 # 14. **Uso de match para Control de Flujo**
 
