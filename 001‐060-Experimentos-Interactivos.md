@@ -385,17 +385,17 @@ _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código basa
 
 _Introducir bucles para ejecutar un bloque de código múltiples veces._
 
-# 15. **Arrays Básicos**
+# 15. **Uso de match para Control de Flujo**
+
+_Mostrar cómo `match` puede usarse como una estructura de control de flujo similar a switch en otros lenguajes._
+
+# 16. **Arrays Básicos**
 
 _Explicar cómo crear y manipular arrays para almacenar múltiples valores._
 
-# 16. **Diccionarios para Almacenar Datos**
+# 17. **Diccionarios para Almacenar Datos**
 
 _Enseñar a usar diccionarios para almacenar pares de clave-valor._
-
-# 17. **Uso de match para Control de Flujo**
-
-_Mostrar cómo `match` puede usarse como una estructura de control de flujo similar a switch en otros lenguajes._
 
 # 18. **Movimiento Básico**
 
