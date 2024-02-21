@@ -243,13 +243,22 @@ func _ready() -> void:
     print(nombre, nacimiento)  # Hector1989
 ```
 
-* La función `print()` nos permite pasar múltiples valores, tanto de variablesa como literales:
+* Una variante de la función `print()` llamada `prints()` añade un espacio `space` entre los valores:
 
 ```gdscript
 func _ready() -> void:
     var nombre = "Hector"
     var nacimiento = 1989
-    print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
+    print(nombre, nacimiento)  # Hector 1989
+```
+
+* Esta función nos permite encadenar variables y literales:
+
+```gdscript
+func _ready() -> void:
+    var nombre = "Hector"
+    var nacimiento = 1989
+    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Hector y nací en 1989
 ```
 
 * De forma intuitiva podemos utilizar operadores matemáticos para operar números. Por ejemplo:	
@@ -258,9 +267,9 @@ func _ready() -> void:
 func _ready() -> void:
     var nombre = "Hector"
     var nacimiento = 1989
-    print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
+    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Hector y nací en 1989
     var edad = 2024 - nacimiento
-    print("Tengo o voy a complir", edad, " años")  # Tengo o voy a complir 35 años
+    prints("Tengo o voy a cumplir", edad, "años")  # Tengo o voy a complir 35 años
 ```
 
 * Si no necesitamos almacenar un dato en la memoria, no es necesario asignarlo a una variable:
@@ -269,8 +278,8 @@ func _ready() -> void:
 func _ready() -> void:
     var nombre = "Hector"
     var nacimiento = 1989
-    print("Me llamo ", nombre, " y nací en ", nacimiento)  # Me llamo Hector y nací en 1989
-    print("Tengo o voy a complir ", 2024-nacimiento, " años")  # Tengo o voy a complir 35 años
+    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Hector y nací en 1989
+    prints("Tengo o voy a cumplir", 2024-nacimiento, "años")  # Tengo o voy a complir 35 años
 ```
 
 * ¿Os ha quedado clara la diferencia entre un valor literal y una variable?
@@ -283,7 +292,7 @@ _Enseñar a definir y llamar funciones para ejecutar bloques de código._
 
 * ¿Recordáis cuando hablamos de que las funciones son bloques de código reutilizable?
 * Godot nos proporciona dos tipos de funciones, las de uso general y las especiales.
-* La función `print()` es una función de uso general disponible en cualquier lugar y momento. 
+* Las funciones `print()` y `prints()` son funciones de uso general disponibles en cualquier lugar y momento. 
 * Mientras que las funciones como `_ready` son especiales y están ligadas a momentos de ejecución del programa.
 * Estas funciones especiales se llaman automáticamente y lo que hacemos al pregramarlas en un script es sobreescribirlas.
 * Al sobreescribir una función especial podemos ejecutar nuestro propio código en un momento especifico del ciclo de juego.
