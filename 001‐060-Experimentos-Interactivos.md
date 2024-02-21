@@ -381,17 +381,17 @@ func _ready() -> void:
 
 _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código basados en ciertas condiciones._
 
-# 14. **Bucles For Simples**
-
-_Introducir bucles para ejecutar un bloque de código múltiples veces._
-
-# 15. **Uso de match para Control de Flujo**
+# 14. **Uso de match para Control de Flujo**
 
 _Mostrar cómo `match` puede usarse como una estructura de control de flujo similar a switch en otros lenguajes._
 
-# 16. **Arrays Básicos**
+# 15. **Arrays Básicos**
 
 _Explicar cómo crear y manipular arrays para almacenar múltiples valores._
+
+# 16. **Bucles For Simples**
+
+_Introducir bucles para ejecutar un bloque de código múltiples veces._
 
 # 17. **Diccionarios para Almacenar Datos**
 
