@@ -77,3 +77,7 @@ Permitir a los usuarios calificar con estrellas y mostrar la calificación prome
 120. **Vista de Cuadrícula de Elementos**
 
 Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
+
+121. **Creación de un Calendario Interactivo**
+
+Mostrar fechas y eventos importantes.
