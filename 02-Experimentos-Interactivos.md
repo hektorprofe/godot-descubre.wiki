@@ -154,6 +154,6 @@ _Configurar la cámara para que siga al Sprite del jugador._
 
 _Crear historias aleatorias combinando elementos de texto._
 
-# 60. **Simulador de la Vida de Conway**
+# 60. **Simulador de la Vida**
 
 _Implementar una versión simple del Juego de la Vida de Conway con Autómatas Celulares._
