@@ -157,3 +157,15 @@ _Diseñar enemigos que se muevan siguiendo patrones específicos._
 # 57. **Modificar apariencia con Objetos**
 
 _Recoger objetos que cambian la apariencia del personaje._
+
+# 58. **Cámara que Sigue al Jugador**
+
+_Configurar la cámara para que siga al Sprite del jugador._
+
+# 59. **Generador de Historias**
+
+_Crear historias aleatorias combinando elementos de texto._
+
+# 60. **Juego de la Vida de Conway**
+
+_Implementar una versión simple del Juego de la Vida de Conway con Autómatas Celulares._
