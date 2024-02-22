@@ -6,10 +6,6 @@ Crear un efecto de profundidad moviendo fondos a diferentes velocidades.
 
 Simular lluvia con el sistema de partículas.
 
-083?. **Efecto de Nieve**
-
-Crear una escena nevada que cubra gradualmente el suelo.
-
 083. **Fuegos Artificiales**
 
 Configurar partículas para explosiones coloridas en el cielo.
