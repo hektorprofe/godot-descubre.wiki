@@ -1,3 +1,7 @@
+120. **Efecto Parallax para Fondos**
+
+Crear un efecto de profundidad moviendo fondos a diferentes velocidades.
+
 121. **Efecto de Lluvia**
 
 Simular lluvia con el sistema de partículas.
