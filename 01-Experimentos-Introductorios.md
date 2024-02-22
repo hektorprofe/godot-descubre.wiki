@@ -633,3 +633,15 @@ _Explicar cómo crear y manipular arrays para almacenar múltiples valores._
 # 17. **Bucles For Simples**
 
 _Introducir bucles para ejecutar un bloque de código múltiples veces._
+
+# 18. **Movimiento Básico**
+
+_Aplicar variables y funciones para crear movimiento básico de izquierda a derecha._
+
+# 19. **Interacción con el Teclado**
+
+_Implementar la entrada del teclado para controlar el movimiento o acciones de un Sprite._
+
+# 20. **Detectar Clics del Mouse**
+
+_Usar el input del mouse para mover un Sprite al lugar clicado._
