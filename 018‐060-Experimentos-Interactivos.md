@@ -62,9 +62,9 @@ _Hacer que un Sprite rote constantemente._
 
 _Hacer que un Sprite siga la posición del cursor del mouse._
 
-# 34. **Juego de Atrapar Objetos**
+# 34. **Atrapar Objetos**
 
-_Crear un juego simple donde se deben atrapar objetos que caen._
+_Crear un concepto simple donde se deben atrapar objetos que caen._
 
 # 35. **Generador de Obstáculos**
 
@@ -78,9 +78,9 @@ _Aplicar el nodo Tween para crear animaciones suaves de propiedades de objetos._
 
 _Cambiar el ambiente del juego (como el color de fondo) para simular el paso del día a la noche._
 
-# 38. **Juego de Saltos**
+# 38. **Salto de Personaje**
 
-_Crear un juego simple donde el Sprite salta al presionar una tecla._
+_Crear un concepto simple donde el Sprite salta al presionar una tecla._
 
 # 39. **Control de Volumen con el Teclado**
 
@@ -102,13 +102,13 @@ _Alternar la visibilidad de un Sprite con la entrada del teclado._
 
 _Animar la transición entre escenas para crear una experiencia de usuario más fluida._
 
-# 44. **Juego de Memoria Visual**
+# 44. **Memoria Visual**
 
-_Desarrollar un juego simple de memoria donde el jugador debe recordar y seleccionar Sprites ocultos._
+_Desarrollar un concepto de memoria donde el jugador debe recordar y seleccionar Sprites ocultos._
 
 # 45. **Laberinto Sencillo**
 
-_Crear un juego de laberinto simple donde el jugador navega a través de un laberinto para alcanzar un objetivo._
+_Crear un concepto de laberinto simple donde el jugador navega para alcanzar un objetivo._
 
 # 46. **Temporizador de Cuenta Regresiva**
 
@@ -120,52 +120,40 @@ _Crear un juego simple donde se controla el tráfico para evitar colisiones._
 
 # 48. **Balanceo de Plataformas**
 
-_Diseñar un juego que involucre plataformas que se inclinan basadas en el peso del jugador._
+_Diseñar un concepto que involucre plataformas que se inclinan basadas en el peso del jugador._
 
-# 49. **Simulador de Clima**
-
-_Cambiar dinámicamente los efectos visuales para simular diferentes condiciones climáticas._
-
-# 50. **Juego de Pintar por Números**
-
-_Implementar un juego sencillo donde se colorean áreas basadas en números para revelar una imagen._
-
-# 51. **Crear un Sprite que Cambie de Forma**
+# 49. **Sprite que Cambia de Forma**
 
 _Alternar entre diferentes sprites o formas para un objeto._
 
-# 52. **Juego de Evitar la Lluvia**
+# 50. **Evitar la Lluvia de Objetos**
 
 _Mover un Sprite para esquivar objetos que caen del cielo._
 
-# 53. **Animación de Explosión Sencilla**
+# 51. **Animación de Explosión Sencilla**
 
 _Crear una secuencia de animación para simular una explosión._
 
-# 54. **Crecimiento de Plantas**
+# 52. **Crecimiento de Plantas**
 
 _Simular el crecimiento de plantas con diferentes etapas de crecimiento._
 
-# 55. **Sistema Solar Básico**
+# 53. **Sistema Solar Básico**
 
 _Modelar un sistema solar básico con planetas orbitando alrededor de un sol._
 
-# 56. **Control de Sprite con Acelerómetro (si está disponible)**
-
-_Usar el acelerómetro para controlar el movimiento de un Sprite._
-
-# 57. **Cambio de Gravedad**
+# 54. **Cambio de Gravedad**
 
 _Permitir al usuario cambiar la dirección de la gravedad en el juego._
 
-# 58. **Juego de Disparos Simplificado**
+# 55. **Disparos Simplificado**
 
-_Crear un prototipo básico de un juego de disparos donde el jugador dispara a objetivos._
+_Crear un concepto simplificado de disparos donde el jugador dispara a objetivos._
 
-# 59. **Patrones de Movimiento para Enemigos**
+# 56. **Patrones de Movimiento para Enemigos**
 
 _Diseñar enemigos que se muevan siguiendo patrones específicos._
 
-# 60. **Recoger y Usar Objetos**
+# 57. **Modificar apariencia con Objetos**
 
-_Recoger objetos que cambian la habilidad o apariencia del personaje._
+_Recoger objetos que cambian la apariencia del personaje._
