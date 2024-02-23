@@ -1005,7 +1005,7 @@ func _process(delta: float) -> void:
 * Si durante la ejecución cambiamos al modo `Remoto` del `Tree View` y seleccionamos el nodo `Icon` podemos consultar como se modifica el valor de las propiedades en tiempo real.
 * Cada vez que sumamos `1` estamos trasladando el sprite 1 píxel a la derecha, en mi caso como se ejecuta 120 veces en un segundo significa que el sprite se mueve a 120 píxeles por segundo en el eje horizontal.
 * Mover un nodo de esta forma tiene un problema. ¿Qué creéis que ocurriría si en vuestra máquina se ejecuta a 120 FPS pero un dispositivo de bajos recursos se ejecutase a 30 FPS?
-* Pues es óbvio, en mi vuestra máquina se moverá cuatro veces más rápido que en dispositivo de bajos recursos.
+* Pues es óbvio, en vuestra máquina se moverá cuatro veces más rápido que en dispositivo de bajos recursos.
 * La idea es que nuestros videojuegos se ejecuten a una velocidad constante independiente de los FPS del dispositivo.
 * Para solucionarlo podemos ayudarnos de esa variable llamada `delta`.
 * En lugar de mover un sprite una cantidad fija de píxeles por fotograma, lo que podemos hacer es moverlo una cantidad determinada en función del tiempo. Eso lo conseguiremos multiplicando la cantidad que queremos moverlo en un segundo por la variable `delta`:
