@@ -745,6 +745,140 @@ print(tabla[1][0]) # Primer valor de la segunda fila o primera columna de la seg
 
 _Introducir bucles para ejecutar un bloque de código múltiples veces._
 
+* Esta es última lección dedicada estrictamente a los fundamentos de GDScript, a partir de la siguiente estaremos utilizando Nodos para crear verdaderos experimentos interactivos así que vamos a por ello.
+* Si hacemos memoria os expliqué que existen dos conceptos elementales relacionados con el control de flujo: las condiciones y los bucles.
+* Ya hemos aprendido a utilizar condiciones `if-elif-else` y la sentencia `match` para dividir e flujo del código, asi que ahora tocan los bucles.
+* Un bucle es un bloque de instrucciones que se ejecuta repetidamente. Existe más de una forma de programarlos pero nosotros nos vamos a centrar únicamente en los bucles `for`, en español conocido como bucle `para`.
+* En GDScript el bucle `for` se utiliza en conjunto con una estructura de datos y nos permite repetir un código para cada valor almacenado en la la estructura. Es decir, si tenemos un arreglo con 5 elementos podemos repetir un código 5 veces, una para cada valor almacenado. Lo mismo con cada par clave-valor de un diccionario.
+* La sintaxis es muy sencilla porque la propia palabra clave `for` (para) nos explica el funcionamento:
+
+```gdscript
+# Para cada valor en el arreglo repetir el bloque de código
+var arreglo = ["Félix", "Erudito", 150, 300, false]
+for valor in arreglo:
+    print(valor)
+
+# Para cada valor en el diccionario repetir el bloque de código
+var diccionario = {'nombre': "Félix", 'profesion': "Erudito", 'vida': 150, 'mana': 300, 'disponible': false }
+for valor in diccionario:
+    print(valor)  
+    
+# Para cada clave en el diccionario repetir el bloque de código
+for clave in diccionario.keys():
+    prints(clave, diccionario[clave])  
+```
+
+* Como véis el problema del `for` es que siempre va ligado a una estructura para determinar el número de repeticiones.
+* ¿Qué ocurre cuando queremos repetir un bloque de código que no tiene nada que ver con una estructura?
+* Para esos casos existe una función llamada `range()` que nos permite recrear un arreglo de longitud determinada:
+
+```gdscript
+print(range(10))  # recrear estructura de 10 valores
+```
+
+* Generando un rango de números ya podemos repetir un bloque de instrucciones sin contar con una estructura préviamente:
+
+```gdscript
+# Repetir un código 5 veces
+for i in range(5):
+    print("Bloque de código repetido") 
+```
+
+* En este contexto y por convención suele utilizarse el nombre `i` porque es corto y está vinculado a la palabras `indice` o `iterador`.
+* Antes de acabar un par quiero explicaros un par más de cosas que os serán útiles al trabajar con bucles `for` y estructuras.
+* Ha quedado claro que este bucle nos permite consultar secuencialmente los valores de un arreglo, ¿pero y si queremos modificarlos?
+* Sabemos que para modificar un valor de un arreglo necesitamos hacerlo a través del índice, lo siguiente no nos sirve:
+
+```gdscript
+var numeros = [50, 125, 150, 100]
+for numero in numeros:
+    numero = 9999
+print(numeros)  # El arreglo no cambia
+```
+
+* La razón por la que no funciona es que `numero` es una variable que existe solo como una copia del valor que se va recorriendo en el arreglo.
+* Para modificar esos valores necesitamos su posición en cada repetición y para conseguirlo podemos realizar un pequeño truco. 
+* ¿Recordáis un método de los arreglos llamado `size()` que devuelve el número de elementos en un arreglo?
+* Utilizando el número que devuelve este método como parámetro de la función `range()` podemos conseguir un índice numérico para cada valor:
+
+```gdscript
+var numeros = [50, 125, 150, 100]
+print(range(numeros.size()))
+```
+
+* Si recorremos el `for` de este rango que concuerda con la longitud de elementos del arreglo podemos acceder a cada posición:
+
+```gdscript
+for i in range(numeros.size()):
+    prints("La posición", i, "almacena el valor", numeros[i])
+```
+
+* Con esto ya tenemos todo lo necesario para modificar un valor de forma secuencial:
+
+```gdscript
+for i in range(numeros.size()):
+    numeros[i] = 9999
+print(numeros)  # El arreglo ha cambiado
+```
+
+* Para terminar os quiero enseñar un ejemplo del potencial de las estructuras mezclando diccionarios con arreglos y bucles para trabajar con sus datos.
+* Empecemos creando múltiples personajes utilizando diccionarios y es importante que todos compartan las mismas claves:
+
+```gdscript
+var felix  = {'nombre': "Félix",  'profesion': "Erudito",   'vida': 150, 'mana': 300}
+var arturo = {'nombre': "Arturo", 'profesion': "Caballero", 'vida': 350, 'mana': 150}
+var merlin = {'nombre': "Merlín", 'profesion': "Mago",      'vida': 70,  'mana': 500}
+var robin =  {'nombre': "Robin",  'profesion': "Arquero",   'vida': 200, 'mana': 100}
+```
+
+* Muy bien, tenemos 4 personajes con sus diferentes parámetros, pero hay un pequeño problema.
+* Si queremos consultar los campos de todos los personajes tenemos que hacer referencia a ellos individualmente:
+
+```gdscript
+print(felix['nombre'], "es", felix['profesion'])
+print(arturo['nombre'], "es", arturo['profesion'])
+print(merlin['nombre'], "es", merlin['profesion'])
+print(robin['nombre'], "es", robin['profesion'])
+```
+
+* Por no decir que cada vez que añadamos un nuevo personaje tendremos que modificar el código pertinente.
+* Como podéis suponer esto no es óptimo, de hecho hay una norma no escritura en programación que dice:
+* Si estás repitiendo código es que lo estás haciendo mal... Y aquí tenemos bastante código repetido.
+* ¿Cómo podemos manipular en conjunto todos los personajes? ¿Se os ocurre alguna manera?
+* ¿Y si os digo que un arreglo puede almacenar no solo números, cadenas o booleanos sino también otras estructuras?
+* Efectivamente, lo que podemos hacer es almacenar todos los diccionarios en un arreglo llamado personajes:
+
+```gdscript
+var personajes = [felix, arturo, merlin, robin]
+print(personajes)
+```
+
+* Esto sería equivalente a definir directamente los valores sin necesidad de usar variables, respetando la sintaxis:
+
+```gdscript
+var personajes = [
+    {'nombre': "Félix",  'profesion': "Erudito",   'vida': 150, 'mana': 300},
+    {'nombre': "Arturo", 'profesion': "Caballero", 'vida': 350, 'mana': 150},
+    {'nombre': "Merlín", 'profesion': "Mago",      'vida': 70,  'mana': 500},
+    {'nombre': "Robin",  'profesion': "Arquero",   'vida': 200, 'mana': 100}
+]
+print(personajes)
+```
+
+* Ahora utilizando un bucle `for` podemos recorrer cada diccionario como un personaje y manipularlos en conjunto:
+
+```gdscript
+for personaje in personajes:
+    print(personaje['nombre'], "es", personaje['profesion'])
+```
+
+* Antes necesitábamos 4 líneas y un montón de código redundante pero ahora nos basta con un bucle y una línea.
+* Además podemos añadir y borrar personajes sin necesidad de modificar constantemente el código para que se adapte.
+* Entiendo que hemos visto un montón de conceptos nuevos pero no os abruméis, juntos aprendremos a dominarlos practicando.
+* Lo importante es que con esto terminamos las lecciones más teóricas de introducción a la programación.
+* Os felicito por llegar hasta aquí y os animo a continuar porque a partir de ahora la cosa se pone interesante y divertida.
+* Estáis a punto de descubrir el verddadero mundo del desarrollo de videojuegos, os espero en la siguiente práctica.
+
 # 18. **Movimiento Básico**
 
 _Aplicar variables y funciones para crear movimiento básico de izquierda a derecha._
