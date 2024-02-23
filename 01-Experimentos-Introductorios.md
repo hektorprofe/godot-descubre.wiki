@@ -589,39 +589,49 @@ print(diccionario['abeja'])
 print(diccionario['oro'])
 ```
 
-* En el desarrollo de videojuegos, los diccionarios son una forma ágil de almacenar registros mapeados en conjunto con los arreglos.
+* En el desarrollo de videojuegos, los diccionarios son una forma efectiva de almacenar los campos de un registro, por ejemplo los parámetros de un personaje en un juego RPG:
+
+```gdscript
+var personaje = {
+    'nombre': "Félix",
+    'profesion': "Erudito",
+    'vida': 150,
+    'mana': 300
+}
+
+print(personaje)
+```
+
 * No tienen mucha más dificultad, solo comentar que podemos crear y modificar los pares a través de la clave como si fueran variables:
 
 ```gdscript
-diccionario['carretera'] = "Este registro lo creamos sobre la marcha."
-print(diccionario['carretera'])
-
-diccionario['carretera'] = "Camino asfaltado por el que circulan vehículos."
-print(diccionario['carretera'])
+personaje['nivel'] = 14
+personaje['nivel'] += 1  # operador en asignación para sumar 1 a la variable numérica
+prints(personaje['nombre'], "es nivel", personaje['nivel'])
 ```
 
-* Y si queremos borrar un registro utilizaremos un método llamado `.erase()` pasándole la clave.
+* Si queremos borrar un registro utilizaremos un método llamado `.erase()` pasándole la clave.
 * Los métodos son funciones internas que tienen las estructuras y otros tipos de datos que se ejecutan con un `.`:
 
 ```gdscript
-diccionario.erase('carretera')
+personaje.erase('nivel')
 ```
 
 * Si la clave no existe se mostrará un error al intentar acceder a su valor:
 
 ```gdscript
-print(diccionario['carretera'])  # Error
+print(personaje['nivel'])  # Error
 ```
 
 * Una forma muy útil que tiene GDScript para saber si una clave existe en un diccionario antes de consultarla es con la sintaxis `if _ in`:
 
 ```gdscript
-diccionario.erase('carretera')
+personaje.erase('nivel')
 
-if "carretera" in diccionario:
-    print(diccionario['carretera'])  # No falla
+if "nivel" in personaje:
+    print(personaje['nivel'])  # No falla
 else:
-    print("La clave 'carretera' no existe en el diccionario")
+    print("La clave 'nivel' no existe en el personaje")
 ```
 
 * Os animo a experimentar creando un diccionario de traducciones. Podéis almacenar en la clave palabras de colores como `azul`, `rojo`, `verde`... Y en los valores una traducción del color a otro idioma, por ejemplo en inglés `blue`, `red`, `green`... A ver qué se os ocurra para practicar.
