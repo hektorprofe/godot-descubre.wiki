@@ -572,10 +572,10 @@ _Enseñar a usar diccionarios para almacenar pares de clave-valor._
 
 ```gdscript
 var diccionario = {
-    'abeja': "Insecto amarillo y negro que fabrica miel y cera.",
-    'escalera': "Construcción que sirve para subir y bajar de un piso a otro.",
-    'hospital': "Lugar en el que se trata y cura a personas enfermas.",
-    'oro': "Metal de color amarillo muy utilizado para hacer joyas."
+    'abeja': "Insecto que fabrica miel y cera.",
+    'escalera': "Construcción para subir y bajar pisos.",
+    'hospital': "Lugar donde se cura a personas enfermas.",
+    'oro': "Metal amarillo utilizado para hacer joyas."
 }
 
 print(diccionario)
