@@ -20,7 +20,7 @@ _Implementar detección de colisiones para hacer que un Sprite rebote al tocar l
 
 # 26. **Cambio de Escenas**
 
-_Usar señales o input del teclado para cambiar entre diferentes escenas._
+_Usar input del teclado para cambiar entre diferentes escenas._
 
 # 27. **Animación Simple**
 
@@ -28,7 +28,7 @@ _Introducir el AnimationPlayer para animar propiedades de los Sprites._
 
 # 28. **Señales Simples**
 
-_Conectar señales para realizar acciones, como cambiar de escena o actualizar UI._
+_Conectar señales para realizar acciones, como cambiar de escena o actualizar nodo._
 
 # 29. **Vectores para Movimiento Diagonal**
 
