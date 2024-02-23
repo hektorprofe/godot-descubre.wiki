@@ -82,7 +82,7 @@ _Usar diferentes sonidos y la entrada del teclado para crear secuencias musicale
 
 _Permitir al usuario dibujar en pantalla siguiendo el movimiento del mouse._
 
-# 42. **Efecto de Invisibilidad**
+# 42. **Cambiar la Visibilidad**
 
 _Alternar la visibilidad de un Sprite con la entrada del teclado._
 
