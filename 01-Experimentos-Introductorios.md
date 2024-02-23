@@ -595,6 +595,7 @@ print(diccionario['oro'])
 var personaje = {
     'nombre': "Félix",
     'profesion': "Erudito",
+    'bloqueado': true,
     'vida': 150,
     'mana': 300
 }
