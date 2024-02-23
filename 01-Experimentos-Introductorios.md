@@ -884,7 +884,120 @@ for personaje in personajes:
 
 # 18. **Movimiento Básico**
 
-_Aplicar variables y funciones para crear movimiento básico de izquierda a derecha._
+_Aplicar variables para crear movimiento básico de izquierda a derecha._
+
+* Bien, después de este inciso aprendiendo GDScript podemos continuar con nuestros experimentos en Godot.
+* En esta experimento vamos a aprender algo básico, cómo se genera la ilusión de movimiento en los videojuegos.
+* Volviendo a nuestra escena `Main` vamos a desvincular el script actual pulsando el pergamino con la `X` roja.
+* También vamos a reiniciar las propiedades de transformación del icono que dejamos modificadas.
+* Dejaremos la posición del Nodo `Icono`, que recordemos es un `Sprite2D`, en la coordenada `(200, 150)`.
+* Bien, ahora ¿recordáis aquella función llamada `_process` que se creaba automáticamente con un script?
+* Vamos a crear un nuevo script para el nodo `Icon`, podemos llamarlo `res://scripts/Desplazamiento.gd`.
+* Fijémonos en la documentación de la función `_process`:
+
+```gdscript
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+    pass
+```
+
+* Lo que nos dice es que esta función se llama en cada fotograma y `delta` es una variable que contiene el tiempo que ha pasada entre el fotograma actual y el anterior. Vamos a imprimir por pantalla el valor `delta` en cada fotograma:
+
+```gdscript
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+    print(delta)
+```
+
+* Nos aparecerá una ristra interminable de números en la terminal, son números decimales muy pequeños:
+
+```
+0.00833333333333
+0.00833333333333
+0.00833333333333
+0.00833333333333
+```
+
+* Esto estimados son los segundos que pasan entre cada fotograma. ¿Qué creéis que obtendremos si dividimos 1 segundo entre el tiempo que tarda en ejecutarse cada fotograma?
+
+```gdscript
+func _process(delta: float) -> void:
+    print(1/delta)
+```
+
+* Pues nada más ni nada menos que la cantidad media de fotogramas a los que se ejecuta el videojuego:
+
+```
+120
+120
+120
+120
+```
+
+* ¡Como véis se ejecuta muchas veces! La cantidad depende de vuestro monitor y posiblemente de la sincronización vertical, por ejemplo en mi caso obtengo unos 120 FPS (`fotogramas por segundo`).
+* Aprovechando que esta función se ejecuta constantemente, ¿qué ocurriría si incrementamos en 1 la posición horizontal `x`del sprite en cada fotograma? Hagámoslo.
+* Como estamos programando un script enlazado a un `Node2D` de tipo `Sprite2D`, éste tiene el conjunto de propiedades `Transform`. Si pasamos el raton por encima de la propiedad `Position` nos da el nombre `position`, ese el código para manipuarla desde el script. Vamos a imprimir la propiedad pantalla a ver que muestra:
+
+```gdscript
+func _process(delta: float) -> void:
+    print(position)
+```
+
+* Como era de esperar se nos muestra la posición `x` e `y` del sprite en la escena:
+
+```
+(200, 150)
+(200, 150)
+(200, 150)
+```
+
+* Sin embargo fijaros que nos aparece entre paréntesis y separada por comas. ¿Parece un arreglo pero lo será?
+* Si presionamos la tecla `Control` y a la vez hacemos clic en la palabra `position` nos llevará a la documentación.
+* En la documentación podemos aprender que el tipo de dato no es un arreglo sino un `Vector2`.
+* Si presionamos en la documentación la definición de `Vector2` nos lleva a otra sección donde explica este tipo.
+* Dice textualmente `Estructura de 2 elementos que puede usarse para representas coordenadas 2D u otro par de valores numéricos.` y un poco más abajo tenemos el apartado `Propiedades` donde nos explica que un `Vector2` se compone de dos valores decimales `float x` y `float y`. 
+* ¿Esto cuadra con las dos propiedades que conforman la posición no? Son las que vemos en el inspector. 
+* Si hacemos clic en ellas en la propia documentación nos dice:
+
+```
+float x: El componente X del vector. También se puede acceder utilizando la posición del índice [0].
+float y: El componente Y del vector. También se puede acceder utilizando la posición del índice [1].
+```
+
+* Lo que nos está diciendo es que podemos manipular los componentes `x` e `y` de dos formas:
+
+```gdscript
+func _process(delta: float) -> void:
+    prints("Acceso con punto", position.x, position.y)
+    prints("Acceso con índice", position[0], position[1])
+```
+
+* Sabiendo esto vamos a intentar sumar 1 en cada fotograma a la posición horizontal `x`:
+
+```gdscript
+func _process(delta: float) -> void:
+    # position.x = position.x + 1 
+    position.x += 1
+```
+
+* Ahí lo tenemos, un efecto de movimiento de izquierda a derecha.
+* Si durante la ejecución cambiamos al modo `Remoto` del `Tree View` y seleccionamos el nodo `Icon` podemos consultar como se modifica el valor de las propiedades en tiempo real.
+* Cada vez que sumamos `1` estamos trasladando el sprite 1 píxel a la derecha, en mi caso como se ejecuta 120 veces en un segundo significada que el sprite se mueve a 120 píxeles por segundo en el eje horizontal.
+* Mover un nodo de esta forma tiene un problema. ¿Qué creéis que ocurriría si en vuestra máquina se ejecuta a 120 FPS pero un dispositivo de bajos recursos se ejecutase a 30 FPS?
+* Pues es óbvio, en mi vuestra máquina se moverá cuatro veces más rápido que en dispositivo de bajos recursos.
+* La idea es que nuestros videojuegos se ejecuten a una velocidad constante independiente de los FPS del dispositivo.
+* Para solucionarlo podemos ayudarnos de esa variable llamada `delta`.
+* En lugar de mover un sprite una cantidad fija de píxeles por fotograma, lo que podemos hacer es moverlo una cantidad determinada en función del tiempo. Eso lo conseguiremos multiplicando la cantidad que queremos moverlo en un segundo por la variable `delta`:
+
+```gdscript
+func _process(delta: float) -> void:
+    var velocidad = 100 # en pixeles por segundo
+    position.x += velocidad * delta
+```
+
+* Trabajar en función del tiempo y no de los fotogramas es básico al crear videojuegos y esa es la razón por la que Godot nos facilita la variable `delta` siempre que sea necesaria.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/4c4bf9c0-413d-4441-9848-5f5a63c58415)
 
 # 19. **Interacción con el Teclado**
 
