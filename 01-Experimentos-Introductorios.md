@@ -38,7 +38,7 @@ _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 * Abrir el proyecto `Descubre Godot`.
 * Explicar que un motor es un programa complejo con muchas posibilidades, fácilmente abrumador.
 * Identificar las 4 áreas más importantes del editor.
-   * **Top Panel**: Área superior con acceso a los menús de configuración de la escena, el proyecto, el modo debug, el editor y la ayuda. Más a la derecha tenemos opciones para reproducir el proyecto, la escena actual, detener la ejecución, etc.
+   * **Top Panel**: Área superior con acceso a los menús de configuración de la escena, el proyecto, el modo depurador, el editor y la ayuda. Más a la derecha tenemos opciones para reproducir el proyecto, la escena actual, detener la ejecución, etc.
    * **Viewport**: Área de visualización central, muestra el contenido de la escena actual, es interactivo y refleja cambios en tiempo real. Nos permite alternar entre cuatro pantallas: Escena en modo 2D, en modo 3D, el editor de Scripts y la librería de recursos. Los Viewports 2D y 3D incluyen una **Toolbar** (barra de herramientas) con opciones de visualización y transformación de los nodos seleccionados. Por ejemplo moverlos, rotarlos, escalarlos...
    * **Scene Tree**: Área que representa la jerarquía de nodos de la escena, facilita la gestión y organización de los nodos.
    * **Inspector**: Área que permite ver y editar las propiedades de los nodos seleccionados en la Scene Tree, sus componentes y scripts.
@@ -112,7 +112,7 @@ _Aprender a configurar el proyecto y modificar el color de fondo._
 * Vamos a centrarnos solo en la pestaña `General`.
 * Esta sección incluye muchas opciones para personalizar la aplicación.
 * Echemos un vistazo por encima a alguno de los grupos (`Aplicación` y `Monitor`).
-* Podemos cambiar el color de fondo del `Viewport` desed `Renderizado > Entorno`.
+* Podemos cambiar el color de fondo del `Viewport` desde `Renderizado > Entorno`.
 * Un posible aviso en la terminal de `Salida` es que el importador de Blender está activado pero no configurado. 
 * Como no sabemos exactamente donde se encuentra la opción podemos filtrar por la palabra `blender`.
 * Si no tenéis el programa `Blender` desactivad la opción de `Sistema de archivos > Importar`.
@@ -137,7 +137,7 @@ _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
 * El nombre `Node2D` no dice mucho, podemos cambiarlo por el de la escena `Main`.
 * Si ejecutamos el proyecto `F5` podemos ver el resultado final.
 * Detenemos la ejecución `F8`
-* Borramos uno de los dos `Sprite2D` seleccionandolo (`Q`) y pulsando `Suprimir`.
+* Borramos uno de los dos `Sprite2D` seleccionándolo (`Q`) y pulsando `Suprimir`.
 * Guardamos la escena `Control+S`.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/8bb1c172-1bec-411e-9a13-78155cfa7083)
@@ -189,7 +189,7 @@ func _ready() -> void:
 * Las funciones son bloques de código con un nombre, sirven para organizar código en su interior y eso las hace reutilizables.
 * En este caso la función `print()` permite mostrar datos en la terminal de `Salida`. Como no le hemos indicado ningún dato no se muestra nada. Podemos consultar la documentación de la función `print()` presionando `Control+Clic` en ella, pero está en inglés.
 * Si le pasamos un número entre los paréntesis la cosa cambiará `print(12345)`.
-* Un número no dice mucho, mejor intentemos escribr un texto `print(¡Hola Godot!)`.
+* Un número no dice mucho, mejor intentemos escribir un texto `print(¡Hola Godot!)`.
 * Veréis que no es necesario ejecutar el programa para ver que tenemos un error, la línea es incorrecta.
 * Un texto es un tipo de dato especial con sus propias normas de escritura.
 * Para que Godot sepa que ese mensaje es un texto debemos escribirlo entre comillas dobles o simples, como en Python.
@@ -238,9 +238,9 @@ func _ready() -> void:
 
 ```gdscript
 func _ready() -> void:
-    var nombre = "Hector"
+    var nombre = "Héctor"
     var nacimiento = 1989
-    print(nombre, nacimiento)  # Hector1989
+    print(nombre, nacimiento)  # Héctor1989
 ```
 
 * Una variante de la función `print()` llamada `prints()` añade un espacio `space` entre los valores:
@@ -256,30 +256,30 @@ func _ready() -> void:
 
 ```gdscript
 func _ready() -> void:
-    var nombre = "Hector"
+    var nombre = "Héctor"
     var nacimiento = 1989
-    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Hector y nací en 1989
+    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Héctor y nací en 1989
 ```
 
 * De forma intuitiva podemos utilizar operadores matemáticos para operar números. Por ejemplo:	
 
 ```gdscript
 func _ready() -> void:
-    var nombre = "Hector"
+    var nombre = "Héctor"
     var nacimiento = 1989
-    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Hector y nací en 1989
+    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Héctor y nací en 1989
     var edad = 2024 - nacimiento
-    prints("Tengo o voy a cumplir", edad, "años")  # Tengo o voy a complir 35 años
+    prints("Tengo o voy a cumplir", edad, "años")  # Tengo o voy a cumplir 35 años
 ```
 
 * Si no necesitamos almacenar un dato en la memoria, no es necesario asignarlo a una variable:
 
 ```gdscript
 func _ready() -> void:
-    var nombre = "Hector"
+    var nombre = "Héctor"
     var nacimiento = 1989
-    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Hector y nací en 1989
-    prints("Tengo o voy a cumplir", 2024-nacimiento, "años")  # Tengo o voy a complir 35 años
+    prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Héctor y nací en 1989
+    prints("Tengo o voy a cumplir", 2024-nacimiento, "años")  # Tengo o voy a cumplir 35 años
 ```
 
 * ¿Os ha quedado clara la diferencia entre un valor literal y una variable?
@@ -294,8 +294,8 @@ _Enseñar a definir y llamar funciones para ejecutar bloques de código._
 * Godot nos proporciona dos tipos de funciones, las de uso general y las especiales.
 * Las funciones `print()` y `prints()` son funciones de uso general disponibles en cualquier lugar y momento. 
 * Mientras que las funciones como `_ready` son especiales y están ligadas a momentos de ejecución del programa.
-* Estas funciones especiales se llaman automáticamente y lo que hacemos al pregramarlas en un script es sobreescribirlas.
-* Al sobreescribir una función especial podemos ejecutar nuestro propio código en un momento especifico del ciclo de juego.
+* Estas funciones especiales se llaman automáticamente y lo que hacemos al programarlas en un script es sobrescribirlas.
+* Al sobrescribir una función especial podemos ejecutar nuestro propio código en un momento especifico del ciclo de juego.
 * Pero quizá haya momentos en que necesitemos una función más personalizada que Godot no nos proporciona.
 * Es entonces cuando podemos optar por programar nuestras propias funciones de código reutilizable.
 * Para programar una función lo haremos en el bloque principal siguiendo el ejemplo de `_ready`:
@@ -467,7 +467,7 @@ func _ready() -> void:
     comparar_palabras("Godot", "godot")
 ```
 
-* El bloque que contiene las instrucciones del `if` tiene una contraparte llamada instrucción `else` que si la encadenamos al `if` permite ejecutar un código cuando la expresión evaluada es `false`. Esto nos ahorrarná escribir dos `if` contrarios:
+* El bloque que contiene las instrucciones del `if` tiene una contraparte llamada instrucción `else` que si la encadenamos al `if` permite ejecutar un código cuando la expresión evaluada es `false`. Esto nos ahorrará escribir dos `if` contrarios:
 
 ```gdscript
 func comparar_palabras(palabra1, palabra2) -> void:
@@ -555,8 +555,8 @@ match estado:
         print("El personaje está haciendo otra cosa")
 ```
 
-* Es una instrucción bastante sencilla, pero hay que prestar atención a la correcta indentación de cada bloque anidado. 
-* También fijaros que el caso por defecto se escribe con un simbolo `_`, lo que equivaldría al `else` de una condición `if`.
+* Es una instrucción bastante sencilla, pero hay que prestar atención a la correcta tabulación de cada bloque anidado. 
+* También fijaros que el caso por defecto se escribe con un símbolo `_`, lo que equivaldría al `else` de una condición `if`.
 
 # 15. **Diccionarios de Datos**
 
@@ -680,8 +680,8 @@ print(gastos)
 print(gastos.size())   # tamaño
 print(gastos.has(500)) # comprobar
 print(gastos.count(5)) # contar
-print(gastos.min())    # valor minimo
-print(gastos.max())    # valor minimo
+print(gastos.min())    # valor mínimo
+print(gastos.max())    # valor máximo
 ```
 
 * No es necesario que todos los valores sean del mismo tipo, podemos mezclarlos para almacenar diferentes campos, aunque para mi gusto un diccionario al tener las claves es más intuitivo. Con arreglos en lugar de claves necesitamos usar las posiciones:
@@ -747,10 +747,10 @@ _Introducir bucles para ejecutar un bloque de código múltiples veces._
 
 * Esta es última lección dedicada estrictamente a los fundamentos de GDScript, a partir de la siguiente estaremos utilizando Nodos para crear verdaderos experimentos interactivos así que vamos a por ello.
 * Si hacemos memoria os expliqué que existen dos conceptos elementales relacionados con el control de flujo: las condiciones y los bucles.
-* Ya hemos aprendido a utilizar condiciones `if-elif-else` y la sentencia `match` para dividir e flujo del código, asi que ahora tocan los bucles.
+* Ya hemos aprendido a utilizar condiciones `if-elif-else` y la sentencia `match` para dividir e flujo del código, así que ahora tocan los bucles.
 * Un bucle es un bloque de instrucciones que se ejecuta repetidamente. Existe más de una forma de programarlos pero nosotros nos vamos a centrar únicamente en los bucles `for`, en español conocido como bucle `para`.
 * En GDScript el bucle `for` se utiliza en conjunto con una estructura de datos y nos permite repetir un código para cada valor almacenado en la la estructura. Es decir, si tenemos un arreglo con 5 elementos podemos repetir un código 5 veces, una para cada valor almacenado. Lo mismo con cada par clave-valor de un diccionario.
-* La sintaxis es muy sencilla porque la propia palabra clave `for` (para) nos explica el funcionamento:
+* La sintaxis es muy sencilla porque la propia palabra clave `for` (para) nos explica el funcionamiento:
 
 ```gdscript
 # Para cada valor en el arreglo repetir el bloque de código
@@ -776,7 +776,7 @@ for clave in diccionario.keys():
 print(range(10))  # recrear estructura de 10 valores
 ```
 
-* Generando un rango de números ya podemos repetir un bloque de instrucciones sin contar con una estructura préviamente:
+* Generando un rango de números ya podemos repetir un bloque de instrucciones sin contar con una estructura previamente:
 
 ```gdscript
 # Repetir un código 5 veces
@@ -784,7 +784,7 @@ for i in range(5):
     print("Bloque de código repetido") 
 ```
 
-* En este contexto y por convención suele utilizarse el nombre `i` porque es corto y está vinculado a la palabras `indice` o `iterador`.
+* En este contexto y por convención suele utilizarse el nombre `i` porque es corto y está vinculado a la palabras `índice` o `iterador`.
 * Antes de acabar un par quiero explicaros un par más de cosas que os serán útiles al trabajar con bucles `for` y estructuras.
 * Ha quedado claro que este bucle nos permite consultar secuencialmente los valores de un arreglo, ¿pero y si queremos modificarlos?
 * Sabemos que para modificar un valor de un arreglo necesitamos hacerlo a través del índice, lo siguiente no nos sirve:
@@ -874,7 +874,7 @@ for personaje in personajes:
 
 * Antes necesitábamos 4 líneas y un montón de código redundante pero ahora nos basta con un bucle y una línea.
 * Además podemos añadir y borrar personajes sin necesidad de modificar constantemente el código para que se adapte.
-* Entiendo que hemos visto un montón de conceptos nuevos pero no os abruméis, juntos aprendremos a dominarlos practicando.
+* Entiendo que hemos visto un montón de conceptos nuevos pero no os abruméis, juntos aprenderemos a dominarlos practicando.
 * Lo importante es que con esto terminamos las lecciones más teóricas de introducción a la programación.
 * Os felicito por llegar hasta aquí y os animo a continuar porque a partir de ahora la cosa se pone interesante y divertida.
 * Estáis a punto de descubrir el verdadero mundo del desarrollo de videojuegos, os espero en la siguiente práctica.
