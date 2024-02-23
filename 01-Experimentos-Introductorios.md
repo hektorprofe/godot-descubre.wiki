@@ -641,6 +641,106 @@ else:
 
 _Explicar cómo crear y manipular arrays para almacenar múltiples valores._
 
+* Otra forma de manejar conjuntos de información son los arrays, en español arreglos.
+* Un arreglo es una sucesión de valores definidos entre corchetes y separados con comas:
+
+```gdscript
+var gastos = [31, 6.75, 8.99, 12, 5]
+print(gastos)
+```
+
+* Los arreglos se consideran estructuras ordenadas porque sus valores conservan el orden en que se definen.
+* Es poble acceder al valor de una posición del arreglo usando un índice numérico entre corchetes.
+* El valor del índice para la primera posición siempre empieza valiendo cero, el segundo uno y así:
+
+```gdscript
+print(gastos[0])  # 31
+print(gastos[1])  # 6.75
+print(gastos[2])  # 8.99
+```
+
+* Para acceder al valor almacenado al final del arreglo podemos usar el índice `-1`:
+
+```gdscript
+print(gastos[-1])  # 5
+```
+
+* Podemos modificar el valor de una posición asignando uno nuevo también usando el índice:
+
+```gdscript
+gastos[-1] = 9999
+print(gastos)
+```
+
+* Los arreglos tienen un montón de métodos internos para realizar mil cosas:
+
+```gdscript
+gastos.append(100)  # Para añadir un valor al final
+print(gastos)
+print(gastos.size())   # tamaño
+print(gastos.has(500)) # comprobar
+print(gastos.count(5)) # contar
+print(gastos.min())    # valor minimo
+print(gastos.max())    # valor minimo
+```
+
+* No es necesario que todos los valores sean del mismo tipo, podemos mezclarlos para almacenar diferentes campos, aunque para mi gusto un diccionario al tener las claves es más intuitivo. Con arreglos en lugar de claves necesitamos usar las posiciones:
+
+```gdscript
+var personaje = ["Félix", "Erudito", 150, 300, false]
+```
+
+* Si suponemos que un arreglo es una fila, podemos crear otra fila con los nombres de cada campo para usarlas en conjunto:
+
+```gdscript
+var campos = ["nombre", "profesion", "vida", "mana", "disponible"]
+
+prints(campos[0],"->",personaje[0])
+prints(campos[1],"->",personaje[1])
+prints(campos[2],"->",personaje[2])
+prints(campos[3],"->",personaje[3])
+prints(campos[4],"->",personaje[4])
+``` 
+
+* De hecho, si combinamos dos filas dentro de otra podemos formar una tabla:
+
+```gdscript
+var tabla = [
+    campos,
+    personaje
+]
+
+print(tabla)
+```
+
+* Esto es equivalente a definir los valores directamente, pero siempre respetando los corchetes:
+
+```gdscript
+var tabla = [
+    ["nombre", "profesion", "vida", "mana", "disponible"],  # campos,
+    ["Félix",  "Erudito",   150,    300,    false]          # personaje
+]
+
+print(tabla)
+```
+
+* Usando índices ahora en lugar de un valor podemos recuperar las listas completas:
+
+```gdscript
+print(tabla[0])  # campos
+print(tabla[1])  # personaje
+```
+
+* Y ahora viene la mejor parte, si consideramos que `tabla[0]` y `tabla[1]` son en realidad los arreglos, entonces también podemos acceder a sus elementos usando índices. Por lo que si añadimos otro índice al final...
+
+```gdscript
+print(tabla[0][0]) # Primer valor de la primera fila o primera columna de la primera fila => nombre
+print(tabla[1][0]) # Primer valor de la segunda fila o primera columna de la segunda fila => Félix
+```
+
+* Esta forma de organizar datos en tablas se parece mucho al funcionamiento de los registros en ficheros excel y bases de datos.
+* Ahora os toca experimentar a vosotros, podéis añadir más personajes en la tabla y manipular sus valores utilizando dos índices.
+
 # 17. **Bucles For Simples**
 
 _Introducir bucles para ejecutar un bloque de código múltiples veces._
