@@ -1099,3 +1099,56 @@ func _process(delta: float) -> void:
 # 20. **Detectar Clics del Mouse**
 
 _Usar el input del mouse para mover un Sprite al lugar clicado._
+
+* En este experimento vamos a seguir explorando los `inputs`, concretamente los del mouse.
+* Nuestro objetivo consiste en cambiar la posición del sprite justo donde hagamos clic.
+* El primer paso es crear una acción para detectar el clic ya que ésta no se encuentra por defecto.
+* En el `Mapa de Entrada` del proyecto desactivamos las acciones integradas.
+* Para crear una nueva acción escribiremos un nombre como por ejemplo `clic_izquierdo` y le daremos a `enter`.
+* Una vez en la lista la seleccionaremos y presionaremos el botón `+`. 
+* En esta subventana podemos hacer clic con el mouse para detectar automáticamente la acción a enlazar.
+* La que nos interesa es "Botón Izquierdo del Mouse" y le damos a `Aceptar`.
+* Para detectar este clic lo podemos hacer igual que con las teclas:
+
+```gdscript
+# Detectamos si presionamos el clic izquierdo
+if Input.is_action_pressed("clic_izquierdo"):
+    print("Clicado")
+```
+
+* La función `is_action_pressed` comprueba contínuamente si presionamos el botón, pero podemos comprobar dos momentos más. Si acabamos de hacer clic `is_action_just_pressed` o si dejamos de hacer clic `is_action_just_released`. Estas variantes se ejecutan una sola vez en lugar de en cada fotograma y son más óptimas:
+
+```gdscript
+# Detectamos si presionamos el clic izquierdo
+if Input.is_action_just_pressed("clic_izquierdo"):
+    print("Recién clicado")
+```
+
+* Nuestro próximo objetivo consiste en consultar la posición del mouse sobre el `viewport`. Tenemos dos funciones a nuestra disposición para consultar la posición local y la posición global del cursor:
+
+```gdscript
+if Input.is_action_just_pressed("clic_izquierdo"):
+    print("Recién clicado")
+    prints("posición local", get_local_mouse_position())
+    prints("posición global", get_global_mouse_position())
+```
+
+* Fijaros que la posición local `(0,0)` concuerda exactamente en el centro del icono, mientras que la posición global `(0,0)` se calcula en referencia a la esquina superior izquierda del viewport.
+* Como podéis suponer la que nos interesa es la posición global así que podemos simplemente asignarla a la posición del sprite:
+
+```gdscript
+if Input.is_action_just_pressed("clic_izquierdo"):
+    print("Recién clicado")
+    # Posicionamos el sprite en la posición global del ratón
+    position = get_global_mouse_position()
+```
+
+* Con esto ya lo tenemos, pero si queremos generar un efecto de arrastrar el sprite contínuamente podemos cambiar la función de `Input` a `is_action_pressed` como la teníamos antes:
+
+```gdscript
+if Input.is_action_pressed("clic_izquierdo"):
+    # Posicionamos el sprite en la posición global del ratón
+    position = get_global_mouse_position()
+```
+
+* Ahora que ya sabemos mover sprites y detectar acciones desde dispositivos externos podemos pasar a la siguiente sección de `Prácticas Interactivos`, os espero.
