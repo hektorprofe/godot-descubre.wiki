@@ -1151,4 +1151,4 @@ if Input.is_action_pressed("clic_izquierdo"):
     position = get_global_mouse_position()
 ```
 
-* Ahora que ya sabemos mover sprites y detectar acciones desde dispositivos externos podemos pasar a la siguiente sección de `Prácticas Interactivos`, os espero.
+* Ahora que ya sabemos mover sprites y detectar acciones desde dispositivos externos podemos pasar a la siguiente sección de `Experimentos Interactivos`, os espero.
