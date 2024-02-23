@@ -934,12 +934,33 @@ func _process(delta: float) -> void:
 120
 ```
 
-* ¡Como véis se ejecuta muchas veces! La cantidad depende de vuestro monitor y posiblemente de la sincronización vertical, por ejemplo en mi caso obtengo unos 120 FPS (`fotogramas por segundo`).
-* Aprovechando que esta función se ejecuta constantemente, ¿qué ocurriría si incrementamos en 1 la posición horizontal `x`del sprite en cada fotograma? Hagámoslo.
-* Como estamos programando un script enlazado a un `Node2D` de tipo `Sprite2D`, éste tiene el conjunto de propiedades `Transform`. Si pasamos el raton por encima de la propiedad `Position` nos da el nombre `position`, ese el código para manipuarla desde el script. Vamos a imprimir la propiedad pantalla a ver que muestra:
+* ¡Como veis se ejecuta muchas veces! La cantidad depende de vuestro monitor y posiblemente de la sincronización vertical, por ejemplo en mi caso obtengo unos 120 FPS (`fotogramas por segundo`).
+* Si supiéramos un poco más os diría de crear un texto para visualizar los fotogramas en todo momento, pero como aún no sabemos tanto hagamos algo más sencillo.
+
+* Vamos a utilizar un método de la librería `DisplayServer` de Godot que nos permite modificar el título de la ventana por los FPS:
+```gdscript
+func _process(delta: float) -> void:
+    var fps = 1/delta
+    DisplayServer.window_set_title(fps)
+```
+
+* Veréis que este código fallará, nos dice que no podemos establecer el título con un número. Pero sí que podemos transformar un número a texto, eso no lo he explicado antes porque es mejor verlo sobre la marcha. 
+* Mediante la función `str()` podemos transformar un dato numérico a cadena de texto muy fácilmente:
 
 ```gdscript
 func _process(delta: float) -> void:
+    var fps = str(1/delta)  # cast de float a String
+    DisplayServer.window_set_title(fps)
+```
+
+* Continuando con el experimento, aprovechando que la función `_process` se ejecuta constantemente, ¿Qué ocurriría si incrementamos en `1` la posición horizontal `x` del sprite en cada fotograma? Hagámoslo.
+* Como estamos programando un script enlazado a un `Node2D` de tipo `Sprite2D`, éste tiene el conjunto de propiedades `Transform`. Si pasamos el raton por encima de la propiedad `Position` nos da el nombre `position`, ese el código para manipuarla desde el script. Vamos a imprimir la propiedad pantalla a ver que muestra:
+
+```gdscript
+func _process(delta: float) -> void:    
+    var fps = str(1/delta)  # cast de float a String
+    DisplayServer.window_set_title(fps)
+
     print(position)
 ```
 
