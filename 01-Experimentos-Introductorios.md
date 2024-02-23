@@ -1024,6 +1024,76 @@ func _process(delta: float) -> void:
 
 _Implementar la entrada del teclado para controlar el movimiento o acciones de un Sprite._
 
+* En la práctica anterior hemos visto cómo mover un `Node2D` incrementando su posición `x` en el tiempo. ¿No sería genial ser nosotros a través de las flechas del teclado quien mueve el sprite a la izquierda o la derecha? Vamos a hacerlo.
+* Como la función `_process` se ejecuta constantemente podemos comprobar en ella si en ese preciso instante se está presionando una tecla y en caso afirmativo, mediante una condición, ejecutar el movimiento.
+* Este concepto de detectar el estado de las teclas, del teclado e inclusi un mando recibe el nombre de captura de `inputs` y representan entradas de información del exterior hacia el programa.
+* Cada `input` tiene su propio código y existen diferentes estados para ellos. Por ejemplo, de una tecla concreta podemos comprobar si se esta presionando, si se ha presionado o se se ha dejado de presionar. Cada uno de esos estados de la tecla tiene un código de entrada distinto.
+* Podemos configurar nuestros propios inputs desde `Proyecto > Configuración > Mapa de Entrada` añadiendo acciones o utilizar las que tiene por defecto Godot mostrando las `Acciones Integradas`.
+* Por ejemplo, la entrada con la clave `ui_accept` será verdadera cuando se presiona la tecla `Enter`, `Kp Enter` o `Space` del teclado.
+* O una dirección de movimiento `ui_left` para identificar una dirección a la izquierda está mapeada con la flecha izquierda `Left`, el botón iquierdo de la cruceta del mando o el eje horizontal izquierdo del Joystick. Usar estos `input` es muy útil porque con un solo código podemos programar la entrada desde diferentes dispositivos.
+* En cualquier caso vamos a estar usando las acciones `ui_left` y `ui_right`, así que veamos como detectarlas:
+
+```gdscript
+var velocidad = 100 # en pixeles por segundo
+
+# Detectamos si presionamos la acción derecha
+if Input.is_action_pressed("ui_right"):
+    position.x += velocidad * delta
+```
+
+* Para programar el movimiento a la izquierda podemos hacer exactamente lo mismo, pero en lugar de sumar a `x` le restamos:
+
+```gdscript
+# Detectamos si presionamos la acción izquierda
+if Input.is_action_pressed("ui_right"):
+    position.x -= velocidad * delta
+```
+
+* ¡Ya ya lo tenemos! Hemos creado nuestro primer controlador de movimiento, que también funcionará con un mando si tenéis uno conectado.
+* Antes de acabar quiero enseñaros un concepto nuevos que os gustará.
+* Se trata de exportar nuestras variables como propiedades en el inspector.
+* De la misma forma que podemos modificar los valores de `position` si exportamos la variable `velocidad` para dar la posibilidad de editarla desde la interfaz gráfica.
+* Para ello el primer paso es sacar la variable al bloque principal del script, encima de todas las definiciones de funciones:
+
+```gdscript
+extends Sprite2D
+
+var velocidad = 100 # en pixeles por segundo
+```
+
+* Una vez la tenemos ahí la exportaremos con la siguiente sintaxis:
+
+```gdscript
+extends Sprite2D
+
+@export var velocidad: int = 100 # en pixeles por segundo
+```
+
+* ¡Listo! Ahora podemos modificar esta variable como una propiedad del nodo usando el inspector.
+* Y si ejecutamos el programa podemos modificar el valor al vuelo, lo malo es que se quedará cambiado así que ojo al hacer experimentos.
+* Para rizar el rizo yo recomendaría añadir el código de movimiento en una función a parte para tenerlo todo mejor organizado. Refactorizamos un poquito aquí y allá y listo:
+
+```gdscript
+extends Sprite2D
+
+@export var velocidad: int = 100 # en pixeles por segundo
+
+func inputs(delta: float) -> void:
+    # Detectamos si presionamos la acción derecha
+    if Input.is_action_pressed("ui_right"):
+        position.x += velocidad * delta
+
+    # Detectamos si presionamos la acción izquierda
+    if Input.is_action_pressed("ui_left"):
+        position.x -= velocidad * delta
+    
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+    DisplayServer.window_set_title(str(1/delta))
+    inputs(delta)
+```
+* Os reto a programar los movimientos arriba y abajo, buscad vosotros mismos las acciones `up` y `down` en el el `Mapa de Entrada` del proyecto para más información.
+
 # 20. **Detectar Clics del Mouse**
 
 _Usar el input del mouse para mover un Sprite al lugar clicado._
