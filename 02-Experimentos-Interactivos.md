@@ -58,7 +58,7 @@ _Crear un concepto simple donde se deben atrapar objetos que caen._
 
 _Generar obstáculos que el jugador debe esquivar en un juego simple._
 
-# 36. **Uso Básico de Tween para Suavizar Movimientos**
+# 36. **Uso de Tween para Suavizar Movimiento**
 
 _Aplicar el nodo Tween para crear animaciones suaves de propiedades de objetos._
 
