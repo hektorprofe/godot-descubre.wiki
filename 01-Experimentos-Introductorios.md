@@ -1094,6 +1094,8 @@ func _process(delta: float) -> void:
 ```
 * Os reto a programar los movimientos arriba y abajo, buscad vosotros mismos las acciones `up` y `down` en el el `Mapa de Entrada` del proyecto para más información.
 
+![image](https://github.com/hcosta/godot-descubre/assets/748822/3905097e-dfc9-495a-a101-180167619d93)
+
 # 20. **Detectar Clics del Mouse**
 
 _Usar el input del mouse para mover un Sprite al lugar clicado._
