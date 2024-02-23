@@ -134,7 +134,7 @@ _Modelar un sistema solar básico con planetas orbitando alrededor de un sol._
 
 _Permitir al usuario cambiar la dirección de la gravedad en el juego._
 
-# 55. **Disparos Simplificado**
+# 55. **Disparos Simplificados**
 
 _Crear un concepto simplificado de disparos donde el jugador dispara a objetivos._
 
