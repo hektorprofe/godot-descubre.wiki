@@ -877,7 +877,7 @@ for personaje in personajes:
 * Entiendo que hemos visto un montón de conceptos nuevos pero no os abruméis, juntos aprendremos a dominarlos practicando.
 * Lo importante es que con esto terminamos las lecciones más teóricas de introducción a la programación.
 * Os felicito por llegar hasta aquí y os animo a continuar porque a partir de ahora la cosa se pone interesante y divertida.
-* Estáis a punto de descubrir el verddadero mundo del desarrollo de videojuegos, os espero en la siguiente práctica.
+* Estáis a punto de descubrir el verdadero mundo del desarrollo de videojuegos, os espero en la siguiente práctica.
 
 # 18. **Movimiento Básico**
 
