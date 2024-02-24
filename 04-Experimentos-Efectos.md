@@ -18,10 +18,8 @@ _Simular lluvia con el sistema de partículas._
     * Lifetime: Tiempo en segundos que cada partícula permanece activa.
     * Direction: Ajusta a 270 grados para que las partículas caigan verticalmente.
     * Gravity: Vector de gravedad, normalmente con un valor positivo en Y para simular la caída (por ejemplo, (0, 98)).
-* Configurar el Material de Proceso
-* Crear un ParticlesMaterial: En la propiedad Process Material del nodo GPUParticles2D, crea un nuevo ParticlesMaterial.
+* * Crear un ParticlesMaterial: En la propiedad Process Material del nodo GPUParticles2D, crea un nuevo ParticlesMaterial.
 * Ajustar el Material: Configura el ParticlesMaterial para ajustar la velocidad, el tamaño, y otros parámetros de las partículas. Por ejemplo, para simular gotas de lluvia, querrás una velocidad relativamente alta y un tamaño de partícula pequeño.
-* Ajustar la Apariencia de las Partículas
 * Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario.
 
 # 83. **Fuegos Artificiales**
