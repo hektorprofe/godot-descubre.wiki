@@ -2,21 +2,106 @@
 
 Crear un botón que cambie de color cada vez que se hace clic en él.
 
+```gdscript
+extends Button
+
+# Lista de colores para alternar
+var colors = [Color.red, Color.green, Color.blue, Color.yellow]
+var current_color_index = 0
+
+func _ready():
+    # Conectar la señal de presionar el botón a una función local
+    connect("pressed", self, "_on_Button_pressed")
+    # Establecer el color inicial del botón
+    modulate = colors[current_color_index]
+
+func _on_Button_pressed():
+    # Cambiar al siguiente color
+    current_color_index = (current_color_index + 1) % colors.size()
+    modulate = colors[current_color_index]
+```
+
 062. **Contador de Clics**
 
 Usar un Label para mostrar cuántas veces se ha hecho clic en un botón.
+
+```gdscript
+extends Node
+
+# Inicializa el contador de clics
+var click_count = 0
+
+func _ready():
+    # Conecta la señal 'pressed' del botón al método '_on_Button_pressed'
+    $ClickButton.connect("pressed", self, "_on_Button_pressed")
+    # Inicializa el texto del contador de clics
+    $ClickCounterLabel.text = "Clics: 0"
+
+func _on_Button_pressed():
+    # Incrementa el contador de clics
+    click_count += 1
+    # Actualiza el texto del label para mostrar el nuevo número de clics
+    $ClickCounterLabel.text = "Clics: " + str(click_count)
+```
 
 063. **Slider de Tamaño**
 
 Ajustar el tamaño de un Sprite usando un Slider.
 
+```gdscript
+extends Node
+
+func _ready():
+    # Asegúrate de conectar la señal 'value_changed' del Slider a este método.
+    $YourSliderPath.connect("value_changed", self, "_on_Slider_value_changed")
+
+func _on_Slider_value_changed(value):
+    # Ajusta la escala del Sprite basándose en el valor del Slider.
+    # El valor del Slider ajusta directamente la propiedad de escala del Sprite.
+    $YourSpritePath.scale = Vector2(value, value)
+```
+
 064. **Menú de Selección con OptionButton**
 
 Elegir entre varias opciones de un menú desplegable y mostrar la selección en un Label.
 
+```gdscript
+extends Node
+
+func _ready():
+    # Asegúrate de conectar la señal 'item_selected' del OptionButton a este método.
+    $YourOptionButtonPath.connect("item_selected", self, "_on_OptionButton_item_selected")
+    # Inicializa el Label con el texto de la primera opción seleccionada.
+    $YourLabelPath.text = $YourOptionButtonPath.get_item_text(0)
+
+func _on_OptionButton_item_selected(index):
+    # Actualiza el texto del Label con la opción seleccionada del OptionButton.
+    $YourLabelPath.text = $YourOptionButtonPath.get_item_text(index)
+```
+
 065. **Interruptor de Modo Noche/Día**
 
 Cambiar el tema de la interfaz con un CheckBox.
+
+```gdscript
+# Suponiendo que tienes dos variables que apuntan a tus temas
+var dark_theme: Theme
+var light_theme: Theme
+
+func _ready():
+    # Carga tus temas aquí (o asignalos en el inspector)
+    dark_theme = preload("res://path/to/dark_theme.tres")
+    light_theme = preload("res://path/to/light_theme.tres")
+
+func _on_ThemeToggleButton_pressed():
+    # Suponiendo que este método está conectado al botón que cambia el tema
+    if get_tree().root.get_theme() == dark_theme:
+        get_tree().root.set_theme(light_theme)
+    else:
+        get_tree().root.set_theme(dark_theme)
+```
+
+[https://www.youtube.com/watch?v=hRwScCpJqkI](https://www.youtube.com/watch?v=hRwScCpJqkI)
 
 066. **Pantalla de Inicio con TextureButton**
 
