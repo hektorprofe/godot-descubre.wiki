@@ -70,6 +70,34 @@ func emit_firework():
 
 _Simular humo ascendente desde una chimenea._
 
+* Añade un nodo GPUParticles2D a tu escena y colócalo en la posición donde está situada la chimenea.
+*  En el inspector, bajo la sección Process Material, haz clic en el campo vacío y selecciona "Nuevo ParticlesMaterial".
+* Selecciona el ParticlesMaterial que acabas de crear y ajusta las siguientes propiedades para simular humo:
+    * Lifetime: Establece el tiempo de vida de las partículas para controlar cuánto tiempo permanecen en pantalla. Un valor de 2 a 4 segundos puede funcionar bien para el humo.
+    * Direction: El humo sube, así que configura la dirección a 90 grados (hacia arriba).
+    * Spread: Ajusta la dispersión de las partículas para que el humo se expanda a medida que asciende. Un valor entre 20 y 40 grados puede dar un efecto natural.
+    * Gravity: Establece un valor negativo en Y para que las partículas se muevan hacia arriba. Por ejemplo, -10 en Y.
+    * Initial Velocity: Configura la velocidad inicial de las partículas. Un valor bajo dará la impresión de humo que se eleva lentamente, como 20.
+    * Scale: Ajusta la escala de las partículas para simular el tamaño del humo. Puedes empezar con valores alrededor de 0.5 y ajustar desde allí.
+    * Color Ramp: Este es un aspecto crucial para el efecto de humo. Crea una rampa de color que comience con un gris claro (para el humo) y termine con un color totalmente transparente para simular cómo el humo se disipa. Asegúrate de ajustar la transparencia (alfa) en la rampa de color para que las partículas se desvanezcan gradualmente.
+* Puedes jugar con otras propiedades del ParticlesMaterial para obtener el efecto deseado, como:
+    * Angular Velocity: Para darle a las partículas un ligero giro y hacer que el movimiento del humo sea más natural.
+    * Damping: Aumenta ligeramente este valor para que el humo pierda velocidad a medida que se eleva.
+
+```gdscript
+extends GPUParticles2D
+
+func _ready():
+    emitting = true  # Comienza a emitir humo automáticamente al iniciar
+
+# Puedes agregar funciones para iniciar/detener el humo basado en la lógica de juego
+func start_smoke():
+    emitting = true
+
+func stop_smoke():
+    emitting = false
+```
+
 # 85. **Rastros de Estrellas Fugaces**
 
 _Crear líneas brillantes que cruzan el cielo nocturno._
