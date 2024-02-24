@@ -12,19 +12,17 @@ _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
 _Simular lluvia con el sistema de partículas._
 
-* Añadir un Particles2D Node: En tu escena, añade un nodo Particles2D. Este nodo será el responsable de generar las partículas que simularán la lluvia.
-* Configurar el Nodo Particles2D: Selecciona el nodo Particles2D y ajusta sus propiedades en el inspector para crear el efecto deseado. Para un efecto básico de lluvia, considera ajustar las siguientes propiedades:
-    * Amount: El número de partículas. Para la lluvia, puedes querer un valor alto para simular muchas gotas cayendo.
-    * Lifetime: Cuánto tiempo (en segundos) cada partícula permanece "viva". Ajusta esto según la altura de tu escena para que las gotas desaparezcan al alcanzar el suelo.
-    * Direction: Ajusta esto a 90 grados para que las partículas caigan verticalmente.
-    * Gravity: Establece una gravedad en Y positiva para simular la caída de la lluvia hacia abajo.
-    * Process Material: Para personalizar aún más las partículas, necesitas asignar un Process Material de tipo ParticlesMaterial al nodo Particles2D.
-* Haz clic en la propiedad Process Material en el inspector, selecciona "Nuevo ParticlesMaterial", y luego haz clic de nuevo para configurarlo. Aquí puedes ajustar detalles como:
-    * Speed: La velocidad de las partículas, que puede simular la velocidad de caída de la lluvia.
-    * Spread: Un valor bajo significa que las partículas caerán casi directamente hacia abajo, simulando la lluvia con poco o sin viento.
-* Para que las partículas se vean como gotas de lluvia, necesitas asignar una textura y ajustar su apariencia.
-* En el Particles2D, haz clic en la propiedad Draw Passes y añade un nuevo Draw Pass. Selecciona este nuevo Draw Pass y asigna una textura que se parezca a una gota de lluvia. Puedes crear o encontrar una textura simple en forma de gota.
-* Tamaño de las Partículas: Ajusta el tamaño de las partículas en el ParticlesMaterial para que coincida con el tamaño deseado para las gotas de lluvia.
+* Añadir GPUParticles2D: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia.
+* Configurar el Nodo: Selecciona el nodo GPUParticles2D y ajusta sus propiedades en el inspector para crear el efecto de lluvia deseado. Algunas propiedades importantes incluyen:
+    * Amount: Número de partículas (por ejemplo, 1000 para una lluvia densa).
+    * Lifetime: Tiempo en segundos que cada partícula permanece activa.
+    * Direction: Ajusta a 270 grados para que las partículas caigan verticalmente.
+    * Gravity: Vector de gravedad, normalmente con un valor positivo en Y para simular la caída (por ejemplo, (0, 98)).
+* Configurar el Material de Proceso
+* Crear un ParticlesMaterial: En la propiedad Process Material del nodo GPUParticles2D, crea un nuevo ParticlesMaterial.
+* Ajustar el Material: Configura el ParticlesMaterial para ajustar la velocidad, el tamaño, y otros parámetros de las partículas. Por ejemplo, para simular gotas de lluvia, querrás una velocidad relativamente alta y un tamaño de partícula pequeño.
+* Ajustar la Apariencia de las Partículas
+* Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario.
 
 # 83. **Fuegos Artificiales**
 
