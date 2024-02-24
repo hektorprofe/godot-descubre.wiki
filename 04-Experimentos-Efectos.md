@@ -22,9 +22,49 @@ _Simular lluvia con el sistema de partículas._
 * Ajustar el Material: Configura el ParticlesMaterial para ajustar la velocidad, el tamaño, y otros parámetros de las partículas. Por ejemplo, para simular gotas de lluvia, querrás una velocidad relativamente alta y un tamaño de partícula pequeño.
 * Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario.
 
+```gscript
+extends GPUParticles2D  # o CPUParticles2D dependiendo de tu elección
+
+func _ready():
+    emitting = true  # Comienza a emitir automáticamente
+```
+
 # 83. **Fuegos Artificiales**
 
 _Configurar partículas para explosiones coloridas en el cielo._
+
+* Añadir GPUParticles2D o CPUParticles2D: En tu escena, añade un nodo GPUParticles2D. Este nodo generará las explosiones de los fuegos artificiales.
+* Configurar el Nodo: Ajusta las propiedades básicas en el inspector para preparar el efecto general. Considera estos ajustes iniciales:
+    * Emitting: Actívalo para empezar a emitir automáticamente o contrólalo mediante script.
+    * Amount: Define el número de partículas emitidas en cada explosión.
+    * Lifetime: Ajusta esto para controlar cuánto tiempo durarán las partículas antes de desvanecerse.
+    * Explosiveness: Ajusta a 1 para que todas las partículas se emitan al mismo tiempo, simulando una explosión.
+    * One Shot: Actívalo para que el sistema de partículas solo emita una vez por cada activación.
+* Asignar un ParticlesMaterial: Haz clic en la propiedad Process Material del nodo GPUParticles2D, selecciona "Nuevo ParticlesMaterial" y luego haz clic de nuevo para configurarlo.
+* Ajustar el Material: Para simular fuegos artificiales, necesitarás configurar varios parámetros:
+    * Direction: Ajusta a 90 grados para que las partículas se disparen hacia arriba inicialmente.
+    * Spread: Aumenta el valor para dispersar las partículas en varias direcciones, simulando una explosión.
+    * Initial Velocity: Ajusta esto para controlar qué tan rápido se mueven las partículas al principio. Puedes querer un valor más alto para que las partículas se disparen hacia arriba rápidamente.
+    * Gravity: Dependiendo de tu escena, es posible que quieras ajustar esto para simular el efecto de la gravedad en las partículas después de la explosión.
+    * Color Ramp: Esto es crucial para los fuegos artificiales. Configura una rampa de color para cambiar el color de las partículas durante su "vida" para simular diferentes colores en una explosión de fuegos artificiales.
+* Para hacer que los fuegos artificiales sean más interesantes y coloridos, puedes:
+* Utilizar varios GPUParticles2D o CPUParticles2D con diferentes configuraciones de ParticlesMaterial para crear variaciones en las explosiones.
+Modificar la propiedad Color Ramp de cada ParticlesMaterial para incluir diferentes colores y transiciones, simulando los diversos colores vistos en fuegos artificiales reales.
+
+```gscript
+extends GPUParticles2D  # o CPUParticles2D
+
+func _ready():
+    # Emite una explosión inmediatamente al comenzar
+    emit_firework()
+
+func emit_firework():
+    emitting = true  # Comienza a emitir
+    # Opcional: reinicia la emisión después de un retraso para simular múltiples fuegos artificiales
+    yield(get_tree().create_timer(2.0), "timeout")  # Espera 2 segundos
+    restart()  # Reinicia para otra explosión si `One Shot` está activado
+    emit_firework()  # Continúa emitiendo para simular una secuencia de fuegos artificiales
+```
 
 # 84. **Humo de Chimenea**
 
