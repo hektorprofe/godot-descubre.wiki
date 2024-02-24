@@ -83,6 +83,8 @@ func _on_OptionButton_item_selected(index):
 
 _Cambiar el tema de la interfaz con un CheckBox._
 
+[https://www.youtube.com/watch?v=hRwScCpJqkI](https://www.youtube.com/watch?v=hRwScCpJqkI)
+
 ```gdscript
 # Suponiendo que tienes dos variables que apuntan a tus temas
 var dark_theme: Theme
@@ -100,8 +102,6 @@ func _on_ThemeToggleButton_pressed():
     else:
         get_tree().root.set_theme(dark_theme)
 ```
-
-[https://www.youtube.com/watch?v=hRwScCpJqkI](https://www.youtube.com/watch?v=hRwScCpJqkI)
 
 066. **Pantalla de Inicio con TextureButton**
 
