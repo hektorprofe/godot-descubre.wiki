@@ -102,6 +102,43 @@ func stop_smoke():
 
 _Crear líneas brillantes que cruzan el cielo nocturno._
 
+* Añadir el Nodo: Añade un nodo GPUParticles2D a tu escena donde desees que aparezcan las estrellas fugaces.
+* Configurar el Material de Partículas: En el inspector, bajo Process Material, haz clic y selecciona "Nuevo ParticlesMaterial".
+* Selecciona el ParticlesMaterial que acabas de crear y ajusta las siguientes propiedades para simular estrellas fugaces:
+    * Lifetime: Define cuánto tiempo quieres que duren las estrellas fugaces en pantalla. Un valor de 1.0 a 2.0 segundos puede ser adecuado para un rastro rápido.
+    * Emission Shape: Elige "Punto" para que las partículas se emitan desde un único punto, simulando el inicio de una estrella fugaz.
+    * Direction: Configura la dirección en la que deseas que se muevan las estrellas fugaces. Por ejemplo, -45 grados para que se muevan de arriba a abajo en diagonal.
+    * Gravity: Ajusta la gravedad a 0 ya que no quieres que las estrellas fugaces caigan hacia abajo por la gravedad.
+    * Initial Velocity: Esta es la velocidad inicial de las partículas. Un valor más alto hará que las estrellas fugaces se muevan más rápido. Experimenta con valores como 500 a 1000 para empezar.
+    * Angular Velocity: Puedes configurar esto a 0, ya que las estrellas fugaces generalmente no giran.
+    * Scale: Ajusta esto para cambiar el tamaño de las partículas. Para rastros más finos, puedes comenzar con valores pequeños.
+    * Color Ramp: Ajusta la rampa de color para tener colores brillantes en el inicio que se desvanecen a transparente. Esto simulará el brillo y el desvanecimiento de una estrella fugaz.
+* Para crear un rastro más convincente, puedes:
+    * Activar Trail: En el ParticlesMaterial, encuentra la sección de Trail y actívala.
+    * Configurar la Duración del Trail: Ajusta la duración para controlar cuánto tiempo persiste el rastro detrás de cada partícula.
+    * Color del Trail: Ajusta el color y la transparencia para que coincida o complemente el color principal de tus estrellas fugaces.
+
+```gdscript
+extends GPUParticles2D
+
+var timer = Timer.new()
+
+func _ready():
+    add_child(timer)
+    timer.wait_time = rand_range(0.5, 2.0)  # Intervalos aleatorios entre estrellas fugaces
+    timer.connect("timeout", self, "_on_timer_timeout")
+    timer.start()
+
+func _on_timer_timeout():
+    emitting = true  # Comienza a emitir
+    timer.wait_time = rand_range(0.5, 2.0)  # Siguiente estrella fugaz en un tiempo aleatorio
+    timer.start()
+
+    # Opcional: Detener la emisión después de un breve momento para simular una única estrella fugaz
+    yield(get_tree().create_timer(lifetime), "timeout")
+    emitting = false
+```
+
 086. **Explosión al Golpear**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
