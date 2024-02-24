@@ -1,22 +1,22 @@
-081. **Efecto Parallax para Fondos**
+# 81. **Efecto Parallax para Fondos**
 
-Crear un efecto de profundidad moviendo fondos a diferentes velocidades.
+_Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
-082. **Efecto de Lluvia**
+# 82. **Efecto de Lluvia**
 
-Simular lluvia con el sistema de partículas.
+_Simular lluvia con el sistema de partículas._
 
-083. **Fuegos Artificiales**
+# 83. **Fuegos Artificiales**
 
-Configurar partículas para explosiones coloridas en el cielo.
+_Configurar partículas para explosiones coloridas en el cielo._
 
-084. **Humo de Chimenea**
+# 84. **Humo de Chimenea**
 
-Simular humo ascendente desde una chimenea.
+_Simular humo ascendente desde una chimenea._
 
-085. **Rastros de Estrellas Fugaces**
+# 85. **Rastros de Estrellas Fugaces**
 
-Crear líneas brillantes que cruzan el cielo nocturno.
+_Crear líneas brillantes que cruzan el cielo nocturno._
 
 086. **Explosión al Golpear**
 
