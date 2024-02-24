@@ -2,6 +2,15 @@
 
 _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
+* Añadir un ParallaxBackground: En tu escena, añade un nodo ParallaxBackground. Este será el contenedor para tus capas de parallax.
+* Añadir ParallaxLayer(s): Dentro del ParallaxBackground, añade nodos ParallaxLayer. Cada ParallaxLayer representará una capa de tu fondo, como el cielo, montañas lejanas, árboles más cercanos, etc.
+* Configurar los Sprites: Dentro de cada ParallaxLayer, añade un nodo Sprite o TextureRect para tu gráfico de fondo. Asegúrate de cargar la textura deseada para cada capa.
+* Ajustar Propiedades de ParallaxLayer: Para cada ParallaxLayer, puedes ajustar las propiedades Motion Scale y Mirroring para controlar la velocidad relativa del movimiento de la capa y cómo se repite la textura, respectivamente.
+* El efecto parallax generalmente depende del movimiento de la cámara o del personaje. Aquí hay dos formas comunes de lograrlo:
+
+Opción A: Mover la Cámara
+Si tu juego ya tiene una cámara que sigue al jugador o se mueve a través del mundo, el efecto parallax se manejará automáticamente por los nodos ParallaxBackground y ParallaxLayer basándose en el movimiento de la cámara.
+
 # 82. **Efecto de Lluvia**
 
 _Simular lluvia con el sistema de partículas._
