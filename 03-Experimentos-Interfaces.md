@@ -10,13 +10,13 @@ Usar un Label para mostrar cuántas veces se ha hecho clic en un botón.
 
 Ajustar el tamaño de un Sprite usando un Slider.
 
-064. **Interruptor de Modo Noche/Día**
-
-Cambiar el tema de la interfaz con un CheckBox.
-
-065. **Menú de Selección con OptionButton**
+064. **Menú de Selección con OptionButton**
 
 Elegir entre varias opciones de un menú desplegable y mostrar la selección en un Label.
+
+065. **Interruptor de Modo Noche/Día**
+
+Cambiar el tema de la interfaz con un CheckBox.
 
 066. **Pantalla de Inicio con TextureButton**
 
