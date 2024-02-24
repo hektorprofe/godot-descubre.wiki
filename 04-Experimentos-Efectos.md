@@ -51,7 +51,7 @@ _Configurar partículas para explosiones coloridas en el cielo._
 * Utilizar varios GPUParticles2D o CPUParticles2D con diferentes configuraciones de ParticlesMaterial para crear variaciones en las explosiones.
 Modificar la propiedad Color Ramp de cada ParticlesMaterial para incluir diferentes colores y transiciones, simulando los diversos colores vistos en fuegos artificiales reales.
 
-```gscript
+```gdscript
 extends GPUParticles2D  # o CPUParticles2D
 
 func _ready():
