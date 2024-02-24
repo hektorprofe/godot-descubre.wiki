@@ -1,6 +1,6 @@
-061. **Botón que Cambia de Color**
+# 61. **Botón que Cambia de Color** 
 
-Crear un botón que cambie de color cada vez que se hace clic en él.
+_Crear un botón que cambie de color cada vez que se hace clic en él._
 
 ```gdscript
 extends Button
@@ -21,9 +21,9 @@ func _on_Button_pressed():
     modulate = colors[current_color_index]
 ```
 
-062. **Contador de Clics**
+# 62. **Contador de Clics**
 
-Usar un Label para mostrar cuántas veces se ha hecho clic en un botón.
+_Usar un Label para mostrar cuántas veces se ha hecho clic en un botón._
 
 ```gdscript
 extends Node
@@ -44,9 +44,9 @@ func _on_Button_pressed():
     $ClickCounterLabel.text = "Clics: " + str(click_count)
 ```
 
-063. **Slider de Tamaño**
+# 63. **Slider de Tamaño**
 
-Ajustar el tamaño de un Sprite usando un Slider.
+_Ajustar el tamaño de un Sprite usando un Slider._
 
 ```gdscript
 extends Node
@@ -61,9 +61,9 @@ func _on_Slider_value_changed(value):
     $YourSpritePath.scale = Vector2(value, value)
 ```
 
-064. **Menú de Selección con OptionButton**
+# 64. **Menú de Selección con OptionButton**
 
-Elegir entre varias opciones de un menú desplegable y mostrar la selección en un Label.
+_Elegir entre varias opciones de un menú desplegable y mostrar la selección en un Label._
 
 ```gdscript
 extends Node
@@ -79,9 +79,9 @@ func _on_OptionButton_item_selected(index):
     $YourLabelPath.text = $YourOptionButtonPath.get_item_text(index)
 ```
 
-065. **Interruptor de Modo Noche/Día**
+# 65. **Interruptor de Modo Noche/Día**
 
-Cambiar el tema de la interfaz con un CheckBox.
+_Cambiar el tema de la interfaz con un CheckBox._
 
 ```gdscript
 # Suponiendo que tienes dos variables que apuntan a tus temas
