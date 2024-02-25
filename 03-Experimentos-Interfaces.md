@@ -19,6 +19,8 @@ func _on_Button_pressed():
     modulate = colors[current_color_index]
 ```
 
+![gui1](https://github.com/hcosta/godot-descubre/assets/748822/9a8a85e7-d698-47ce-9433-37e12a4369f2)
+
 # 62. **Contador de Clics**
 
 _Usar un Label para mostrar cuántas veces se ha hecho clic en un botón._
