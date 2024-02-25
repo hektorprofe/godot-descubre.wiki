@@ -104,8 +104,22 @@ func _on_OptionButton_item_selected(index):
 
 _Implementar un selector de fecha simple usando nodos SpinBox._
 
+![gui5](https://github.com/hcosta/godot-descubre/assets/748822/3adb8d3e-287d-4167-9c24-e5d173d28947)
+
 ```gdscript
+extends Label
+
+@export var spinbox_dia : SpinBox  # Manualmente
+@export var spinbox_mes : SpinBox  # Manualmente
+@export var spinbox_ano : SpinBox  # Manualmente
+	
+# El value no lo usaremos aunque se pasa desde value_changed(value)
+func actualizar(value): 
+	var fecha = "Fecha seleccionada %s/%s/%s" 
+	self.text = fecha % [spinbox_dia.value, spinbox_mes.value, spinbox_ano.value]
 ```
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/dec9ae22-ef61-4eef-bdc2-fd4ac0ddcd29)
 
 066. **Pantalla de Inicio con TextureButton**
 
