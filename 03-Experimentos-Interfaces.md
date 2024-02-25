@@ -6,19 +6,17 @@ _Crear un botón que cambie de color cada vez que se hace clic en él._
 extends Button
 
 # Lista de colores para alternar
-var colors = [Color.red, Color.green, Color.blue, Color.yellow]
+@export var colors = [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW]
 var current_color_index = 0
 
 func _ready():
-    # Conectar la señal de presionar el botón a una función local
-    connect("pressed", self, "_on_Button_pressed")
-    # Establecer el color inicial del botón
-    modulate = colors[current_color_index]
+	# Conectar la señal de presionar el botón a una función local
+	self.connect("pressed", _on_Button_pressed)
 
 func _on_Button_pressed():
-    # Cambiar al siguiente color
-    current_color_index = (current_color_index + 1) % colors.size()
-    modulate = colors[current_color_index]
+	# Cambiar al siguiente color
+	current_color_index = (current_color_index + 1) % colors.size()
+	modulate = colors[current_color_index]
 ```
 
 # 62. **Contador de Clics**
