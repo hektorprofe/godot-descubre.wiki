@@ -10,13 +10,13 @@ extends Button
 var current_color_index = 0
 
 func _ready():
-	# Conectar la señal de presionar el botón a una función local
-	self.connect("pressed", _on_Button_pressed)
+    # Conectar la señal de presionar el botón a una función local
+    self.connect("pressed", _on_Button_pressed)
 
 func _on_Button_pressed():
-	# Cambiar al siguiente color
-	current_color_index = (current_color_index + 1) % colors.size()
-	modulate = colors[current_color_index]
+    # Cambiar al siguiente color
+    current_color_index = (current_color_index + 1) % colors.size()
+    modulate = colors[current_color_index]
 ```
 
 # 62. **Contador de Clics**
