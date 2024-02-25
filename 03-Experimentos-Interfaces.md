@@ -36,7 +36,7 @@ var click_count : int = 0
 
 func _ready():
     # Conecta la señal 'pressed' del botón al método '_on_Button_pressed'
-    connect("pressed", _on_Button_pressed)
+    self.connect("pressed", _on_Button_pressed)
     # Inicializa el texto del contador de clics
     label.text = "Clics: 0"
 
