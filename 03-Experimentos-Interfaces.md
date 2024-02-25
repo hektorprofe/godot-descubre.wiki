@@ -44,7 +44,10 @@ func _on_Button_pressed():
     # Incrementa el contador de clics
     click_count += 1
     # Actualiza el texto del label para mostrar el nuevo número de clics
-    label.text = "Clics: " + str(click_count)
+    label.text = "Clics: " + str(click_count)   # Acceso con variable exportada
+    %Label.text = "Clics: " + str(click_count)                        # Acceso con nombre único
+    get_parent().get_node("Label").text = "Clics: " + str(click_count)  # Acceso al padre y hermano
+    get_node("../Label").text = "Clics: " + str(click_count)            # Acceso relativo
 ```
 
 # 63. **Slider de Tamaño**
@@ -70,10 +73,10 @@ func _ready() -> void:
 func _on_Slider_value_changed(value):
 	# Ajusta la escala del Sprite basándose en el valor del Slider.
 	# El valor del Slider ajusta directamente la propiedad de escala del Sprite.
+	icon.scale = Vector2(value, value)                           # Acceso con variable exportada
 	%Icon.scale = Vector2(value, value)                          # Acceso con nombre único
 	get_parent().get_node("Icon").scale = Vector2(value, value)  # Acceso al padre y hermano
 	get_node("../Icon").scale = Vector2(value, value)            # Acceso relativo
-	icon.scale = Vector2(value, value)                           # Acceso con variable exportada
 ```
 
 # 64. **Menú de Selección con OptionButton**
