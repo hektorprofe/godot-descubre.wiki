@@ -2,6 +2,8 @@
 
 _Crear un botón que cambie de color cada vez que se hace clic en él._
 
+![gui1](https://github.com/hcosta/godot-descubre/assets/748822/9a8a85e7-d698-47ce-9433-37e12a4369f2)
+
 ```gdscript
 extends Button
 
@@ -18,8 +20,6 @@ func _on_Button_pressed():
     current_color_index = (current_color_index + 1) % colors.size()
     modulate = colors[current_color_index]
 ```
-
-![gui1](https://github.com/hcosta/godot-descubre/assets/748822/9a8a85e7-d698-47ce-9433-37e12a4369f2)
 
 # 62. **Contador de Clics**
 
