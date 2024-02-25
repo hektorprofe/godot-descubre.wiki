@@ -26,22 +26,23 @@ func _on_Button_pressed():
 _Usar un Label para mostrar cuántas veces se ha hecho clic en un botón._
 
 ```gdscript
-extends Node
+extends Button
 
 # Inicializa el contador de clics
-var click_count = 0
+@export var label : Label
+var click_count : int = 0
 
 func _ready():
     # Conecta la señal 'pressed' del botón al método '_on_Button_pressed'
-    $ClickButton.connect("pressed", self, "_on_Button_pressed")
+    connect("pressed", _on_Button_pressed)
     # Inicializa el texto del contador de clics
-    $ClickCounterLabel.text = "Clics: 0"
+    label.text = "Clics: 0"
 
 func _on_Button_pressed():
     # Incrementa el contador de clics
     click_count += 1
     # Actualiza el texto del label para mostrar el nuevo número de clics
-    $ClickCounterLabel.text = "Clics: " + str(click_count)
+    label.text = "Clics: " + str(click_count)
 ```
 
 # 63. **Slider de Tamaño**
