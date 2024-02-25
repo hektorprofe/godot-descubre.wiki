@@ -44,8 +44,8 @@ func _on_Button_pressed():
     # Incrementa el contador de clics
     click_count += 1
     # Actualiza el texto del label para mostrar el nuevo número de clics
-    label.text = "Clics: " + str(click_count)   # Acceso con variable exportada
-    %Label.text = "Clics: " + str(click_count)                        # Acceso con nombre único
+    label.text = "Clics: " + str(click_count)                           # Acceso con variable exportada
+    %Label.text = "Clics: " + str(click_count)                          # Acceso con nombre único
     get_parent().get_node("Label").text = "Clics: " + str(click_count)  # Acceso al padre y hermano
     get_node("../Label").text = "Clics: " + str(click_count)            # Acceso relativo
 ```
