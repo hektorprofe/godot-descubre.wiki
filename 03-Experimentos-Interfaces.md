@@ -25,6 +25,8 @@ func _on_Button_pressed():
 
 _Usar un Label para mostrar cuántas veces se ha hecho clic en un botón._
 
+![gui2](https://github.com/hcosta/godot-descubre/assets/748822/190b382e-17f1-41be-9278-fab60e276012)
+
 ```gdscript
 extends Button
 
