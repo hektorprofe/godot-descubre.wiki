@@ -62,21 +62,21 @@ extends HSlider
 @export var icon : Sprite2D
 
 func _ready() -> void:
-	# Asegúrate de conectar la señal 'value_changed' del Slider a este método.
-	connect("value_changed", _on_Slider_value_changed)
-	min_value = 0.1
-	max_value = 3.0
-	step = 0.1
-	value = 1
+    # Asegúrate de conectar la señal 'value_changed' del Slider a este método.
+    connect("value_changed", _on_Slider_value_changed)
+    min_value = 0.1
+    max_value = 3.0
+    step = 0.1
+    value = 1
 
 
 func _on_Slider_value_changed(value):
-	# Ajusta la escala del Sprite basándose en el valor del Slider.
-	# El valor del Slider ajusta directamente la propiedad de escala del Sprite.
-	icon.scale = Vector2(value, value)                           # Acceso con variable exportada
-	%Icon.scale = Vector2(value, value)                          # Acceso con nombre único
-	get_parent().get_node("Icon").scale = Vector2(value, value)  # Acceso al padre y hermano
-	get_node("../Icon").scale = Vector2(value, value)            # Acceso relativo
+    # Ajusta la escala del Sprite basándose en el valor del Slider.
+    # El valor del Slider ajusta directamente la propiedad de escala del Sprite.
+    icon.scale = Vector2(value, value)                           # Acceso con variable exportada
+    %Icon.scale = Vector2(value, value)                          # Acceso con nombre único
+    get_parent().get_node("Icon").scale = Vector2(value, value)  # Acceso al padre y hermano
+    get_node("../Icon").scale = Vector2(value, value)            # Acceso relativo
 ```
 
 # 64. **Menú de Selección con OptionButton**
