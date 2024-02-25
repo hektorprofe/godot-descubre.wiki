@@ -100,28 +100,11 @@ func _on_OptionButton_item_selected(index):
 	label.text = self.get_item_text(index)
 ```
 
-# 65. **Interruptor de Modo Noche/Día**
+# 65. **Selector de Fecha con SpinBox**
 
-_Cambiar el tema de la interfaz con un CheckBox._
-
-[https://www.youtube.com/watch?v=hRwScCpJqkI](https://www.youtube.com/watch?v=hRwScCpJqkI)
+_Implementar un selector de fecha simple usando nodos SpinBox._
 
 ```gdscript
-# Suponiendo que tienes dos variables que apuntan a tus temas
-var dark_theme: Theme
-var light_theme: Theme
-
-func _ready():
-    # Carga tus temas aquí (o asignalos en el inspector)
-    dark_theme = preload("res://path/to/dark_theme.tres")
-    light_theme = preload("res://path/to/light_theme.tres")
-
-func _on_ThemeToggleButton_pressed():
-    # Suponiendo que este método está conectado al botón que cambia el tema
-    if get_tree().root.get_theme() == dark_theme:
-        get_tree().root.set_theme(light_theme)
-    else:
-        get_tree().root.set_theme(dark_theme)
 ```
 
 066. **Pantalla de Inicio con TextureButton**
