@@ -115,7 +115,7 @@ extends Label
 	
 # El value no lo usaremos aunque se pasa desde value_changed(value)
 func actualizar(value): 
-	var fecha = "Fecha seleccionada %s/%s/%s" 
+	var fecha = "Fecha seleccionada: %s/%s/%s" 
 	self.text = fecha % [spinbox_dia.value, spinbox_mes.value, spinbox_ano.value]
 ```
 
