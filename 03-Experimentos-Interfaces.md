@@ -83,18 +83,21 @@ func _on_Slider_value_changed(value):
 
 _Elegir entre varias opciones de un menú desplegable y mostrar la selección en un Label._
 
-```gdscript
-extends Node
+![gui4](https://github.com/hcosta/godot-descubre/assets/748822/9b9f4615-ef0b-4037-a9ef-874f966ae2f3)
 
-func _ready():
-    # Asegúrate de conectar la señal 'item_selected' del OptionButton a este método.
-    $YourOptionButtonPath.connect("item_selected", self, "_on_OptionButton_item_selected")
-    # Inicializa el Label con el texto de la primera opción seleccionada.
-    $YourLabelPath.text = $YourOptionButtonPath.get_item_text(0)
+```gdscript
+extends OptionButton
+
+@export var label : Label
+
+func _ready() -> void:
+	# Asegúrate de conectar la señal 'item_selected' del OptionButton a este método.
+	self.connect("item_selected", _on_OptionButton_item_selected)
+
 
 func _on_OptionButton_item_selected(index):
-    # Actualiza el texto del Label con la opción seleccionada del OptionButton.
-    $YourLabelPath.text = $YourOptionButtonPath.get_item_text(index)
+	# Actualiza el texto del Label con la opción seleccionada del OptionButton.
+	label.text = self.get_item_text(index)
 ```
 
 # 65. **Interruptor de Modo Noche/Día**
