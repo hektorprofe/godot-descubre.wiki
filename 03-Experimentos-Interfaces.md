@@ -18,7 +18,7 @@ func _ready():
 func _on_Button_pressed():
     # Cambiar al siguiente color
     current_color_index = (current_color_index + 1) % colors.size()
-    modulate = colors[current_color_index]
+    self.modulate = colors[current_color_index]
 ```
 
 # 62. **Contador de Clics**
@@ -64,10 +64,10 @@ extends HSlider
 func _ready() -> void:
     # Asegúrate de conectar la señal 'value_changed' del Slider a este método.
     connect("value_changed", _on_Slider_value_changed)
-    min_value = 0.1
-    max_value = 3.0
-    step = 0.1
-    value = 1
+    self.min_value = 0.1
+    self.max_value = 3.0
+    self.step = 0.1
+    self.value = 1
 
 
 func _on_Slider_value_changed(value):
@@ -91,13 +91,13 @@ extends OptionButton
 @export var label : Label
 
 func _ready() -> void:
-	# Asegúrate de conectar la señal 'item_selected' del OptionButton a este método.
-	self.connect("item_selected", _on_OptionButton_item_selected)
+    # Asegúrate de conectar la señal 'item_selected' del OptionButton a este método.
+    self.connect("item_selected", _on_OptionButton_item_selected)
 
 
 func _on_OptionButton_item_selected(index):
-	# Actualiza el texto del Label con la opción seleccionada del OptionButton.
-	label.text = self.get_item_text(index)
+    # Actualiza el texto del Label con la opción seleccionada del OptionButton.
+    label.text = self.get_item_text(index)
 ```
 
 # 65. **Selector de Fecha con SpinBox**
@@ -115,8 +115,8 @@ extends Label
 	
 # El value no lo usaremos aunque se pasa desde value_changed(value)
 func actualizar(value): 
-	var fecha = "Fecha seleccionada: %s/%s/%s" 
-	self.text = fecha % [spinbox_dia.value, spinbox_mes.value, spinbox_ano.value]
+    var fecha = "Fecha seleccionada: %s/%s/%s" 
+    self.text = fecha % [spinbox_dia.value, spinbox_mes.value, spinbox_ano.value]
 ```
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/dec9ae22-ef61-4eef-bdc2-fd4ac0ddcd29)
