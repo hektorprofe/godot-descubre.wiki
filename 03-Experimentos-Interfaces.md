@@ -51,17 +51,29 @@ func _on_Button_pressed():
 
 _Ajustar el tamaño de un Sprite usando un Slider._
 
-```gdscript
-extends Node
+![gui3](https://github.com/hcosta/godot-descubre/assets/748822/1ac19b55-8e02-47e7-b11b-30cf1085c335)
 
-func _ready():
-    # Asegúrate de conectar la señal 'value_changed' del Slider a este método.
-    $YourSliderPath.connect("value_changed", self, "_on_Slider_value_changed")
+```gdscript
+extends HSlider
+
+@export var icon : Sprite2D
+
+func _ready() -> void:
+	# Asegúrate de conectar la señal 'value_changed' del Slider a este método.
+	connect("value_changed", _on_Slider_value_changed)
+	min_value = 0.1
+	max_value = 3.0
+	step = 0.1
+	value = 1
+
 
 func _on_Slider_value_changed(value):
-    # Ajusta la escala del Sprite basándose en el valor del Slider.
-    # El valor del Slider ajusta directamente la propiedad de escala del Sprite.
-    $YourSpritePath.scale = Vector2(value, value)
+	# Ajusta la escala del Sprite basándose en el valor del Slider.
+	# El valor del Slider ajusta directamente la propiedad de escala del Sprite.
+	%Icon.scale = Vector2(value, value)                          # Acceso con nombre único
+	get_parent().get_node("Icon").scale = Vector2(value, value)  # Acceso al padre y hermano
+	get_node("../Icon").scale = Vector2(value, value)            # Acceso relativo
+	icon.scale = Vector2(value, value)                           # Acceso con variable exportada
 ```
 
 # 64. **Menú de Selección con OptionButton**
