@@ -2,6 +2,8 @@
 
 _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
+[https://vnitti.itch.io/glacial-mountains-parallax-background](https://vnitti.itch.io/glacial-mountains-parallax-background)
+
 * Añadir un ParallaxBackground: En tu escena, añade un nodo ParallaxBackground. Este será el contenedor para tus capas de parallax.
 * Añadir ParallaxLayer(s): Dentro del ParallaxBackground, añade nodos ParallaxLayer. Cada ParallaxLayer representará una capa de tu fondo, como el cielo, montañas lejanas, árboles más cercanos, etc.
 * Configurar los Sprites: Dentro de cada ParallaxLayer, añade un nodo Sprite o TextureRect para tu gráfico de fondo. Asegúrate de cargar la textura deseada para cada capa.
