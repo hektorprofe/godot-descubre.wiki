@@ -74,74 +74,13 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/de3e9c2f-c328-4b9d-b71c-b33cf7df5c38)
 
-# 83. **Efecto Explosión**
+# 83. **Efecto de Fuego**
 
-_Configurar partículas para explosiones coloridas en el cielo._
-
-* Añadir GPUParticles2D o CPUParticles2D: En tu escena, añade un nodo GPUParticles2D. Este nodo generará las explosiones de los fuegos artificiales.
-* Configurar el Nodo: Ajusta las propiedades básicas en el inspector para preparar el efecto general. Considera estos ajustes iniciales:
-    * Emitting: Actívalo para empezar a emitir automáticamente o contrólalo mediante script.
-    * Amount: Define el número de partículas emitidas en cada explosión.
-    * Lifetime: Ajusta esto para controlar cuánto tiempo durarán las partículas antes de desvanecerse.
-    * Explosiveness: Ajusta a 1 para que todas las partículas se emitan al mismo tiempo, simulando una explosión.
-    * One Shot: Actívalo para que el sistema de partículas solo emita una vez por cada activación.
-* Asignar un ParticlesMaterial: Haz clic en la propiedad Process Material del nodo GPUParticles2D, selecciona "Nuevo ParticlesMaterial" y luego haz clic de nuevo para configurarlo.
-* Ajustar el Material: Para simular fuegos artificiales, necesitarás configurar varios parámetros:
-    * Direction: Ajusta a 90 grados para que las partículas se disparen hacia arriba inicialmente.
-    * Spread: Aumenta el valor para dispersar las partículas en varias direcciones, simulando una explosión.
-    * Initial Velocity: Ajusta esto para controlar qué tan rápido se mueven las partículas al principio. Puedes querer un valor más alto para que las partículas se disparen hacia arriba rápidamente.
-    * Gravity: Dependiendo de tu escena, es posible que quieras ajustar esto para simular el efecto de la gravedad en las partículas después de la explosión.
-    * Color Ramp: Esto es crucial para los fuegos artificiales. Configura una rampa de color para cambiar el color de las partículas durante su "vida" para simular diferentes colores en una explosión de fuegos artificiales.
-* Para hacer que los fuegos artificiales sean más interesantes y coloridos, puedes:
-* Utilizar varios GPUParticles2D o CPUParticles2D con diferentes configuraciones de ParticlesMaterial para crear variaciones en las explosiones.
-Modificar la propiedad Color Ramp de cada ParticlesMaterial para incluir diferentes colores y transiciones, simulando los diversos colores vistos en fuegos artificiales reales.
-
-```gdscript
-extends GPUParticles2D  # o CPUParticles2D
-
-func _ready():
-    # Emite una explosión inmediatamente al comenzar
-    emit_firework()
-
-func emit_firework():
-    emitting = true  # Comienza a emitir
-    # Opcional: reinicia la emisión después de un retraso para simular múltiples fuegos artificiales
-    yield(get_tree().create_timer(2.0), "timeout")  # Espera 2 segundos
-    restart()  # Reinicia para otra explosión si `One Shot` está activado
-    emit_firework()  # Continúa emitiendo para simular una secuencia de fuegos artificiales
-```
+_Configurar partículas para simular el fuego de una hoguera o antorcha._
 
 # 84. **Efecto de Humo**
 
-_Simular humo ascendente desde un fuego o chimenea._
-
-* Añade un nodo GPUParticles2D a tu escena y colócalo en la posición donde está situada la chimenea.
-*  En el inspector, bajo la sección Process Material, haz clic en el campo vacío y selecciona "Nuevo ParticlesMaterial".
-* Selecciona el ParticlesMaterial que acabas de crear y ajusta las siguientes propiedades para simular humo:
-    * Lifetime: Establece el tiempo de vida de las partículas para controlar cuánto tiempo permanecen en pantalla. Un valor de 2 a 4 segundos puede funcionar bien para el humo.
-    * Direction: El humo sube, así que configura la dirección a 90 grados (hacia arriba).
-    * Spread: Ajusta la dispersión de las partículas para que el humo se expanda a medida que asciende. Un valor entre 20 y 40 grados puede dar un efecto natural.
-    * Gravity: Establece un valor negativo en Y para que las partículas se muevan hacia arriba. Por ejemplo, -10 en Y.
-    * Initial Velocity: Configura la velocidad inicial de las partículas. Un valor bajo dará la impresión de humo que se eleva lentamente, como 20.
-    * Scale: Ajusta la escala de las partículas para simular el tamaño del humo. Puedes empezar con valores alrededor de 0.5 y ajustar desde allí.
-    * Color Ramp: Este es un aspecto crucial para el efecto de humo. Crea una rampa de color que comience con un gris claro (para el humo) y termine con un color totalmente transparente para simular cómo el humo se disipa. Asegúrate de ajustar la transparencia (alfa) en la rampa de color para que las partículas se desvanezcan gradualmente.
-* Puedes jugar con otras propiedades del ParticlesMaterial para obtener el efecto deseado, como:
-    * Angular Velocity: Para darle a las partículas un ligero giro y hacer que el movimiento del humo sea más natural.
-    * Damping: Aumenta ligeramente este valor para que el humo pierda velocidad a medida que se eleva.
-
-```gdscript
-extends GPUParticles2D
-
-func _ready():
-    emitting = true  # Comienza a emitir humo automáticamente al iniciar
-
-# Puedes agregar funciones para iniciar/detener el humo basado en la lógica de juego
-func start_smoke():
-    emitting = true
-
-func stop_smoke():
-    emitting = false
-```
+_Simular humo ascendente desde una antorcha, hoguera o chimenea._
 
 # 85. **Rastros de Estrellas Fugaces**
 
