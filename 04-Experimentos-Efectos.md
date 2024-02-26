@@ -62,8 +62,11 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/f4c98929-f080-4158-be3a-98a28c66f1e9)
 
-* Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario: ![gota](https://github.com/hcosta/godot-descubre/assets/748822/d39f5463-c8ca-4bf9-91b4-d14e702b2e39)
+* Activamos el alineamiento Y para que la gota apunte en dirección hacia donde cae:
 
+![image](https://github.com/hcosta/godot-descubre/assets/748822/72116407-b332-40a9-911b-09e84994077f)
+
+* Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario: ![gota](https://github.com/hcosta/godot-descubre/assets/748822/d39f5463-c8ca-4bf9-91b4-d14e702b2e39)
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/00bab06a-7a2e-494f-a37b-dda71ed9ec20)
 
