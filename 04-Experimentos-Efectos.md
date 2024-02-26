@@ -52,6 +52,8 @@ func _process(delta):
 
 _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.com/watch?v=p4z_j3dS5ds](https://www.youtube.com/watch?v=p4z_j3dS5ds)_
 
+![vfx2](https://github.com/hcosta/godot-descubre/assets/748822/3118f3d7-d5f5-4666-b0bb-28d128f1eaed)
+
 * Añadir GPUParticles2D: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia.
 * Configurar el Nodo: Selecciona el nodo GPUParticles2D y ajusta sus propiedades en el inspector para crear el efecto de lluvia deseado. Algunas propiedades importantes incluyen:
     * Amount: Número de partículas (por ejemplo, 1000 para una lluvia densa).
