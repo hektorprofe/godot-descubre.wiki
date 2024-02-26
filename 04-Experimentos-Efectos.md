@@ -74,7 +74,7 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/de3e9c2f-c328-4b9d-b71c-b33cf7df5c38)
 
-# 83. **Fuegos Artificiales**
+# 83. **Efecto Explosión**
 
 _Configurar partículas para explosiones coloridas en el cielo._
 
@@ -111,9 +111,9 @@ func emit_firework():
     emit_firework()  # Continúa emitiendo para simular una secuencia de fuegos artificiales
 ```
 
-# 84. **Humo de Chimenea**
+# 84. **Efecto de Humo**
 
-_Simular humo ascendente desde una chimenea._
+_Simular humo ascendente desde un fuego o chimenea._
 
 * Añade un nodo GPUParticles2D a tu escena y colócalo en la posición donde está situada la chimenea.
 *  En el inspector, bajo la sección Process Material, haz clic en el campo vacío y selecciona "Nuevo ParticlesMaterial".
