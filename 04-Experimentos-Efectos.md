@@ -50,7 +50,7 @@ func _process(delta):
 
 # 82. **Efecto de Lluvia**
 
-_Simular lluvia con el sistema de partículas._
+_Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.com/watch?v=p4z_j3dS5ds](https://www.youtube.com/watch?v=p4z_j3dS5ds)_
 
 * Añadir GPUParticles2D: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia.
 * Configurar el Nodo: Selecciona el nodo GPUParticles2D y ajusta sus propiedades en el inspector para crear el efecto de lluvia deseado. Algunas propiedades importantes incluyen:
