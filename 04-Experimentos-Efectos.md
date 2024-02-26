@@ -54,8 +54,6 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![vfx2](https://github.com/hcosta/godot-descubre/assets/748822/3118f3d7-d5f5-4666-b0bb-28d128f1eaed)
 
-![gota](https://github.com/hcosta/godot-descubre/assets/748822/d39f5463-c8ca-4bf9-91b4-d14e702b2e39)
-
 * Añadimos un fondo y unas nubes para crear un poco de escenografía.
 * Añadir `GPUParticles2D`: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia;
     * `Amount`: Número de partículas activas `500`.
@@ -64,7 +62,8 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/f4c98929-f080-4158-be3a-98a28c66f1e9)
 
-* Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario.
+* Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario: ![gota](https://github.com/hcosta/godot-descubre/assets/748822/d39f5463-c8ca-4bf9-91b4-d14e702b2e39)
+
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/00bab06a-7a2e-494f-a37b-dda71ed9ec20)
 
