@@ -54,22 +54,18 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![vfx2](https://github.com/hcosta/godot-descubre/assets/748822/3118f3d7-d5f5-4666-b0bb-28d128f1eaed)
 
-* Añadir GPUParticles2D: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia.
-* Configurar el Nodo: Selecciona el nodo GPUParticles2D y ajusta sus propiedades en el inspector para crear el efecto de lluvia deseado. Algunas propiedades importantes incluyen:
-    * Amount: Número de partículas (por ejemplo, 1000 para una lluvia densa).
-    * Lifetime: Tiempo en segundos que cada partícula permanece activa.
-    * Direction: Ajusta a 270 grados para que las partículas caigan verticalmente.
-    * Gravity: Vector de gravedad, normalmente con un valor positivo en Y para simular la caída (por ejemplo, (0, 98)).
-* Crear un ParticlesMaterial: En la propiedad Process Material del nodo GPUParticles2D, crea un nuevo ParticlesMaterial.
-* Ajustar el Material: Configura el ParticlesMaterial para ajustar la velocidad, el tamaño, y otros parámetros de las partículas. Por ejemplo, para simular gotas de lluvia, querrás una velocidad relativamente alta y un tamaño de partícula pequeño.
+* Añadimos un fondo y unas nubes para crear un poco de escenografía.
+* Añadir GPUParticles2D: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia;
+    * Amount: Número de partículas activas `500`.
+    * Time > Lifetime: Segundos de vida `1.5`.
+* Crear un `ParticlesMaterial` para `ProcessMaterial`: En la propiedad Process Material del nodo GPUParticles2D, crea un nuevo ParticlesMaterial.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/f4c98929-f080-4158-be3a-98a28c66f1e9)
+![image](https://github.com/hcosta/godot-descubre/assets/748822/de3e9c2f-c328-4b9d-b71c-b33cf7df5c38)
+
 * Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario.
 
-```gscript
-extends GPUParticles2D  # o CPUParticles2D dependiendo de tu elección
-
-func _ready():
-    emitting = true  # Comienza a emitir automáticamente
-```
+![image](https://github.com/hcosta/godot-descubre/assets/748822/00bab06a-7a2e-494f-a37b-dda71ed9ec20)
 
 # 83. **Fuegos Artificiales**
 
