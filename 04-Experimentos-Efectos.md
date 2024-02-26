@@ -4,12 +4,46 @@ _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
 [https://vnitti.itch.io/glacial-mountains-parallax-background](https://vnitti.itch.io/glacial-mountains-parallax-background)
 
-![vfx1](https://github.com/hcosta/godot-descubre/assets/748822/f4db9722-37c8-4eef-9bf1-69be0e0e1e69)
+* Descargar los recursos de prueba ![vfx1](https://github.com/hcosta/godot-descubre/assets/748822/f4db9722-37c8-4eef-9bf1-69be0e0e1e69)
+* Añadir un `ParallaxBackground`: En tu escena, añade un nodo `ParallaxBackground`. Este será el contenedor para tus capas de parallax.
+* Añadir `ParallaxLayer(s)`: Dentro del `ParallaxBackground`, añade nodos `ParallaxLayer`. Cada `ParallaxLayer` representará una capa de tu fondo, como el cielo, montañas lejanas, árboles más cercanos, etc. De más lejano a más cercano.
+* Configurar los Sprites: Dentro de cada `ParallaxLayer`, añade un nodo Sprite2D para tu gráfico de fondo.
+* Desactivar `Centered` de `Offset` en los sprites: Para poder alinearlos todos a la esquina `(0,0)` de la escena.
+* Cambiar el filtro: Si son sprites pixeladados ir a `Proyecto > Configuración > Renderizado > Texturas > Filtro` y cambiarlo a `Nearest`.
+* Reescalar el nodo `ParallaxBackgroun` en su `transform.scale` a `(3,3)`, por lo menos en mi caso.
+* Ajustar las Propiedades de `ParallaxLayer`: Para cada `ParallaxLayer`, puedes ajustar las propiedades Motion Scale y Mirroring para controlar la velocidad relativa del movimiento de la capa y cómo se repite la textura. Esto mediante código es más sencillo:
 
-* Añadir un ParallaxBackground: En tu escena, añade un nodo ParallaxBackground. Este será el contenedor para tus capas de parallax.
-* Añadir ParallaxLayer(s): Dentro del ParallaxBackground, añade nodos ParallaxLayer. Cada ParallaxLayer representará una capa de tu fondo, como el cielo, montañas lejanas, árboles más cercanos, etc.
-* Configurar los Sprites: Dentro de cada ParallaxLayer, añade un nodo Sprite o TextureRect para tu gráfico de fondo. Asegúrate de cargar la textura deseada para cada capa.
-* Ajustar Propiedades de ParallaxLayer: Para cada ParallaxLayer, puedes ajustar las propiedades Motion Scale y Mirroring para controlar la velocidad relativa del movimiento de la capa y cómo se repite la textura, respectivamente.
+```gdscript
+extends ParallaxBackground
+
+# Velocidad de movimiento para simular el efecto parallax sin una cámara.
+var parallax_speed = Vector2(-10, 0)
+
+func _ready() -> void:
+    # Configuramos la repetición y velocidad de las capas parallax
+    $ParallaxLayer0.motion_mirroring = Vector2(384, 0) # Tamaño X original
+    $ParallaxLayer0.motion_scale = Vector2(0, 0) # Velocidad 0%
+	
+    $ParallaxLayer1.motion_mirroring = Vector2(384, 0) # Tamaño X original
+    $ParallaxLayer1.motion_scale = Vector2(0.2, 0) # Velocidad 20%
+	
+    $ParallaxLayer2.motion_mirroring = Vector2(384, 0) # Tamaño X original
+    $ParallaxLayer2.motion_scale = Vector2(0.4, 0) # Velocidad 40%
+	
+    $ParallaxLayer3.motion_mirroring = Vector2(384, 0) # Tamaño X original
+    $ParallaxLayer3.motion_scale = Vector2(0.6, 0) # Velocidad 60%
+	
+    $ParallaxLayer4.motion_mirroring = Vector2(384, 0) # Tamaño X original
+    $ParallaxLayer4.motion_scale = Vector2(0.8, 0) # Velocidad 80%
+	
+    $ParallaxLayer5.motion_mirroring = Vector2(384, 0) # Tamaño X original
+    $ParallaxLayer5.motion_scale = Vector2(1.0, 0) # Velocidad 100%
+
+func _process(delta):
+    # Mueve el ParallaxBackground manualmente para simular movimiento.
+    scroll_offset += parallax_speed * delta
+```
+
 * El efecto parallax generalmente depende del movimiento de la cámara. Si tu juego ya tiene una cámara que sigue al jugador o se mueve a través del mundo, el efecto parallax se manejará automáticamente por los nodos ParallaxBackground y ParallaxLayer basándose en el movimiento de la cámara.
 
 # 82. **Efecto de Lluvia**
