@@ -54,6 +54,8 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![vfx2](https://github.com/hcosta/godot-descubre/assets/748822/3118f3d7-d5f5-4666-b0bb-28d128f1eaed)
 
+![gota](https://github.com/hcosta/godot-descubre/assets/748822/d39f5463-c8ca-4bf9-91b4-d14e702b2e39)
+
 * Añadimos un fondo y unas nubes para crear un poco de escenografía.
 * Añadir `GPUParticles2D`: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia;
     * `Amount`: Número de partículas activas `500`.
