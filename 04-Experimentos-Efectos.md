@@ -16,9 +16,6 @@ _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 ```gdscript
 extends ParallaxBackground
 
-# Velocidad de movimiento para simular el efecto parallax sin una cámara.
-var parallax_speed = Vector2(-10, 0)
-
 func _ready() -> void:
     # Configuramos la repetición y velocidad de las capas parallax
     $ParallaxLayer0.motion_mirroring = Vector2(384, 0) # Tamaño X original
@@ -38,13 +35,18 @@ func _ready() -> void:
 	
     $ParallaxLayer5.motion_mirroring = Vector2(384, 0) # Tamaño X original
     $ParallaxLayer5.motion_scale = Vector2(1.0, 0) # Velocidad 100%
+```
+
+* Si el juego tiene una cámara que sigue al jugador o se mueve a través del mundo, el efecto parallax se manejará automáticamente por los nodos ParallaxBackground y ParallaxLayer basándose en el movimiento de la cámara. En este experimento no tenemos una cámara así que lo moveremos manualmente:
+
+```gdscript
+# Velocidad de movimiento para simular el efecto parallax sin una cámara.
+var parallax_speed = Vector2(-10, 0)
 
 func _process(delta):
     # Mueve el ParallaxBackground manualmente para simular movimiento.
     scroll_offset += parallax_speed * delta
 ```
-
-* El efecto parallax generalmente depende del movimiento de la cámara. Si tu juego ya tiene una cámara que sigue al jugador o se mueve a través del mundo, el efecto parallax se manejará automáticamente por los nodos ParallaxBackground y ParallaxLayer basándose en el movimiento de la cámara.
 
 # 82. **Efecto de Lluvia**
 
