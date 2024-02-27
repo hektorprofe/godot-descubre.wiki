@@ -74,16 +74,16 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/de3e9c2f-c328-4b9d-b71c-b33cf7df5c38)
 
-# 83. **Efecto de Fuego**
+# 84. **Efecto de Humo**
 
-_Configurar partículas para simular el fuego de una hoguera o antorcha._
+_Simular humo ascendente desde una chimenea._
 
 ```gdscript
 ```
 
-# 84. **Efecto de Humo**
+# 83. **Efecto de Fuego**
 
-_Simular humo ascendente desde una antorcha, hoguera o chimenea._
+_Configurar partículas para simular el fuego de una antorcha._
 
 ```gdscript
 ```
