@@ -138,9 +138,9 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Time > Lifetime: `1.1`
     * Preprocess > Lifetime: `5`
 
-# 85. **Rastros de Estrellas Fugaces**
+# 85. **Estrella Fugaz sobre Cielo Nocturno**
 
-_Crear líneas brillantes que cruzan el cielo nocturno dejando un rastro brillante._
+_Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
 ```gdscript
 ```
