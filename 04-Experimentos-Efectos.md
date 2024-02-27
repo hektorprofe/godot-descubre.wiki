@@ -96,7 +96,7 @@ _Simular humo ascendente desde una chimenea._
     * Display > Scale > Scale Max: `15`
     * Display > Scale > Scale Curve:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/c9083efd-d8de-4846-aee3-c7c846e45ec1)
-    * Display > Color Curves > Color Ramp: (#191919, #5c5c5c, #747474ae): 
+    * Display > Color Curves > Color Ramp: (`#191919`, `#5c5c5c`, `#747474ae`): 
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/20d8137b-f9a9-416a-b3ad-5a4ab542fc58)
     * Time > Lifetime: `2`
     * Preprocess > Lifetime: `2`
@@ -123,7 +123,7 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Display > Scale > Scale Max: `8`
     * Display > Scale > Scale Curve:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/4cf21789-7ea0-4aa3-87c7-7c11016f9ab1)
-    * Display > Color Curves > Color Ramp: (#ffffff51, #ffbf00, #f35a17, #e70000, #e7000000): 
+    * Display > Color Curves > Color Ramp: (`#ffffff51`, `#ffbf00`, `#f35a17`, `#e70000`, `#e7000000`): 
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/d665cc8c-d8c5-4d8f-baf8-649cb3215edb)
     * Turbulence: `Enabled`
     * Turbulence > Noise Strength: `2`
