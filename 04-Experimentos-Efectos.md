@@ -81,14 +81,6 @@ _Simular humo ascendente desde una chimenea._
 ![vfx3](https://github.com/hcosta/godot-descubre/assets/748822/e7500704-3a06-400f-9f11-fa66de5c2103)
 
 * La escena está formado por un cielo de fondo, una chimenea y el sistema de partículas.
-
-# 84. **Efecto de Fuego**
-
-_Configurar partículas para simular el fuego de una antorcha._
-
-![vfx4](https://github.com/hcosta/godot-descubre/assets/748822/2684a566-bfe7-4b5b-bf64-89347f293388)
-
-* La escena está formado por un color oscuro de fondo, la antorcha, una sombra y el sistema de partículas.
 * Amount: `200`
 * Process material:
     * Particle Flags: `Align Y`
@@ -105,6 +97,14 @@ _Configurar partículas para simular el fuego de una antorcha._
         ![image](https://github.com/hcosta/godot-descubre/assets/748822/c9083efd-d8de-4846-aee3-c7c846e45ec1)
     * Display > Scale > Color Curves > Color Ramp (#191919, #5c5c5c, #747474ae):
         ![image](https://github.com/hcosta/godot-descubre/assets/748822/20d8137b-f9a9-416a-b3ad-5a4ab542fc58)
+
+# 84. **Efecto de Fuego**
+
+_Configurar partículas para simular el fuego de una antorcha._
+
+![vfx4](https://github.com/hcosta/godot-descubre/assets/748822/2684a566-bfe7-4b5b-bf64-89347f293388)
+
+* La escena está formado por un color oscuro de fondo, la antorcha, una sombra y el sistema de partículas.
 
 # 85. **Rastros de Estrellas Fugaces**
 
