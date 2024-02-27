@@ -106,8 +106,6 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Display > Scale > Color Curves > Color Ramp (#191919, #5c5c5c, #747474ae):
         ![image](https://github.com/hcosta/godot-descubre/assets/748822/20d8137b-f9a9-416a-b3ad-5a4ab542fc58)
 
-
-
 # 85. **Rastros de Estrellas Fugaces**
 
 _Crear líneas brillantes que cruzan el cielo nocturno dejando un rastro brillante._
