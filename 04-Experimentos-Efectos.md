@@ -96,6 +96,7 @@ _Simular humo ascendente desde una chimenea._
     * Display > Scale > Scale Curve:
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/c9083efd-d8de-4846-aee3-c7c846e45ec1)
+
     * Display > Color Curves > Color Ramp: (#191919, #5c5c5c, #747474ae): ![image](https://github.com/hcosta/godot-descubre/assets/748822/20d8137b-f9a9-416a-b3ad-5a4ab542fc58)
     * Time > Lifetime: `2`
     * Preprocess > Lifetime: `2`
