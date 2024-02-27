@@ -109,6 +109,24 @@ _Configurar partículas para simular el fuego de una antorcha._
 
 * La escena está formado por un color oscuro de fondo, la antorcha, una sombra y el sistema de partículas:
     * ![antocha](https://github.com/hcosta/godot-descubre/assets/748822/cbd7ef11-62e2-435f-aa2e-ec72b50431e3)
+* Amount: `250`
+* Process material:
+    * Particle Flags: `Align Y`
+    * Spawn > Position > Emission Shape Scale: `1 1 1`
+    * Spawn > Position > Emission Shape: `Box`
+    * Spawn > Velocity > Direction: `0 -1 0`
+    * Spawn > Velocity > Spread: `45`
+    * Spawn > Velocity > Initial Velocity Min: `0`
+    * Spawn > Velocity > Initial Velocity Max: `0`
+    * Accelerations > Gravity: `0 -98 0`
+    * Display > Scale > Scale Min: `5`
+    * Display > Scale > Scale Max: `8`
+    * Display > Scale > Scale Curve:
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/4cf21789-7ea0-4aa3-87c7-7c11016f9ab1)
+    * Display > Color Curves > Color Ramp: (#ffffff51, #ffbf00, #f35a17, #e7000000): 
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/d665cc8c-d8c5-4d8f-baf8-649cb3215edb)
+    * Time > Lifetime: `2`
+    * Preprocess > Lifetime: `2`
 
 # 85. **Rastros de Estrellas Fugaces**
 
