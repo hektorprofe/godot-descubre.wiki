@@ -142,6 +142,12 @@ _Configurar partículas para simular el fuego de una antorcha._
 
 _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
+![vfx5](https://github.com/hcosta/godot-descubre/assets/748822/26ff3d4c-1fd0-477d-83f1-4728d0cd8463)
+
+* La escena está formado por un fondo oscuro con partículas a modo de estrellas lejanas y una estrella amarilla con estela.
+    * ![star](https://github.com/hcosta/godot-descubre/assets/748822/ce1740db-0348-4444-9052-a3d2da7df17c)
+
+
 ```gdscript
 ```
 
