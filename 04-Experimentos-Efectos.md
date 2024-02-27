@@ -107,7 +107,8 @@ _Configurar partículas para simular el fuego de una antorcha._
 
 ![vfx4](https://github.com/hcosta/godot-descubre/assets/748822/2684a566-bfe7-4b5b-bf64-89347f293388)
 
-* La escena está formado por un color oscuro de fondo, la antorcha, una sombra y el sistema de partículas.
+* La escena está formado por un color oscuro de fondo, la antorcha, una sombra y el sistema de partículas:
+    * ![antocha](https://github.com/hcosta/godot-descubre/assets/748822/cbd7ef11-62e2-435f-aa2e-ec72b50431e3)
 
 # 85. **Rastros de Estrellas Fugaces**
 
