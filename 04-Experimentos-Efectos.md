@@ -152,7 +152,7 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
     * Process Material:
         * Spawn > Position > Emission Shape Scale: `576 324 1`
         * Spawn > Position > Emission Shape: `Box`
-        * Velocity > Spread: `45`
+        * Velocity > Spread: `0`
         * Accelerations > Gravity: `0 0 0`
         * Display Scale> Scale Min: `2`
         * Display Scale> Scale Max: `3`
@@ -160,6 +160,80 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
             * ![image](https://github.com/hcosta/godot-descubre/assets/748822/eca283d8-02fe-43a6-912b-59043c9c5258)
         * Time > Lifetime: `60`
         * Time > Preprocess: `60`
+* Creamos un  `Node2D` llamado `Estrella` y dentro un `Line2D` llamado `Rastro` y un `Sprite2D` llamado `Sprite`.
+* Modulamos el color del propio `Sprite` `Self Modulate` a un tono amarillo `#ffff00` y su `rotation` a `45`.
+* El código del nodo padre `Estrella` moverá el sprite y lo reiniciará al salirse de los márgenes:
+```gdscript
+extends Node2D
+@export var speed : float = 500.0
+
+func _process(delta: float) -> void:
+    translate(Vector2(1, -0.2) * speed * delta)
+    if position.x > get_viewport().size.x:
+        position.x = - 50
+    if position.y < 0:
+        position.y = get_viewport().size.y + 50
+```
+* El código para manejar el rastro consiste en dibujar una línea y borrarla desde las subsecuentes posiciones de la estrella:
+
+```gdscript
+extends Line2D
+ 
+var puntos : Array
+const FPS_LONGITUD_RASTRO : int = 20
+
+func _process(_delta):
+    # Guardamos la posición actual de la estrella al frente del array
+    puntos.push_front(get_parent().position)
+ 
+    # Si hay más puntos de los permitidos borramos uno del final del array
+    if puntos.size() > FPS_LONGITUD_RASTRO:
+        puntos.pop_back()
+    
+    # Borramos todos los puntos que hay en el Line2D
+    clear_points()
+ 
+    # Sincronizamos los puntos del array en el Line2D 
+    for punto in puntos:
+        add_point(punto)
+```
+* La estela no se dibujará bien, activamos `Visibility > Top Level` para no heredar su `Transform`.
+* Deberia funcionar, pero tenemos que reiniciar los puntos al salirse de la ventana:
+
+```gdscript
+# "Rastro.gd": Creamos un método reset en el script de la línea
+func reset() -> void:
+    puntos.clear()
+```
+
+```gdscript
+# "Estrella.gd": Lo llamamos al reiniciar los puntos de la línea
+func _process(delta: float) -> void:
+    translate(Vector2(1, -0.2) * speed * delta)
+    if position.x > get_viewport().size.x:
+        position.x = - 50
+	$Rastro.reset()  # aqui
+    if position.y < 0:
+        position.y = get_viewport().size.y + 50
+	$Rastro.reset()  # aqui
+```
+* El rastro ya funcionará, ahora personalizamos la apariencia al gusto:
+    * Width: `10`
+    * Width Curve:
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/a283c2a8-8dec-45b8-89fd-6661b6c3711b)
+    * Fill > Gradient (`ffff0093`, `ffff00`):
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/330bbc27-27a3-4c72-8546-37da319747fe)
+
+086. **Explosión al Golpear**
+
+Mostrar una explosión de partículas cuando un objeto es golpeado.
+
+087. **Burbujas Flotantes**
+
+Generar burbujas que suben por la pantalla.
+
+088. **Efecto de Teletransporte**
+nodo 
 ```gdscript
 ```
 
@@ -173,6 +247,7 @@ Generar burbujas que suben por la pantalla.
 
 088. **Efecto de Teletransporte**
 
+Usar partículas para si
 Usar partículas para simular un personaje que se teletransporta.
 
 089. **Luz Mágica**
