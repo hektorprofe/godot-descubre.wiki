@@ -125,8 +125,16 @@ _Configurar partículas para simular el fuego de una antorcha._
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/4cf21789-7ea0-4aa3-87c7-7c11016f9ab1)
     * Display > Color Curves > Color Ramp: (#ffffff51, #ffbf00, #f35a17, #e70000, #e7000000): 
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/d665cc8c-d8c5-4d8f-baf8-649cb3215edb)
-    * Time > Lifetime: `2`
-    * Preprocess > Lifetime: `2`
+    * Turbulence: `Enabled`
+    * Turbulence > Noise Strength: `2`
+    * Turbulence > Noise Scale: `1`
+    * Turbulence > Noise Speed Random: `0.7`
+    * Turbulence > Influence Min: `0.1`
+    * Turbulence > Influence Max: `0.2`
+    * Turbulence > Initial Displacement Min: `-30`
+    * Turbulence > Initial Displacement Min: `3`
+    * Time > Lifetime: `1.1`
+    * Preprocess > Lifetime: `5`
 
 # 85. **Rastros de Estrellas Fugaces**
 
