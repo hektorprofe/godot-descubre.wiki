@@ -120,9 +120,9 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Spawn > Velocity > Initial Velocity Max: `0`
     * Accelerations > Gravity: `0 -98 0`
     * Display > Scale > Scale Min: `5`
-    * Display > Scale > Scale Max: `8`
+    * Display > Scale > Scale Max: `7`
     * Display > Scale > Scale Curve:
-        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/4cf21789-7ea0-4aa3-87c7-7c11016f9ab1)
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/c6582666-4b99-4636-b924-b011e88db79c)
     * Display > Color Curves > Color Ramp: (`#ffffff51`, `#ffbf00`, `#f35a17`, `#e70000`, `#e7000000`): 
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/d665cc8c-d8c5-4d8f-baf8-649cb3215edb)
     * Turbulence: `Enabled`
@@ -130,9 +130,11 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Turbulence > Noise Scale: `1`
     * Turbulence > Noise Speed Random: `0.7`
     * Turbulence > Influence Min: `0.1`
-    * Turbulence > Influence Max: `0.2`
+    * Turbulence > Influence Max: `0.3`
     * Turbulence > Initial Displacement Min: `-30`
     * Turbulence > Initial Displacement Min: `3`
+    * Turbulence > Influence over Time:
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/dd29d3b1-cc6a-437f-86ec-5a3a4e98791d)
     * Time > Lifetime: `1.1`
     * Preprocess > Lifetime: `5`
 
