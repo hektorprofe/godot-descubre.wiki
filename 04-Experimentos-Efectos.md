@@ -80,6 +80,8 @@ _Simular humo ascendente desde una chimenea._
 
 ![vfx3](https://github.com/hcosta/godot-descubre/assets/748822/e7500704-3a06-400f-9f11-fa66de5c2103)
 
+![chimenea](https://github.com/hcosta/godot-descubre/assets/748822/19746db4-2748-4ef3-b060-5b8cd841d161)
+
 * La escena está formado por un cielo de fondo, una chimenea y el sistema de partículas.
 * Amount: `200`
 * Process material:
@@ -99,7 +101,6 @@ _Simular humo ascendente desde una chimenea._
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/20d8137b-f9a9-416a-b3ad-5a4ab542fc58)
     * Time > Lifetime: `2`
     * Preprocess > Lifetime: `2`
-
 
 # 84. **Efecto de Fuego**
 
