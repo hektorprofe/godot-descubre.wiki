@@ -223,6 +223,7 @@ func _process(delta: float) -> void:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/a283c2a8-8dec-45b8-89fd-6661b6c3711b)
     * Fill > Gradient (`ffff0093`, `ffff00`):
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/330bbc27-27a3-4c72-8546-37da319747fe)
+* Cuanto más rápido se mueva la estrella, más largo será el rastro.
 
 086. **Explosión al Golpear**
 
