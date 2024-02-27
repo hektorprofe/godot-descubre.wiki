@@ -146,8 +146,20 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
 * La escena está formado por un fondo oscuro con partículas a modo de estrellas lejanas y una estrella amarilla con estela.
     * ![star](https://github.com/hcosta/godot-descubre/assets/748822/ce1740db-0348-4444-9052-a3d2da7df17c)
-
-
+* Empezamos con un `ColorRect` para el `Fondo`, pero no 100% negro, que cubra el viewport.
+* Sobre éste creamos un `GPUParticle2D` para el `Espacio` con la siguiente configuración:
+    * Amount `200`
+    * Process Material:
+        * Spawn > Position > Emission Shape Scale: `576 324 1`
+        * Spawn > Position > Emission Shape: `Box`
+        * Velocity > Spread: `45`
+        * Accelerations > Gravity: `0 0 0`
+        * Display Scale> Scale Min: `2`
+        * Display Scale> Scale Max: `3`
+        * Display Scale> Scale Curve: 
+            * ![image](https://github.com/hcosta/godot-descubre/assets/748822/eca283d8-02fe-43a6-912b-59043c9c5258)
+        * Time > Lifetime: `60`
+        * Time > Preprocess: `60`
 ```gdscript
 ```
 
