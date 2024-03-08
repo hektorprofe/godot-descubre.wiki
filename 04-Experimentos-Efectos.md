@@ -160,8 +160,9 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
             * ![image](https://github.com/hcosta/godot-descubre/assets/748822/eca283d8-02fe-43a6-912b-59043c9c5258)
         * Time > Lifetime: `60`
         * Time > Preprocess: `60`
-* Creamos un  `Node2D` llamado `Estrella` y dentro un `Line2D` llamado `Rastro` y un `Sprite2D` llamado `Sprite`.
-* Modulamos el color del propio `Sprite` `Self Modulate` a un tono amarillo `#ffff00` y su `rotation` a `45`.
+* Instalamos el addon `Trail2D` de la `AssetLib` y lo activamos.
+* Creamos un  `Node2D` llamado `Estrella` y dentro un `Trail2D` llamado `Rastro` y un `Sprite2D` llamado `Sprite`.
+* Modulamos el color del propio `Sprite` `Self Modulate` a un tono amarillo `#ffff00` y su `rotation` a `45` .
 * El código del nodo padre `Estrella` moverá el sprite y lo reiniciará al salirse de los márgenes:
 ```gdscript
 extends Node2D
@@ -174,37 +175,9 @@ func _process(delta: float) -> void:
     if position.y < 0:
         position.y = get_viewport().size.y + 50
 ```
-* El código para manejar el rastro consiste en dibujar una línea y borrarla desde las subsecuentes posiciones de la estrella:
 
-```gdscript
-extends Line2D
- 
-var puntos : Array
-const FPS_LONGITUD_RASTRO : int = 20
-
-func _process(_delta):
-    # Guardamos la posición actual de la estrella al frente del array
-    puntos.push_front(get_parent().position)
- 
-    # Si hay más puntos de los permitidos borramos uno del final del array
-    if puntos.size() > FPS_LONGITUD_RASTRO:
-        puntos.pop_back()
-    
-    # Borramos todos los puntos que hay en el Line2D
-    clear_points()
- 
-    # Sincronizamos los puntos del array en el Line2D 
-    for punto in puntos:
-        add_point(punto)
-```
-* La estela no se dibujará bien, activamos `Visibility > Top Level` para no heredar su `Transform`.
-* Deberia funcionar, pero tenemos que reiniciar los puntos al salirse de la ventana:
-
-```gdscript
-# "Rastro.gd": Creamos un método reset en el script de la línea
-func reset() -> void:
-    puntos.clear()
-```
+* Si la estela no se dibuja bien, activamos `Visibility > Top Level` para no heredar su `Transform`.
+* Ya deberia funcionar, pero tenemos que reiniciar los puntos al salirse de la ventana:
 
 ```gdscript
 # "Estrella.gd": Lo llamamos al reiniciar los puntos de la línea
@@ -212,12 +185,13 @@ func _process(delta: float) -> void:
     translate(Vector2(1, -0.2) * speed * delta)
     if position.x > get_viewport().size.x:
         position.x = - 50
-	$Rastro.reset()  # aqui
+	$Rastro.clear_points()  # aqui
     if position.y < 0:
         position.y = get_viewport().size.y + 50
-	$Rastro.reset()  # aqui
+	$Rastro.clear_points()  # aqui
 ```
 * El rastro ya funcionará, ahora personalizamos la apariencia al gusto:
+    * Length: `15`
     * Width: `10`
     * Width Curve:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/a283c2a8-8dec-45b8-89fd-6661b6c3711b)
