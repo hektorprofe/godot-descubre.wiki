@@ -237,30 +237,39 @@ func _ready() -> void:
     print(mensaje)
 ```
 
+* Si en lugar de definir la variable dentro de una función como `_ready` la definimos antes de este bloque, exportándola con la sintaxis `@export`, podemos exponerla como una propiedad del Nodo que tiene asignado el script y editarla visualmente, además podemos acceder a ella desde cualquier función definida después:
+
+```gdscript
+@export var mensaje = "¡Hola Godot!"
+
+func _ready() -> void:
+    print(mensaje)
+```
+
 * Utilizar variables con diferentes datos nos permite organizar la información de forma lógica:
 
 ```gdscript
+@export var nombre = "¡Hola Godot!"
+@export var nacimiento = 1989
+
 func _ready() -> void:
-    var nombre = "Héctor"
-    var nacimiento = 1989
     print(nombre, nacimiento)  # Héctor1989
 ```
 
 * Una variante de la función `print()` llamada `prints()` añade un espacio `space` entre los valores:
 
 ```gdscript
+@export var nombre = "¡Hola Godot!"
+@export var nacimiento = 1989
+
 func _ready() -> void:
-    var nombre = "Hector"
-    var nacimiento = 1989
-    print(nombre, nacimiento)  # Hector 1989
+    prints(nombre, nacimiento)  # Hector 1989
 ```
 
 * Esta función nos permite encadenar variables y literales:
 
 ```gdscript
 func _ready() -> void:
-    var nombre = "Héctor"
-    var nacimiento = 1989
     prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Héctor y nací en 1989
 ```
 
@@ -268,24 +277,30 @@ func _ready() -> void:
 
 ```gdscript
 func _ready() -> void:
-    var nombre = "Héctor"
-    var nacimiento = 1989
     prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Héctor y nací en 1989
-    var edad = 2024 - nacimiento
+
     prints("Tengo o voy a cumplir", edad, "años")  # Tengo o voy a cumplir 35 años
 ```
 
-* Si no necesitamos almacenar un dato en la memoria, no es necesario asignarlo a una variable:
+* Incluso podemos exportar la variable edad y comprobar como en el inspector remoto se hace el cálculo:
 
 ```gdscript
+@export var edad = 0
+
 func _ready() -> void:
-    var nombre = "Héctor"
-    var nacimiento = 1989
     prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Héctor y nací en 1989
-    prints("Tengo o voy a cumplir", 2024-nacimiento, "años")  # Tengo o voy a cumplir 35 años
+    edad = 2024 - nacimiento  # Comprobar el inspector remoto después de ejecutar el programa
+    prints("Tengo o voy a cumplir", edad, "años")  # Tengo o voy a cumplir 35 años
 ```
 
-* ¿Os ha quedado clara la diferencia entre un valor literal y una variable?
+* La función `_ready()` solo se ejecuta una vez al poner en marcha el programa, pero si realizamos el cálculo en una función como `_process` que se llama constantemente, en cada fotograma del juego, al cambiar el año de nacimiento la edad se recalculo automáticamente:
+
+```gdscript
+func _process(delta) -> void:
+    edad = 2024 - nacimiento  # no se pueden exportar cálculos
+```
+
+* Hablaremos sobre la función `_process()` más adelante, por ahora espero que haya quedado clara la diferencia entre un valor literal y una variable.
 * Aunque ambos representan información, los valores literales no se pueden reutilizar pero las variables sí.
 * Aprenderemos mucho más sobre la marcha así que por ahora dejémoslo aquí.
 
@@ -346,11 +361,10 @@ func sumar(a, b) -> void:
     print(a+b)
 
 func _ready() -> void:    
-    sumar(10, 5)  # 15
-    sumar(-3, 10)  # 7 
+    sumar(5, 10)  # 15
 ```
 
-* Esta función es correcta, el problema es que no nos da mucho juego, porque imaginad que queremos sumar el resultado de la primera llamada `10 y 5` al resultado de la segunda `-3 y 10`. ¿Cómo podemos hacerlo?
+* Esta función es correcta, el problema es que no nos da mucho juego, porque imaginad que queremos sumar el resultado de la primera llamada `10 y 5` a otro número. ¿Cómo podemos hacerlo?
 * Para conseguir esto podemos retornar el valor resultante en lugar de mostrarlo por pantalla con un `print()`, fijaros:
 
 ```gdscript
@@ -366,7 +380,6 @@ func sumar(a, b) -> int:
 
 func _ready() -> void:       
     sumar(10, 5)  # 15
-    sumar(-3, 10)  # 7 
 ```
 
 * Al ejecutar este código no se muestra ninguna salida, podemos pasar las llamadas directamente a un `print()` para que interprete el resultado de la llamada como un número:
@@ -374,22 +387,95 @@ func _ready() -> void:
 ```gdscript
 func _ready() -> void:       
     print(sumar(10, 5))  # 15
-    print(sumar(-3, 10))  # 7 
 ```
 
-* Pero otra cosa más interesante que podemos hacer es asignar el resultado de las llamadas a dos variables para reutilizarlas:
+* Como el resultado devuelto se trata como un literal entero podemos operarlo junto otro número o incluso el resultado de otra suma:
 
 ```gdscript
 func _ready() -> void:       
-    var numero1 = sumar(10, 5)  # 15
-    var numero2 = sumar(-3, 10)  # 7 
-    var resultado = numero1 + numero2  # 22
-    print(numero1, "+", numero2, "=", resultado)  # 15+7=22
+    var resultado_1 = sumar(10, 5)  # 15
+    var resultado_2 = sumar(resultado_1, -3)  # 12 
+    print(resultado_2)  # 12
+
+    # Forma directa
+    print(sumar(sumar(10, 5), -3))  # 12
 ```
 
-* Os reto a programar otras tres funciones llamadas `restar`, `multiplicar` y `dividir` para hacer lo propio con dos números. Los símbolos de las operaciones son `-`, `*` y `/` respectivamente y no olvidéis devolver un tipo decimal `float` en la función dividir. ¡Muchos ánimos!
+* Aprovechando que esto es un juego que se ejecuta constantemente, si exportamos las variables podemos calcular la suma dinámicamente calculándola en la función `_process`. Y ya que estamos, una buena práctica es establecer el tipo de dato de cada variable:
 
-# 13. **Condición If/Else Básica**
+```gdscript
+@export var numero_1 : int = 10
+@export var numero_2 : int = 5
+@export var resultado : int  = 0
+
+func _process(delta) -> void:
+    resultado = sumar(numero_1, numero_2)
+```
+
+* Os reto a programar una calculadora con otras tres funciones llamadas `restar`, `multiplicar` y `dividir` para hacer lo propio con dos números decimales de tipo `float`. Tenéis que exportar los resultados de cada operación en 4 variables llamadas `suma`, `resta`, `multiplicacion` y `division`. Os dejo el programa base, pausad el vídeo, intendadlo y luego os enseño la solución:
+
+```gdscript
+# Trabajaremos todo con decimales
+@export var numero_1 : float = 10.0
+@export var numero_2 : float = 5.0
+
+@export var suma : float = 0
+@export var resta : float = 0
+@export var multiplicacion : float = 0
+@export var division : float = 0
+
+func sumar(a, b) -> int:    
+    return a+b
+
+# Completa el programa a partir de aquí
+
+func restar(?) -> ?: 
+    return ?
+
+func multiplicar(?) -> ?: 
+    return ?
+
+func dividir(?) -> ?:  
+    return ?
+
+func _process(delta) -> void:
+    suma = sumar(numero_1, numero_2)
+    resta = ?
+    multiplicacion = ?
+    division = ?
+```
+
+* Aquí va la solución:
+
+```gdscript
+@export var numero_1 : float = 10.0
+@export var numero_2 : float = 5.0
+
+@export var suma : float = 0
+@export var resta : float = 0
+@export var multiplicacion : float = 0
+@export var division : float = 0
+
+func sumar(a, b) -> float:    
+    return a+b
+
+func restar(a, b) -> float:    
+    return a-b
+
+func multiplicar(a, b) -> float:    
+    return a*b
+
+func dividir(a, b) -> float:    
+    return a/b
+
+func _process(delta) -> void:
+    suma = sumar(numero_1, numero_2)
+    resta = restar(numero_1, numero_2)
+    multiplicacion = multiplicar(numero_1, numero_2)
+    division = dividir(numero_1, numero_2)
+```
+
+# 13. **Condición If/Else Básica (TODO: Inspector variables)**
 
 _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código._
 
@@ -515,7 +601,7 @@ func comparar_numeros(numero1, numero2) -> void:
 
 * Como véis las condiciones nos permiten llevar el código por diferentes caminos, añadiendo todavía más dinamismo a nuestro código.
 
-# 14. **Match para Controlar el Flujo**
+# 14. **Match para Controlar el Flujo (TODO: Inspector variables)**
 
 _Mostrar cómo `match` puede usarse como una estructura de control de flujo._
 
@@ -561,7 +647,7 @@ match estado:
 * Es una instrucción bastante sencilla, pero hay que prestar atención a la correcta tabulación de cada bloque anidado. 
 * También fijaros que el caso por defecto se escribe con un símbolo `_`, lo que equivaldría al `else` de una condición `if`.
 
-# 15. **Diccionarios de Datos**
+# 15. **Diccionarios de Datos (TODO: Inspector variables)**
 
 _Enseñar a usar diccionarios para almacenar pares de clave-valor._
 
@@ -640,7 +726,7 @@ else:
 
 * Os animo a experimentar creando un diccionario de traducciones. Podéis almacenar en la clave palabras de colores como `azul`, `rojo`, `verde`... Y en los valores una traducción del color a otro idioma, por ejemplo en inglés `blue`, `red`, `green`... A ver qué se os ocurra para practicar.
 
-# 16. **Arrays de Datos**
+# 16. **Arrays de Datos (TODO: Inspector variables)**
 
 _Explicar cómo crear y manipular arrays para almacenar múltiples valores._
 
@@ -744,7 +830,7 @@ print(tabla[1][0]) # Primer valor de la segunda fila o primera columna de la seg
 * Esta forma de organizar datos en tablas se parece mucho al funcionamiento de los registros en ficheros excel y bases de datos.
 * Ahora os toca experimentar a vosotros, podéis añadir más personajes en la tabla y manipular sus valores utilizando dos índices.
 
-# 17. **Bucles For Simples**
+# 17. **Bucles For Simples (TODO: Inspector variables)**
 
 _Introducir bucles para ejecutar un bloque de código múltiples veces._
 
