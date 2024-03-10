@@ -278,7 +278,6 @@ func _ready() -> void:
 ```gdscript
 func _ready() -> void:
     prints("Me llamo", nombre, "y nací en", nacimiento)  # Me llamo Héctor y nací en 1989
-
     prints("Tengo o voy a cumplir", edad, "años")  # Tengo o voy a cumplir 35 años
 ```
 
@@ -475,7 +474,7 @@ func _process(delta) -> void:
     division = dividir(numero_1, numero_2)
 ```
 
-# 13. **Condición If/Else Básica (TODO: Inspector variables)**
+# 13. **Condición If/Else Básica**
 
 _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código._
 
@@ -486,25 +485,27 @@ _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código._
 * Un dato booleano, también conocido como lógico, es un dato que solo puede representar dos valores: verdadero `true` y falso `false`.
 
 ```gdscript
-func _ready() -> void:       
-    var booleano = true
-    print(booleano)  # true
+@export var logico : bool = false
 ```
 
 * El tipo lógico es muy especial porque sus dos valores son lo contrario uno del otro.
 * Mediante el operador de negación `!` o `not` podemos cambiar de valor un booleano a su contrario:
 
 ```gdscript
-func _ready() -> void:       
-    var booleano = true
-    print(booleano, !booleano, not booleano, !false)
+extends Node2D
+
+@export var logico : bool = false
+@export var logico_negado : bool = false
+
+func _process(_delta) -> void:       
+    logico_negado = not logico  # !logico
 ```
 
 * Lo interesante es que las operaciones comparativas siempre devuelven un booleano `true` o `false`.
 * Las dos operaciones comparativas básicas permiten saber si dos valores son iguales `==` o distintos `!=`:
 
 ```gdscript
-func _ready() -> void:   
+func _ready(_delta) -> void:    
     print(true == false)       # false
     print(true != false)       # true
     print("Godot" == "Godot")  # true
@@ -514,17 +515,10 @@ func _ready() -> void:
     print(7 != 3)              # true
 ```
 
-* Los datos numéricos permiten además las comparaciones mayor `>`, menor `<`, mayor o igual `>=` y menor o igual `<=`:
+* Los datos numéricos enteros y decimales permiten también las comparaciones mayor `>`, menor `<`, mayor o igual `>=` y menor o igual `<=`:
 
 ```gdscript
 func _ready() -> void:   
-    print(true == false)       # false
-    print(true != false)       # true
-    print("Godot" == "Godot")  # true
-    print("Godot" == "godot")  # false
-    print("Godot" != "godot")  # true
-    print(7 == 3)              # false
-    print(7 != 3)              # true
     print(7 > 3)               # true
     print(7 >= 7)              # true
     print(7 < 3)               # false
@@ -535,14 +529,17 @@ func _ready() -> void:
 * Mediante la instrucción `if` podemos crear un bloque de código condicionando a una expresión booleana verdadera `true`:
 
 ```gdscript
-func _ready() -> void:   
-    if true:
-        print("if true se ejecuta?")
-    if false:
-        print("if false se ejecuta?")
+@export var condicion : bool
+@export var resultado : String
+
+func _process(_delta) -> void:   
+    if condicion: # condicion == true
+        resultado = "Condición es true"
+    if !condicion: # condicion != true, condicion == false
+        resultado = "Condición es false"
 ```
 
-* Si utilizamos una comparación en una función con un par de parámetros podemos hacerlo más dinámico:
+* Vamos a crear una función para comparar dos palabra usando condiciones:
 
 ```gdscript
 func comparar_palabras(palabra1, palabra2) -> void:
@@ -556,9 +553,15 @@ func _ready() -> void:
     comparar_palabras("Godot", "godot")
 ```
 
-* El bloque que contiene las instrucciones del `if` tiene una contraparte llamada instrucción `else` que si la encadenamos al `if` permite ejecutar un código cuando la expresión evaluada es `false`. Esto nos ahorrará escribir dos `if` contrarios:
+* El bloque que contiene las instrucciones del `if` tiene una contraparte llamada instrucción `else` que si la encadenamos al `if` permite ejecutar un código cuando la expresión evaluada es `false`. Esto nos ahorrará escribir dos `if` distintos:
 
 ```gdscript
+func _process(_delta) -> void:   
+    if condicion: # condicion == true
+        resultado = "Condición es true"
+    else: # condicion != true, condicion == false, else
+        resultado = "Condición es false"
+    
 func comparar_palabras(palabra1, palabra2) -> void:
     if palabra1 == palabra2:
         prints(palabra1, palabra2, "-> Es la misma palabra")
@@ -599,15 +602,17 @@ func comparar_numeros(numero1, numero2) -> void:
         prints(numero1, "es igual que", numero2)
 ```
 
-* Como véis las condiciones nos permiten llevar el código por diferentes caminos, añadiendo todavía más dinamismo a nuestro código.
+* Cuando usamos múltiples `if` se comprueban todas las posibilidades, al encadenar `if-elif-else` cuando se entra a un bloque los otros se descartan, siendo por tanto una forma de optimizar la ejecución del código.
 
-# 14. **Match para Controlar el Flujo (TODO: Inspector variables)**
+* En esta lección hemos aprendido cómo las condiciones nos permiten llevar el código por diferentes caminos.
+
+# 14. **Match para Controlar el Flujo**
 
 _Mostrar cómo `match` puede usarse como una estructura de control de flujo._
 
 * Las condiciones `if-elif-else` son perfectas para la mayoría de casos, especialmente cuando implican variables. 
-* Ahora bien, existe otra forma de condicionar el código cuando queremos comprobar múltiples casos con valores literales.
-* En el desarrollo de videojuegos el caso más ilustrativo es lo que se conoce como una máquina de estados.
+* Ahora bien, existe otra forma de condicionar el código cuando queremos comprobar muchos casos con valores literales.
+* En el desarrollo de videojuegos el ejemplo más ilustrativo es lo que se conoce como una máquina de estados.
 * Supongamos que necesitamos gestionar los diferentes estados de un personaje que podemos codificar mediante cadenas de texto. Podemos utilizar unos bloques `if-elif-else` para ejecutar el código pertinente en cada caso:
 
  ```gdscript
@@ -625,7 +630,7 @@ else:
     print("El personaje está haciendo otra cosa")
 ```
 
-* Como véis el código es funcional pero tenemos que escribir constantemente `if estado ==` y lo que sea.
+* Este código es funcional pero tenemos que escribir constantemente `if estado ==` y lo que sea.
 * Godot incluye una instrucción llamada `match` para ejecutar casos específicos. La sintaxis de uso es la siguiente:
 
  ```gdscript
@@ -644,336 +649,396 @@ match estado:
         print("El personaje está haciendo otra cosa")
 ```
 
-* Es una instrucción bastante sencilla, pero hay que prestar atención a la correcta tabulación de cada bloque anidado. 
+* Es una instrucción bastante sencilla pero hay que prestar atención a la correcta tabulación de cada bloque anidado. 
 * También fijaros que el caso por defecto se escribe con un símbolo `_`, lo que equivaldría al `else` de una condición `if`.
 
-# 15. **Diccionarios de Datos (TODO: Inspector variables)**
+# 15. **Recursos de Datos**
 
-_Enseñar a usar diccionarios para almacenar pares de clave-valor._
+_Enseñar a usar recursos para almacenar conjuntos de información._
 
-* Con lo visto ya podemos crear `Scripts` para jugar con las propiedades de los Nodos, pero antes quiero enseñaros otro concepto importante.
-* Hemos aprendido que las variables nos permiten almacenar un dato en su interior, pudiendo ser estos números, cadenas de texto y booleanos
-* Pero, ¿y si necesitamos manejar múltiples datos? ¿Tenemos que crear una variable para cada uno? Pues no porque para eso existen las estructuras.
-* En esta serie aprenderemos dos estructuras de datos, los diccionarios y los arreglos. Empecemos por los primeros que son más sencillos.
-* Un diccionario es una estructura que permite almacenar pares en clave y valor. ¿Qué significa esto?
-* Pensad simplemente en un diccionario normal y corriente, las palabras son claves y los significados son sus valores.
-* Vamos a recrear un diccionario utilizando una estructura diccionario, es muy fácil:
-
-```gdscript
-var diccionario = {
-    'abeja': "Insecto que fabrica miel y cera.",
-    'escalera': "Construcción para subir y bajar pisos.",
-    'hospital': "Lugar donde se cura a personas enfermas.",
-    'oro': "Metal amarillo utilizado para hacer joyas."
-}
-
-print(diccionario)
-```
-
-* Prestad atención a la sintaxis, entre llaves `{}` cada registro en clave-valor se separa con `:` y ente ellos se separan con `,`.
-* Ahora para utilizar el diccionario es tan fácil como utilizar hacer referencia a su clave entre corchetes:
+* Con lo visto podemos crear `Scripts` para jugar con las propiedades de los Nodos, pero antes quiero enseñaros otro concepto importante.
+* Hemos aprendido que las variables nos permiten almacenar un único dato en su interior, por ejemplos un número, una cadena de texto o un booleano.
+* Pero, ¿y si necesitamos manejar un conjunto de datos? ¿Tenemos que crear una variable para cada uno? Pues no, para eso existen las estructuras.
+* Hay dos estructuras clásicas: los diccionarios y los arreglos, sin embargo Godot tiene una versión mejorada de los diccionarios llamada recursos.
+* Un recurso es un nuevo tipo de dato que podemos definir para almacenar los datos que nosotros queramos, son como plantillas de información.
+* La mejor forma de ver esto es con un ejemplo práctica así que vamos a por ello.
+* Supongamos que necesitamos almacenar los datos de un personaje para un videojuego RPG. 
+* Este personaje tiene diferentes campos con tipos diferentes, por ejemplo:
 
 ```gdscript
-print(diccionario['abeja'])
-print(diccionario['oro'])
+@export var nombre : String = "Félix"
+@export var profesion : String = "Erudito"
+@export var vida : int = 150
+@export var mana : int = 300
+@export var desbloqueado : bool = true
 ```
-
-* En el desarrollo de videojuegos, los diccionarios son una forma efectiva de almacenar los campos de un registro, por ejemplo los parámetros de un personaje en un juego RPG:
+* ¿Véis por donde van los tiros? Un personaje como Félix es un conjunto de datos estructurados formado por los campos `nombre`, `profesión`, `vida`, `mana` y `desbloqueado`. 
+* Y no sólo podemos tener a Félix, la idea es que podamos tener tantos personajes como queramos, cada uno con su propio nombre, profesión, puntos de vida, etc. 
+* Pues en Godot un recurso es como una plantilla para definir un nuevo tipo de dato, en nuestro caso lo podemos llamar `Personaje` y contendrá los campos `nombre`, `profesión`, etc.
+* Para crear un nuevo recurso vamos a crear un script en el proyecto, extenderemos el tipo `Resource` y le daremos un nombre `class_name` seguido de las variables que forman un personaje:
 
 ```gdscript
-var personaje = {
-    'nombre': "Félix",
-    'profesion': "Erudito",
-    'vida': 150,
-    'mana': 300,
-    'disponible': false
-}
+# Personaje.gd
+extends Resource
 
-print(personaje)
+class_name Personaje
+
+@export var nombre : String
+@export var profesion : String
+@export var vida : int
+@export var mana : int
+@export var desbloqueado : bool
 ```
 
-* No tienen mucha más dificultad, solo comentar que podemos crear y modificar los pares a través de la clave como si fueran variables:
+* Listo, ya tenemos la plantilla. Ahora podemos exportar una nueva variable de este tipo `Personaje` para crearla en el propio inspector de forma cómoda:
 
 ```gdscript
-personaje['nivel'] = 14
-personaje['nivel'] += 1  # operador en asignación para sumar 1 a la variable numérica
-prints(personaje['nombre'], "es nivel", personaje['nivel'])
+extends Node2D
+
+@export var felix : Personaje  # Datos inspector: "Félix", "Erudito", 150, 300, true
+
+func _ready() -> void:
+    pass
 ```
 
-* Si queremos borrar un registro utilizaremos un método llamado `.erase()` pasándole la clave.
-* Los métodos son funciones internas que tienen las estructuras y otros tipos de datos que se ejecutan con un `.`:
+* Este recurso creado desde el inspector solo existe localmente en la memoria de la escena, pero una vez establecidos sus parámetros tenemos la opción de `Guardarlo` en el disco, haciendo clic derecho `Guardar como` y en un directorio `resources/Felix.tres`. Desde este momento los datos de `Felix` están en el disco duro, podemos acceder a su información en cualquier momento y modificarla, incluso podedmos acceder a sus datos desde cualquier script. 
+
+* Esta es una forma excelente y fácil de organizar nuestros personajes. ¡Vamos a crear más! En el directorio `resources`, `Clic derecho > Crear recurso > Personaje`, y creamos varios:
+
+```
+Arturo.tres = {'nombre': "Arturo", 'profesion': "Caballero", 'vida': 350, 'mana': 150, 'desbloqueado': false}, 
+Merlin.tres = {'nombre': "Merlín", 'profesion': "Mago",      'vida': 100,  'mana': 500, 'desbloqueado': false}, 
+Robin.tres  = {'nombre': "Robin",  'profesion': "Arquero",   'vida': 200, 'mana': 100, 'desbloqueado': true}, 
+```
+
+* Una vez tenemos 4 personajes, cada uno en su fichero bien organizado, vamos a cargarlos todos en nuestro script automáticamente, para ello usaremos la función `preload`, no hace falta escribirla, solo debemos seleccionar el recurso y arrastrarlo al editor de código, justo en el momento de soltarlo presionamos `Control` y autocompletará esa parte:
 
 ```gdscript
-personaje.erase('nivel')
+extends Node2D
+
+@export var felix : Personaje = preload("res://resources/Felix.tres")
+@export var arturo : Personaje = preload("res://resources/Arturo.tres")
+@export var merlin : Personaje = preload("res://resources/Merlin.tres")
+@export var robin : Personaje = preload("res://resources/Robin.tres")
+
+func _ready() -> void:
+    pass
 ```
 
-* Si la clave no existe se mostrará un error al intentar acceder a su valor:
+* ¿Y ahora qué podemos hacer con estos personajes? Pues por ejemplo podemos crear una función que muestre su información, accediendo a sus datos usando un puntito:
 
 ```gdscript
-print(personaje['nivel'])  # Error
+func resumen(personaje: Personaje) -> void:
+    print("------------------")
+    prints("Nombre:", personaje.nombre)
+    prints("Profesion:", personaje.profesion)
+    prints("Vida:", personaje.vida)
+    prints("Maná:", personaje.mana)
+    prints("Desbloqueado:", personaje.desbloqueado)
+
+func _ready() -> void:
+    resumen(felix)
+    resumen(arturo)
+    resumen(merlin)
+    resumen(robin)
 ```
 
-* Una forma muy útil que tiene GDScript para saber si una clave existe en un diccionario antes de consultarla es con la sintaxis `if _ in`:
+* ¿Genial verdad? Pero esto no es todo porque quizá os podáis plantear la duda de si es necesario crear la función `resumen` en cada `scripts` donde necesitemos consultar los datos de nuestros personajes. ¡Y la respuesta es que no es necesario! Porque de hecho los propios recursos pueden incluir funciones. Solo tenemos que modificar la plantilla `Personaje` y agregar nuestra función `resumen` usando los propios datos del recurso en lugar de pasarle un personaje:
 
 ```gdscript
-personaje.erase('nivel')
+extends Resource
 
-if "nivel" in personaje:
-    print(personaje['nivel'])  # No falla
-else:
-    print("La clave 'nivel' no existe en el personaje")
+class_name Personaje
+
+@export var nombre : String
+@export var profesion : String
+@export var vida : int
+@export var mana : int
+@export var desbloqueado : bool
+
+func resumen() -> void:
+    print("------------------")
+    prints("Nombre:", nombre)
+    prints("Profesion:", profesion)
+    prints("Vida:", vida)
+    prints("Maná:", mana)
+    prints("Desbloqueado:", desbloqueado)
 ```
 
-* Os animo a experimentar creando un diccionario de traducciones. Podéis almacenar en la clave palabras de colores como `azul`, `rojo`, `verde`... Y en los valores una traducción del color a otro idioma, por ejemplo en inglés `blue`, `red`, `green`... A ver qué se os ocurra para practicar.
+* Y ahora se viene lo bueno, allá donde tengamos un personaje solo tenemos que llamar su función con un puntito:
 
-# 16. **Arrays de Datos (TODO: Inspector variables)**
+```gdscript
+extends Node2D
+
+@export var felix : Personaje = preload("res://resources/Felix.tres")
+@export var arturo : Personaje =  preload("res://resources/Arturo.tres")
+@export var merlin : Personaje =  preload("res://resources/Merlin.tres")
+@export var robin : Personaje =  preload("res://resources/Robin.tres")
+
+func _ready() -> void:
+    felix.resumen()
+    arturo.resumen()
+    merlin.resumen()
+    robin.resumen()
+```
+
+* ¿No es esto mega práctico y conveniente? Los recursos no solo permiten crear estructuras de datos sino programar sus propias funcionalidades. Es la forma definitiva de estructurar los datos en Godot.
+
+# 16. **Arrays de Datos**
 
 _Explicar cómo crear y manipular arrays para almacenar múltiples valores._
 
 * Otra forma de manejar conjuntos de información son los arrays, en español arreglos.
-* Un arreglo es una sucesión de valores definidos entre corchetes y separados con comas:
+* Un arreglo es una sucesión de valores definidos entre corchetes y separados con comas. Por ejemplo un array de números:
 
 ```gdscript
-var gastos = [31, 6.75, 8.99, 12, 5]
-print(gastos)
+@export var numeros : Array[float] = [31, 5, 6.75, 8.99, 12, 5]
+
+func _ready() -> void:
+    print(numeros)
 ```
 
 * Los arreglos se consideran estructuras ordenadas porque sus valores conservan el orden en que se definen.
-* Es poble acceder al valor de una posición del arreglo usando un índice numérico entre corchetes.
+* Es posible acceder al valor de una posición del arreglo usando un índice numérico entre corchetes.
 * El valor del índice para la primera posición siempre empieza valiendo cero, el segundo uno y así:
 
 ```gdscript
-print(gastos[0])  # 31
-print(gastos[1])  # 6.75
-print(gastos[2])  # 8.99
+func _ready() -> void:
+    print(numeros[0])  # 31
+    print(numeros[1])  # 6.75
+    print(numeros[2])  # 8.99
 ```
 
 * Para acceder al valor almacenado al final del arreglo podemos usar el índice `-1`:
 
 ```gdscript
-print(gastos[-1])  # 5
+func _ready() -> void: 
+    print(numeros[-1])  # 5
 ```
 
 * Podemos modificar el valor de una posición asignando uno nuevo también usando el índice:
 
 ```gdscript
-gastos[-1] = 9999
-print(gastos)
+func _ready() -> void: 
+    numeros[0] = 9999
+    numeros[3] = 7777
+    print(numeros)
 ```
 
-* Los arreglos tienen un montón de métodos internos para realizar mil cosas:
+* ¿Recordáis la función `resumen()` que programamos dentro del recurso `Personaje`? Los arreglos tienen un montón de funciones como esa para realizar mil cosas. Para diferenciarlas de las funciones normales, las que forman parte de una clase de dato reciben el nombre de métodos de clase:
 
 ```gdscript
-gastos.append(100)  # Para añadir un valor al final
-print(gastos)
-print(gastos.size())   # tamaño
-print(gastos.has(500)) # comprobar
-print(gastos.count(5)) # contar
-print(gastos.min())    # valor mínimo
-print(gastos.max())    # valor máximo
+func _ready() -> void: 
+    # Métodos de la clase de dato Array
+    numeros.append(100)     # para añadir un valor al final
+    print(numeros)
+
+    print(numeros.size())   # tamaño
+    print(numeros.has(500)) # comprobar
+    print(numeros.count(5)) # contar
+    print(numeros.min())    # valor mínimo
+    print(numeros.max())    # valor máximo
 ```
 
-* No es necesario que todos los valores sean del mismo tipo, podemos mezclarlos para almacenar diferentes campos, aunque para mi gusto un diccionario al tener las claves es más intuitivo. Con arreglos en lugar de claves necesitamos usar las posiciones:
+* Sea como sea, la magia de los arreglos aparece al utilizarlos en conjunto con variables que substituyen el índice, eso añade dinamismo al código:
 
 ```gdscript
-var personaje = ["Félix", "Erudito", 150, 300, false]
+@export var indice : int
+@export var valor : float
+
+var numeros = [31, 6.75, 8.99, 12, 5]
+
+func _process(delta) -> void: 
+    valor = numeros[indice]
 ```
 
-* Si suponemos que un arreglo es una fila, podemos crear otra fila con los nombres de cada campo para usarlas en conjunto:
+* Aumentando o decrementando el índice desde el inspector podemos recorrer los valores del array, pero hay que ir con cuidado, si el índice está fuera del arreglo el programa se detendrá con un fallo. Para solucionar este problema debemos asegurarnos que el índice siempre sea mayor o igual que cero y menor o igual a la longitud del array:
 
 ```gdscript
-var campos = ["nombre", "profesion", "vida", "mana", "disponible"]
+@export var indice : int
+@export var valor : float
 
-prints(campos[0],"->",personaje[0])
-prints(campos[1],"->",personaje[1])
-prints(campos[2],"->",personaje[2])
-prints(campos[3],"->",personaje[3])
-prints(campos[4],"->",personaje[4])
-``` 
+@export var numeros : Array[float] = [31, 6.75, 8.99, 12, 5]
 
-* De hecho, si combinamos dos filas dentro de otra podemos formar una tabla:
+func _process(delta) -> void: 
+    if indice < 0: 
+        indice = 0
+    if indice > numeros.size() - 1: 
+        indice = numeros.size() - 1 # recortamos por el final
+    valor = numeros[indice]
+```
+
+* Existe una función que sirve para recortar un valor entre un mínimo y un máximo, se llama `clamp` y podemos usarla para hacer lo mismo en una sola línea:
 
 ```gdscript
-var tabla = [
-    campos,
-    personaje
+@export var indice : int
+@export var valor : float
+
+@export var numeros : Array[float] = [31, 6.75, 8.99, 12, 5]
+
+func _process(delta) -> void: 
+    indice = clamp(indice, 0, numeros.size() - 1)
+    valor = numeros[indice]
+```
+ 
+* Como véis los arreglos son estructuras muy útiles para almacenar datos y no necesariamente deben ser todos del mismo tipo, podemos mezclar números, cadenas, booleanos e incluso podemos tener arrays de recursos. Vamos a crear un arreglo de `pesonajes` para poder manejarlos de forma muy cómoda, podemos definirlos desde el inspector o con la técnica de arrastrar y presionar `Control`:
+
+```gdscript
+@export var personajes : Array[Personaje] = [
+    preload("res://resources/Felix.tres"),
+    preload("res://resources/Arturo.tres"),
+    preload("res://resources/Merlin.tres"),
+    preload("res://resources/Robin.tres")
 ]
-
-print(tabla)
 ```
 
-* Esto es equivalente a definir los valores directamente, pero siempre respetando los corchetes:
+* Como dato a tener en cuenta, dado que el conjunto que forma un array y su índice equivale al propio valor contenido, es posible ejecutar el método `resumen()` directamente:
+ 
+ ```gdscript
+func _ready() -> void: 
+    personajes[1].resumen()
+    personajes[-1].resumen()
+```
+
+* Igual que antes, jugando con un el índice podemos recorrer dinámicamente todos los personajes del arreglo (recordad inspeccionar la escena remota):
 
 ```gdscript
-var tabla = [
-    ["nombre", "profesion", "vida", "mana", "disponible"],  # campos,
-    ["Félix",  "Erudito",   150,    300,    false]          # personaje
-]
+@export var indice : int
+@export var personaje : Personaje
 
-print(tabla)
+func _process(delta) -> void: 
+    indice = clamp(indice, 0, personajes.size() - 1)
+    personaje = personajes[indice]
 ```
 
-* Usando índices ahora en lugar de un valor podemos recuperar las listas completas:
+* ¿Qué os parecen los arreglos? ¿Bastante útiles no?
 
-```gdscript
-print(tabla[0])  # campos
-print(tabla[1])  # personaje
-```
-
-* Y ahora viene la mejor parte, si consideramos que `tabla[0]` y `tabla[1]` son en realidad los arreglos, entonces también podemos acceder a sus elementos usando índices. Por lo que si añadimos otro índice al final...
-
-```gdscript
-print(tabla[0][0]) # Primer valor de la primera fila o primera columna de la primera fila => nombre
-print(tabla[1][0]) # Primer valor de la segunda fila o primera columna de la segunda fila => Félix
-```
-
-* Esta forma de organizar datos en tablas se parece mucho al funcionamiento de los registros en ficheros excel y bases de datos.
-* Ahora os toca experimentar a vosotros, podéis añadir más personajes en la tabla y manipular sus valores utilizando dos índices.
-
-# 17. **Bucles For Simples (TODO: Inspector variables)**
+# 17. **Bucles For Simples**
 
 _Introducir bucles para ejecutar un bloque de código múltiples veces._
 
-* Esta es última lección dedicada estrictamente a los fundamentos de GDScript, a partir de la siguiente estaremos utilizando Nodos para crear verdaderos experimentos interactivos así que vamos a por ello.
-* Si hacemos memoria os expliqué que existen dos conceptos elementales relacionados con el control de flujo: las condiciones y los bucles.
-* Ya hemos aprendido a utilizar condiciones `if-elif-else` y la sentencia `match` para dividir e flujo del código, así que ahora tocan los bucles.
-* Un bucle es un bloque de instrucciones que se ejecuta repetidamente. Existe más de una forma de programarlos pero nosotros nos vamos a centrar únicamente en los bucles `for`, en español conocido como bucle `para`.
-* En GDScript el bucle `for` se utiliza en conjunto con una estructura de datos y nos permite repetir un código para cada valor almacenado en la la estructura. Es decir, si tenemos un arreglo con 5 elementos podemos repetir un código 5 veces, una para cada valor almacenado. Lo mismo con cada par clave-valor de un diccionario.
+* Esta es la última lección dedicada a los fundamentos de GDScript, a partir de la siguiente utilizaremos Nodos para crear experimentos interactivos.
+* Rememorando os expliqué que existen dos conceptos elementales relacionados con el control de flujo: las condiciones y los bucles.
+* Hemos aprendido a utilizar condiciones `if-elif-else` y la sentencia `match` para dividir e flujo del código, ahora tocan los bucles.
+* Los bucles son bloques de instrucciones que se ejecutan repetidamente. Existe más de una forma de programarlos pero nosotros vamos a centrarnos  solo en los bucles `for`, en español conocido como bucles `para`.
+* En GDScript el bucle `for` se utiliza a partir de una estructura de datos como por ejemplo un arreglo, permitiéndonos repetir un codigo para cada valor almacenado en la estructura. Por ejemplo, para un arreglo con 5 elementos el bucle `for` repetirá un código 5 veces.
 * La sintaxis es muy sencilla porque la propia palabra clave `for` (para) nos explica el funcionamiento:
 
 ```gdscript
 # Para cada valor en el arreglo repetir el bloque de código
-var arreglo = ["Félix", "Erudito", 150, 300, false]
-for valor in arreglo:
-    print(valor)
+@export var palabras : Array[String] = ["Hola", "como", "estás", "hoy"]
 
-# Para cada valor en el diccionario repetir el bloque de código
-var diccionario = {'nombre': "Félix", 'profesion': "Erudito", 'vida': 150, 'mana': 300, 'disponible': false }
-for valor in diccionario:
-    print(valor)  
-    
-# Para cada clave en el diccionario repetir el bloque de código
-for clave in diccionario.keys():
-    prints(clave, diccionario[clave])  
+func _ready() -> void: 
+    for palabra in palabras:
+        print(palabra)  
 ```
 
-* Como véis el problema del `for` es que siempre va ligado a una estructura para determinar el número de repeticiones.
-* ¿Qué ocurre cuando queremos repetir un bloque de código que no tiene nada que ver con una estructura?
-* Para esos casos existe una función llamada `range()` que nos permite recrear un arreglo de longitud determinada:
+* Como he explicado, el `for` siempre va ligado a una estructura que determina sus repeticiones.
+* Es por esa razón que incluso se necesitamos repetir un código ajeno a una estructura necesitamos tener una.
+* Para ayudarnos en ese contexto tenemos una función llamada `range()` que permite generar al vuelo un arreglo de longitud determinada:
 
 ```gdscript
-print(range(10))  # recrear estructura de 10 valores
+print(range(10))  # generar array con 10 valores de 0 a 9
 ```
 
-* Generando un rango de números ya podemos repetir un bloque de instrucciones sin contar con una estructura previamente:
+* Podemos utilizar este array de números para repetir un bloque tantas veces como queramos:
 
 ```gdscript
-# Repetir un código 5 veces
-for i in range(5):
-    print("Bloque de código repetido") 
+func _ready() -> void: 
+    # Repetir un código 5 veces
+    for i in range(5):
+        print("Bloque de código repetido") 
 ```
 
-* En este contexto y por convención suele utilizarse el nombre `i` porque es corto y está vinculado a la palabras `índice` o `iterador`.
-* Antes de acabar un par quiero explicaros un par más de cosas que os serán útiles al trabajar con bucles `for` y estructuras.
-* Ha quedado claro que este bucle nos permite consultar secuencialmente los valores de un arreglo, ¿pero y si queremos modificarlos?
-* Sabemos que para modificar un valor de un arreglo necesitamos hacerlo a través del índice, lo siguiente no nos sirve:
+* Por convención suele utilizarse el nombre de variable `i` porque es corto y está vinculado a la palabras `índice` o `iterador`.
+* Bien, ya sabemos como repetir un código multiples veces, pero ¿y si necesitamos modificar todos los valores de un arreglo?
+* Sabemos que para modificar un valor en un arreglo necesitamos hacerlo a través del índice, lo siguiente no funciona:
 
 ```gdscript
-var numeros = [50, 125, 150, 100]
-for numero in numeros:
-    numero = 9999
-print(numeros)  # El arreglo no cambia
+func _ready() -> void: 
+    var numeros = [50, 125, 150, 100]
+
+    for numero in numeros:
+        numero = numero * 100
+
+    print(numeros)  # El arreglo no cambia
 ```
 
-* La razón por la que no funciona es que `numero` es una variable que existe solo como una copia del valor que se va recorriendo en el arreglo.
-* Para modificar esos valores necesitamos su posición en cada repetición y para conseguirlo podemos realizar un pequeño truco. 
+* La razón por la que no funciona es que `numero` es una variable que existe como una copia del valor que se va recorriendo.
+* Para modificar los valores necesitamos referirnos mediante un índice que haga referencia a cada posición del elemento iterado.
+* Es decir, en lugar de recorrer el bucle valor a valor, lo tenemos que recorrer índice a índice y hay una forma perfecta de conseguirlo.
 * ¿Recordáis un método de los arreglos llamado `size()` que devuelve el número de elementos en un arreglo?
-* Utilizando el número que devuelve este método como parámetro de la función `range()` podemos conseguir un índice numérico para cada valor:
+* Utilizando la longitud que devuelve `size()` como parámetro de la función `range()` podemos crear un arreglo de la misma longitud que el que queremos modificar pero que contiene índices:
 
 ```gdscript
-var numeros = [50, 125, 150, 100]
-print(range(numeros.size()))
+func _ready() -> void: 
+    var numeros = [50, 125, 150, 100]
+
+    for i in range(numeros.size()):
+        prints("La posición", i, "almacena el valor", numeros[i])
 ```
 
-* Si recorremos el `for` de este rango que concuerda con la longitud de elementos del arreglo podemos acceder a cada posición:
+* Con esto ya tenemos todo lo necesario para modificar los valores de forma secuencial:
 
 ```gdscript
-for i in range(numeros.size()):
-    prints("La posición", i, "almacena el valor", numeros[i])
+func _ready() -> void: 
+    var numeros = [50, 125, 150, 100]
+
+    for i in range(numeros.size()):
+        numeros[i] *= 100
+
+    print(numeros)  # El arreglo ha cambiado
 ```
 
-* Con esto ya tenemos todo lo necesario para modificar un valor de forma secuencial:
+* Pero no siempre necesitamos utilizar índices para modificar los valores de un arreglo. Y esto puede sonar confuso después de tomarnos el tiempo para aprender a hacerlo. 
+* En la programación los datos se dividen en dos categorías, datos primitivos y datos compuestos. Los datos primitivos son aquellos que se representan así mismos con su propio valores, por ejemplo un número, una cadena de texto o un valor booleano. El propio dato se representa a sí mismo y el tamaño que ocupan en la memoria siempre es constante. Por otro lado los datos compuestos, como su nombre indica, están compuestos de múltiples valores y no se representan por si mismos sino por los valores que contienen, por ejemplo un arreglo o un recurso.
+* El quid de la cuestión es que los tipos primitivos se manejan a partir de su valor, mientras que los tipos compuestos lo hacen a partir de su referencia en la memoria. No es necesario que entendáis esto ahora mismo pero necesitaba hacer esa distinción porque es gracias a esa diferencia que podemos hacer lo siguiente:
 
 ```gdscript
-for i in range(numeros.size()):
-    numeros[i] = 9999
-print(numeros)  # El arreglo ha cambiado
-```
-
-* Para terminar os quiero enseñar un ejemplo del potencial de las estructuras mezclando diccionarios con arreglos y bucles para trabajar con sus datos.
-* Empecemos creando múltiples personajes utilizando diccionarios y es importante que todos compartan las mismas claves:
-
-```gdscript
-var felix  = {'nombre': "Félix",  'profesion': "Erudito",   'vida': 150, 'mana': 300}
-var arturo = {'nombre': "Arturo", 'profesion': "Caballero", 'vida': 350, 'mana': 150}
-var merlin = {'nombre': "Merlín", 'profesion': "Mago",      'vida': 70,  'mana': 500}
-var robin =  {'nombre': "Robin",  'profesion': "Arquero",   'vida': 200, 'mana': 100}
-```
-
-* Muy bien, tenemos 4 personajes con sus diferentes parámetros, pero hay un pequeño problema.
-* Si queremos consultar los campos de todos los personajes tenemos que hacer referencia a ellos individualmente:
-
-```gdscript
-print(felix['nombre'], "es", felix['profesion'])
-print(arturo['nombre'], "es", arturo['profesion'])
-print(merlin['nombre'], "es", merlin['profesion'])
-print(robin['nombre'], "es", robin['profesion'])
-```
-
-* Por no decir que cada vez que añadamos un nuevo personaje tendremos que modificar el código pertinente.
-* Como podéis suponer esto no es óptimo, de hecho hay una norma no escritura en programación que dice:
-* Si estás repitiendo código es que lo estás haciendo mal... Y aquí tenemos bastante código repetido.
-* ¿Cómo podemos manipular en conjunto todos los personajes? ¿Se os ocurre alguna manera?
-* ¿Y si os digo que un arreglo puede almacenar no solo números, cadenas o booleanos sino también otras estructuras?
-* Efectivamente, lo que podemos hacer es almacenar todos los diccionarios en un arreglo llamado personajes:
-
-```gdscript
-var personajes = [felix, arturo, merlin, robin]
-print(personajes)
-```
-
-* Esto sería equivalente a definir directamente los valores sin necesidad de usar variables, respetando la sintaxis:
-
-```gdscript
-var personajes = [
-    {'nombre': "Félix",  'profesion': "Erudito",   'vida': 150, 'mana': 300},
-    {'nombre': "Arturo", 'profesion': "Caballero", 'vida': 350, 'mana': 150},
-    {'nombre': "Merlín", 'profesion': "Mago",      'vida': 70,  'mana': 500},
-    {'nombre': "Robin",  'profesion': "Arquero",   'vida': 200, 'mana': 100}
+@export var personajes : Array[Personaje] = [
+    preload("res://resources/Felix.tres"),
+    preload("res://resources/Arturo.tres"),
+    preload("res://resources/Merlin.tres"),
+    preload("res://resources/Robin.tres")
 ]
-print(personajes)
-```
 
-* Ahora utilizando un bucle `for` podemos recorrer cada diccionario como un personaje y manipularlos en conjunto:
+func _ready() -> void: 
+    for personaje in personajes:
+        # Bloqueamos todos los personajes de golpe
+        personaje.desbloqueado = false
+        personaje.resumen()
+
+``` 
+
+* Como véis podemos modificar un campo de todos los personajes sin utilizar un índice, esa es la característica de los tipos referenciados:
 
 ```gdscript
-for personaje in personajes:
-    print(personaje['nombre'], "es", personaje['profesion'])
+func _ready() -> void: 
+    for personaje in personajes:
+        personaje.resumen()
 ```
 
-* Antes necesitábamos 4 líneas y un montón de código redundante pero ahora nos basta con un bucle y una línea.
-* Además podemos añadir y borrar personajes sin necesidad de modificar constantemente el código para que se adapte.
-* Entiendo que hemos visto un montón de conceptos nuevos pero no os abruméis, juntos aprenderemos a dominarlos practicando.
-* Lo importante es que con esto terminamos las lecciones más teóricas de introducción a la programación.
-* Os felicito por llegar hasta aquí y os animo a continuar porque a partir de ahora la cosa se pone interesante y divertida.
-* Estáis a punto de descubrir el verdadero mundo del desarrollo de videojuegos, os espero en la siguiente práctica.
+* Y pese a todo podemos utilizar igualmente índices para recorrer los arreglos de tipos compuestos:
+
+```gdscript
+func _ready() -> void: 
+    for i in range(personajes.size()):
+        personajes[i].desbloqueado = false
+        personajes[i].resumen()
+```
+
+* Os aconsejo que ante la duda siempre uséis índices al modificar los valores de un arreglo independientemente del tipo de dato.
+* En cualquier caso la programación es algo que se aprende a base de experimentar así que no os sintáis abrumados.
+* A lo largo de la serie tendréis la oportunidad de escribir mucho código y visualizarlo para ir entendiendo los conceptos.
+* Lo importante es que habéis llegado hasta aquí y os merecéis una felicitación por vuestra constancia.
+* A partir de ahora la cosa se pone verdaderamente divertida así que sigamos aprendiendo juntos.
 
 # 18. **Movimiento Básico**
 
 _Aplicar variables para crear movimiento básico de izquierda a derecha._
 
-* Bien, después de este inciso aprendiendo GDScript podemos continuar con nuestros experimentos en Godot.
-* En esta experimento vamos a aprender algo básico, cómo se genera la ilusión de movimiento en los videojuegos.
+* Después de este inciso aprendiendo GDScript podemos continuar con nuestros experimentos interactivos.
+* En esta experimento vamos a aprender lo más básico, la forma en que se genera la ilusión de movimiento de los videojuegos.
 * Volviendo a nuestra escena `Main` vamos a desvincular el script actual pulsando el pergamino con la `X` roja.
 * También vamos a reiniciar las propiedades de transformación del icono que dejamos modificadas.
 * Dejaremos la posición del Nodo `Icono`, que recordemos es un `Sprite2D`, en la coordenada `(200, 150)`.
