@@ -1042,9 +1042,9 @@ _Aplicar variables para crear movimiento básico de izquierda a derecha._
 * Volviendo a nuestra escena `Main` vamos a desvincular el script actual pulsando el pergamino con la `X` roja.
 * También vamos a reiniciar las propiedades de transformación del icono que dejamos modificadas.
 * Dejaremos la posición del Nodo `Icono`, que recordemos es un `Sprite2D`, en la coordenada `(200, 150)`.
-* Bien, ahora ¿recordáis aquella función llamada `_process` que se creaba automáticamente con un script?
+* Bien, ahora ¿recordáis la función llamada `_process` que hemos estado utilizando sin saber muy bien qué es?
 * Vamos a crear un nuevo script para el nodo `Icon`, podemos llamarlo `res://scripts/Desplazamiento.gd`.
-* Fijémonos en la documentación de la función `_process`:
+* Y vamos a fijarnos en la documentación de esa función `_process`:
 
 ```gdscript
 # Called every frame. 'delta' is the elapsed time since the previous frame.
