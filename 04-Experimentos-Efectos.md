@@ -199,20 +199,20 @@ func _process(delta: float) -> void:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/330bbc27-27a3-4c72-8546-37da319747fe)
 * Cuanto más rápido se mueva la estrella, más largo será el rastro.
 
-086. **Explosión al Golpear**
+# 86. **Explosión al Golpear**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
-087. **Burbujas Flotantes**
+# 87. **Burbujas Flotantes**
 
 Generar burbujas que suben por la pantalla.
 
-088. **Efecto de Teletransporte**
+# 88. **Efecto de Teletransporte**
 nodo 
 ```gdscript
 ```
 
-086. **Explosión al Golpear**
+# 86. **Explosión al Golpear**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
@@ -220,55 +220,55 @@ Mostrar una explosión de partículas cuando un objeto es golpeado.
 
 Generar burbujas que suben por la pantalla.
 
-088. **Efecto de Teletransporte**
+# 88. **Efecto de Teletransporte**
 
 Usar partículas para si
 Usar partículas para simular un personaje que se teletransporta.
 
-089. **Luz Mágica**
+# 89. **Luz Mágica**
 
 Crear un haz de luz mágico con partículas brillantes.
 
-090. **Cascada**
+# 90. **Cascada**
 
 Simular el flujo de agua con partículas.
 
-091. **Suavizado de Movimiento con Tween**
+# 91. **Suavizado de Movimiento con Tween**
 
 Aplicar movimiento suave a un objeto que se desplaza.
 
-092. **Transiciones de Color con Tween**
+# 92. **Transiciones de Color con Tween**
 
 Cambiar el color de un fondo o Sprite gradualmente.
 
-093. **Efecto de Latido**
+# 93. **Efecto de Latido**
 
 Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
 
-094. **Rotación Continua**
+# 94. **Rotación Continua**
 
 Rotar un objeto indefinidamente con animación suave.
 
-095. **Animación de Apertura de Puerta**
+# 95. **Animación de Apertura de Puerta**
 
 Usar Tween para simular una puerta que se abre.
 
-096. **Movimiento Parabólico**
+# 96. **Movimiento Parabólico**
 
 Simular el lanzamiento de un objeto con una trayectoria parabólica.
 
-097. **Efecto de Desvanecimiento**
+# 97. **Efecto de Desvanecimiento**
 
 Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 
-098. **Animación de Ola**
+# 98. **Animación de Ola**
 
 Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
 
-099. **Efecto de Rebote**
+# 99. **Efecto de Rebote**
 
 Hacer que un objeto rebote cuando toca los bordes de la pantalla.
 
-100. **Gravedad Artificial**
+# 100. **Gravedad Artificial**
 
 Simular gravedad afectando a partículas o Sprites para que caigan hacia un punto.
