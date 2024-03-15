@@ -161,7 +161,7 @@ _Escribir un script simple que imprima "¡Hola Godot!" en la consola._
 
 * Mediante la programación podemos modificar el valor de las propiedades de los nodos.
 * En Godot cada `Nodo` permite enlazar un bloque de código con las instrucciones que debe ejecutar.
-* Estos bloques de código se denominan `Scripts` y Godot permite programarlos en GDScript, C#, C y C++.
+* Estos bloques de código se denominan `Scripts` y Godot permite programarlos en GDScript, C# o mediante la tecnología GDNative con C y C++.
 * En esta serie vamos a utilizar el lenguaje GDScript, se parece mucho a Python y es muy amigable.
 * Podemos crear un `Script` en el nodo seleccionado presionando el icono del pergamino o desde el inspector.
 * Vamos a añadir un `Script` a nuestro nodo `Main` y lo guardaremos en el directorio `scripts/Main.gd`.
