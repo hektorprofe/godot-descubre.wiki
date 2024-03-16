@@ -1037,7 +1037,7 @@ func _ready() -> void:
 * Lo importante es que habéis llegado hasta aquí y os merecéis una felicitación por vuestra constancia.
 * A partir de ahora la cosa se pone verdaderamente divertida así que sigamos aprendiendo juntos.
 
-# 18. **Movimiento Básico**
+# 18. **Ilusión de Movimiento Básico**
 
 _Aplicar variables para crear movimiento básico de izquierda a derecha._
 
