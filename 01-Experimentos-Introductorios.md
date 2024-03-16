@@ -491,8 +491,9 @@ _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código._
 @export var logico : bool = false
 ```
 
-* El tipo lógico es muy especial porque sus dos valores son lo contrario uno del otro.
-* Mediante el operador de negación `!` o `not` podemos cambiar de valor un booleano a su contrario:
+* El tipo booleano es muy especial, no solo es que tenga dos únicos valores, es que uno es el contrario del otro.
+* Según la negación lógico, cuando algo es verdadero no es falso y cuando algo no es falso es verdadero. 
+* En programación existe el operador de negación `!` o `not`, con él podemos negar de valor un booleano:
 
 ```gdscript
 extends Node2D
