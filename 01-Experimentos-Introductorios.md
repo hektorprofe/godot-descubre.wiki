@@ -481,11 +481,11 @@ _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código._
 * En la programación las instrucciones se ejecutan siempre de forma ordenada y sucesiva, eso se denomina flujo del programa.
 * Sin embargo también es posible programar nuestro código para que éste tome decisiones y realice diferentes acciones.
 * Este concepto se conoce como el control de flujo y se puede implementar con dos tipos de instrucciones: condiciones y bucles. 
-* Centrémonos en las primeras, las condiciones. Con ellas podemos ejecutar un bloque de código dependiendo del valor de una variable.
-* Como una condición se basa en comparar el valor de una variable, es imprescindible saber comparar valores, así que empecemos por ahí.
-* A parte de los tipos de datos numéricos como los enteros `int` y decimales `float`, o los textos `String`, existe otro tipo primitivo llamado `bool`.
-* Los datos booleanos, también conocidos como lógicos, representan la forma más primaria de transmitir información únicamente con dos estados: sí y no.
-* En programación se toman los valores lógicos de sí y no, siendo estos  verdadero `true` y falso `false`. 
+* Centrémonos en las primeras, las condiciones, que permiten ejecutar un bloque de código dependiendo de un valor.
+* Como las condiciones se basan en determinar un valor, es imprescindible saber comparar valores, así que empecemos por ahí.
+* Los tipos de datos más elementales como los números enteros `int`, los decimales `float` y los textos `String` se conocen como tipos primitivos.
+* Pero a parte de estos tres hay uno más que aún no conocemos, se trata de los booleanos o lógicos, con código `bool`.
+* El tipo booleano representa la forma más primaria de transmitir información y tiene solo dos posibles valores lógicos: verdadero `true` y falso `false`
 
 ```gdscript
 @export var logico : bool = false
