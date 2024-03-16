@@ -478,11 +478,14 @@ func _process(delta) -> void:
 
 _Mostrar cómo usar condiciones para ejecutar diferentes bloques de código._
 
-* En la programación hay dos conceptos elementales relacionados con el control de flujo: las condiciones y los bucles. 
-* Centrémonos en las primeras, gracias a las cuales podemos ejecutar un bloque de código o no dependiendo del valor de una variable.
-* Para determinar si la condición se cumple es imprescindible saber comparar valores, así que empecemos por ahí.
-* A parte de los tipos de datos numéricos como enteros `int` o decimales `float` y textos `String`, existe otro tipo básico llamado `bool`.
-* Un dato booleano, también conocido como lógico, es un dato que solo puede representar dos valores: verdadero `true` y falso `false`.
+* En la programación las instrucciones se ejecutan siempre de forma ordenada y sucesiva, eso se denomina flujo del programa.
+* Sin embargo también es posible programar nuestro código para que éste tome decisiones y realice diferentes acciones.
+* Este concepto se conoce como el control de flujo y se puede implementar con dos tipos de instrucciones: condiciones y bucles. 
+* Centrémonos en las primeras, las condiciones. Con ellas podemos ejecutar un bloque de código dependiendo del valor de una variable.
+* Como una condición se basa en comparar el valor de una variable, es imprescindible saber comparar valores, así que empecemos por ahí.
+* A parte de los tipos de datos numéricos como los enteros `int` y decimales `float`, o los textos `String`, existe otro tipo primitivo llamado `bool`.
+* Los datos booleanos, también conocidos como lógicos, representan la forma más primaria de transmitir información únicamente con dos estados: sí y no.
+* En programación se toman los valores lógicos de sí y no, siendo estos  verdadero `true` y falso `false`. 
 
 ```gdscript
 @export var logico : bool = false
