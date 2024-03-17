@@ -18,7 +18,7 @@ func _ready():
 func _on_Button_pressed():
     # Cambiar al siguiente color
     current_color_index = (current_color_index + 1) % colors.size()
-    self.modulate = colors[current_color_index]
+    self.self_modulate = colors[current_color_index]  # no afecta a los hijos
 ```
 
 # 62. **Contador de Clics**
