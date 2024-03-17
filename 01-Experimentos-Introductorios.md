@@ -951,7 +951,7 @@ print(range(10))  # generar array con 10 valores de 0 a 9
 func _ready() -> void: 
     # Repetir un código 5 veces
     for i in range(5):
-        print("Bloque de código repetido") 
+        prints("Repeticion del bloque: ", i+1, "veces") 
 ```
 
 * Por convención suele utilizarse el nombre de variable `i` porque es corto y está vinculado a la palabras `índice` o `iterador`.
