@@ -1166,8 +1166,9 @@ func _process(delta: float) -> void:
 * En lugar de mover un sprite una cantidad fija de píxeles por fotograma, lo que podemos hacer es moverlo una cantidad determinada en función del tiempo. Eso lo conseguiremos multiplicando la cantidad que queremos moverlo en un segundo por la variable `delta`:
 
 ```gdscript
+@export var velocidad : int = 100  # en pixeles por segundo
+
 func _process(delta: float) -> void:
-    var velocidad = 100 # en pixeles por segundo
     position.x += velocidad * delta
 ```
 
