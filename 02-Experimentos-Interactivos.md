@@ -1,4 +1,6 @@
-Escenas de nombre `XX.tscn` con scripts integrados cuando sea posible.
+Escena con nombre `SandboxInteractivo.tscn` y los scripts en un directorio `scripts/SandboxInteractivo`. 
+
+Vamos escondiendo los nodos que no usemos y yastá.
 
 # 21. **Cambiar Imágenes con el Teclado**
 
