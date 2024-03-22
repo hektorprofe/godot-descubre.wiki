@@ -1,3 +1,5 @@
+Escenas de nombre `XXX.tscn` con scripts integrados cuando sea posible.
+
 # 61. **Botón que Cambia de Color** 
 
 _Crear un botón que cambie de color cada vez que se hace clic en él._
