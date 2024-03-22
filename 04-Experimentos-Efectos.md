@@ -1,4 +1,4 @@
-Escenas de nombre `XX.tscn` con scripts integrados cuando sea posible.
+Escena con nombre `SandboxEfectos.tscn` y los scripts en un directorio `SandboxEfectos`. Vamos escondiendo los nodos que no usemos y yastá.
 
 # 81. **Efecto Parallax para Fondos**
 
