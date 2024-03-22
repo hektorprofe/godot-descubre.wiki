@@ -1,4 +1,6 @@
-Escenas de nombre `XX.tscn` con scripts integrados cuando sea posible.
+Escena con nombre `SandboxInterfaz.tscn` y los scripts en un directorio `SandboxInterfaz`. 
+
+Vamos escondiendo los nodos que no usemos y yastá.
 
 # 61. **Botón que Cambia de Color** 
 
