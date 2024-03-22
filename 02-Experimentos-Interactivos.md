@@ -1,4 +1,4 @@
-Escenas de nombre `XXX.tscn` con scripts integrados cuando sea posible.
+Escenas de nombre `XX.tscn` con scripts integrados cuando sea posible.
 
 # 21. **Cambiar Imágenes con el Teclado**
 
