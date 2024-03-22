@@ -1,3 +1,5 @@
+Escenas de nombre `XXX.tscn` con scripts integrados cuando sea posible.
+
 # 81. **Efecto Parallax para Fondos**
 
 _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
