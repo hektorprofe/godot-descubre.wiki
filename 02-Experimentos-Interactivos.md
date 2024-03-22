@@ -1,3 +1,5 @@
+Escenas de nombre `XXX.tscn` con scripts integrados cuando sea posible.
+
 # 21. **Cambiar Imágenes con el Teclado**
 
 _Cambiar la imagen (textura) de un Sprite utilizando la entrada del teclado._
