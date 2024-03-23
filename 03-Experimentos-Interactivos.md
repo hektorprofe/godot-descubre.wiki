@@ -327,38 +327,38 @@ _Hacer que un Sprite rote constantemente._
 
 _Hacer que un Sprite siga la posición del cursor del mouse._
 
-# 36. **Uso de Tween para Suavizar Movimiento**
+# 34. **Uso de Tween para Suavizar Movimiento**
 
 _Aplicar el nodo Tween para crear animaciones suaves de propiedades de objetos._
 
-# 42. **Cambiar la Visibilidad**
+# 35. **Cambiar la Visibilidad**
 
 _Alternar la visibilidad de un Sprite con la entrada del teclado._
 
-# 43. **Cambiar Escenas con Animación**
+# 36. **Cambiar Escenas con Animación**
 
 _Animar la transición entre escenas para crear una experiencia de usuario más fluida._
 
-# 54. **Cambio de Gravedad**
+# 37. **Cambio de Gravedad**
 
 _Permitir al usuario cambiar la dirección de la gravedad en el juego._
 
-# 39. **Control de Volumen con el Teclado**
+# 38. **Control de Volumen con el Teclado**
 
 _Ajustar el volumen de la música de fondo con la entrada del teclado._
 
-# 46. **Temporizador de Cuenta Regresiva**
+# 39. **Temporizador de Cuenta Regresiva**
 
 _Implementar un temporizador que realiza una acción cuando llega a cero._
 
-# 49. **Sprite que Cambia de Forma**
+# 40. **Sprite que Cambia de Forma**
 
 _Alternar entre diferentes sprites o formas para un objeto._
 
-# 51. **Animación de Explosión Sencilla**
+# 41. **Animación de Explosión Sencilla**
 
 _Crear una secuencia de animación para simular una explosión._
 
-# 58. **Cámara que Sigue al Jugador**
+# 42. **Cámara que Sigue al Jugador**
 
 _Configurar la cámara para que siga al Sprite del jugador._
