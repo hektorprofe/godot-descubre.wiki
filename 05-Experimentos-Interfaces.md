@@ -125,62 +125,62 @@ func actualizar(value):
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/dec9ae22-ef61-4eef-bdc2-fd4ac0ddcd29)
 
-066. **Pantalla de Inicio con TextureButton**
+# 66. **Pantalla de Inicio con TextureButton**
 
 Crear una pantalla de inicio con botones que tienen imágenes.
 
-067. **Barra de Progreso de Carga**
+# 67. **Barra de Progreso de Carga**
 
 Simular una barra de progreso que se llena al presionar un botón.
 
-068. **Tablas de Puntuaciones con ItemList**
+# 68. **Tablas de Puntuaciones con ItemList**
 
 Mostrar una lista de puntuaciones altas en pantalla.
 
-069. **Formulario de Entrada de Datos**
+# 69. **Formulario de Entrada de Datos**
 
 Recoger información del usuario con LineEdit y mostrarla en pantalla.
 
-070. **Animaciones de UI con AnimationPlayer**
+# 70. **Animaciones de UI con AnimationPlayer**
 
 Crear una animación para la aparición de un menú.
 
-071. **Cambio Dinámico de Escenas**
+# 71. **Cambio Dinámico de Escenas**
 
 Usar botones para cambiar entre múltiples escenas.
 
-072. **Popup de Información**
+# 72. **Popup de Información**
 
 Mostrar una ventana emergente con información o ayuda.
 
-073. **Ajustes de Sonido con HSlider**
+# 73. **Ajustes de Sonido con HSlider**
 
 Controlar el volumen del juego con un deslizador horizontal.
 
-074. **Selector de Personajes con TextureRect**
+# 74. **Selector de Personajes con TextureRect**
 
 Elegir un personaje de varios mostrados en pantalla.
 
-075. **Navegación con TabContainer**
+# 75. **Navegación con TabContainer**
 
 Usar pestañas para cambiar entre diferentes pantallas de configuración o menús.
 
-076. **Visualización de Imágenes con Sprite**
+# 76. **Visualización de Imágenes con Sprite**
 
 Mostrar y cambiar imágenes en respuesta a la interacción del usuario.
 
-077. **Tutorial Paso a Paso**
+# 77. **Tutorial Paso a Paso**
 
 Crear una serie de pantallas de tutorial que el usuario puede avanzar.
 
-078. **Menú Pausa**
+# 78. **Menú Pausa**
 
 Implementar un menú de pausa que detiene el tiempo de juego y muestra opciones.
 
-079. **Estrellas de Calificación**
+# 79. **Estrellas de Calificación**
 
 Permitir a los usuarios calificar con estrellas y mostrar la calificación promedio.
 
-080. **Vista de Cuadrícula de Elementos**
+# 80. **Vista de Cuadrícula de Elementos**
 
 Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
