@@ -46,7 +46,7 @@ _Crear un concepto simplificado de disparos donde el jugador dispara a objetivos
 
 _Diseñar enemigos que se muevan siguiendo patrones específicos._
 
-# 55. **Modificar apariencia con Objetos**
+# 55. **Modificares de Apariencia**
 
 _Recoger objetos que cambian la apariencia del personaje._
 
