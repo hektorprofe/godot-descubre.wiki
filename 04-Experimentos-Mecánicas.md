@@ -42,7 +42,7 @@ _Crear una mecánica donde un Sprite debe esquivar objetos que caen del cielo._
 
 _Crear un concepto simplificado de disparos donde el jugador dispara a objetivos._
 
-# 54. **Patrones de Movimiento para Enemigos**
+# 54. **Patrones para Enemigos**
 
 _Diseñar enemigos que se muevan siguiendo patrones específicos._
 
