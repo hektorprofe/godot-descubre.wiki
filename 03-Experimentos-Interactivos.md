@@ -327,37 +327,9 @@ _Hacer que un Sprite rote constantemente._
 
 _Hacer que un Sprite siga la posición del cursor del mouse._
 
-# 34. **Atrapar Objetos**
-
-_Crear un concepto simple donde se deben atrapar objetos que caen._
-
-# 35. **Generador de Obstáculos**
-
-_Generar obstáculos que el jugador debe esquivar en un juego simple._
-
 # 36. **Uso de Tween para Suavizar Movimiento**
 
 _Aplicar el nodo Tween para crear animaciones suaves de propiedades de objetos._
-
-# 37. **Simulación de Día y Noche**
-
-_Cambiar el ambiente del juego (como el color de fondo) para simular el paso del día a la noche._
-
-# 38. **Salto de Personaje**
-
-_Crear un concepto simple donde el Sprite salta al presionar una tecla._
-
-# 39. **Control de Volumen con el Teclado**
-
-_Ajustar el volumen de la música de fondo con la entrada del teclado._
-
-# 40. **Crea tu Propia Música**
-
-_Usar diferentes sonidos y la entrada del teclado para crear secuencias musicales._
-
-# 41. **Dibujar con el Mouse**
-
-_Permitir al usuario dibujar en pantalla siguiendo el movimiento del mouse._
 
 # 42. **Cambiar la Visibilidad**
 
@@ -367,49 +339,72 @@ _Alternar la visibilidad de un Sprite con la entrada del teclado._
 
 _Animar la transición entre escenas para crear una experiencia de usuario más fluida._
 
-# 44. **Memoria Visual**
+# 54. **Cambio de Gravedad**
 
-_Desarrollar un concepto de memoria donde el jugador debe recordar y seleccionar Sprites ocultos._
+_Permitir al usuario cambiar la dirección de la gravedad en el juego._
 
-# 45. **Laberinto Sencillo**
+# 39. **Control de Volumen con el Teclado**
 
-_Crear un concepto de laberinto simple donde el jugador navega para alcanzar un objetivo._
+_Ajustar el volumen de la música de fondo con la entrada del teclado._
 
 # 46. **Temporizador de Cuenta Regresiva**
 
 _Implementar un temporizador que realiza una acción cuando llega a cero._
 
-# 47. **Simulador de Tráfico**
-
-_Crear un juego simple donde se controla el tráfico para evitar colisiones._
-
-# 48. **Balanceo de Plataformas**
-
-_Diseñar un concepto que involucre plataformas que se inclinan basadas en el peso del jugador._
-
 # 49. **Sprite que Cambia de Forma**
 
 _Alternar entre diferentes sprites o formas para un objeto._
-
-# 50. **Evitar la Lluvia de Objetos**
-
-_Mover un Sprite para esquivar objetos que caen del cielo._
 
 # 51. **Animación de Explosión Sencilla**
 
 _Crear una secuencia de animación para simular una explosión._
 
-# 52. **Crecimiento de Plantas**
+# 58. **Cámara que Sigue al Jugador**
 
-_Simular el crecimiento de plantas con diferentes etapas de crecimiento._
+_Configurar la cámara para que siga al Sprite del jugador._
 
-# 53. **Sistema Solar Básico**
 
-_Modelar un sistema solar básico con planetas orbitando alrededor de un sol._
+================= mecanicas =================
 
-# 54. **Cambio de Gravedad**
+# 34. **Atrapar Objetos**
 
-_Permitir al usuario cambiar la dirección de la gravedad en el juego._
+_Crear una mecánica simple donde se deben atrapar objetos que caen._
+
+# 35. **Generador de Obstáculos**
+
+_Crear una mecánica de obstáculos que el jugador debe esquivar en un juego simple._
+
+# 37. **Ciclo de Día y Noche**
+
+_Crear una mecánica de cambiar el ambiente (color de fondo) para simular el paso del día a la noche._
+
+# 38. **Salto de Personaje**
+
+_Crear una mecánica simple donde el Sprite salta al presionar una tecla._
+
+# 40. **Crea tu Propia Música**
+
+_Crear una mecánica musical usando diferentes sonidos y la entrada del teclado para crear secuencias musicales._
+
+# 41. **Dibujar con el Mouse**
+
+_Crear una mecánica de dibujo en pantalla siguiendo el movimiento del mouse._
+
+# 44. **Memoria Visual**
+
+_Crear una mecánica de memoria donde el jugador debe recordar y seleccionar Sprites ocultos._
+
+# 45. **Laberinto Sencillo**
+
+_Crear una mecánica de laberinto simple donde el jugador navega para alcanzar un objetivo._
+
+# 48. **Balanceo de Plataformas**
+
+_Crear una mecánica que involucre plataformas que se inclinan basadas en el peso del jugador._
+
+# 50. **Evitar la Lluvia de Objetos**
+
+_Crear una mecánica donde un Sprite debe esquivar objetos que caen del cielo._
 
 # 55. **Disparos Simplificados**
 
@@ -423,13 +418,24 @@ _Diseñar enemigos que se muevan siguiendo patrones específicos._
 
 _Recoger objetos que cambian la apariencia del personaje._
 
-# 58. **Cámara que Sigue al Jugador**
 
-_Configurar la cámara para que siga al Sprite del jugador._
+================= avanzados =================
 
 # 59. **Generador de Historias**
 
 _Crear historias aleatorias combinando elementos de texto._
+
+# 47. **Simulador de Tráfico**
+
+_Crear un simulador simple donde se controla el tráfico para evitar colisiones._
+
+# 52. **Crecimiento de Plantas**
+
+_Simular el crecimiento de plantas con diferentes etapas de crecimiento._
+
+# 53. **Sistema Solar Básico**
+
+_Simular un sistema solar básico con planetas orbitando alrededor de un sol._
 
 # 60. **Simulador de la Vida**
 
