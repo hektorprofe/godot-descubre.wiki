@@ -14,7 +14,7 @@ _Crear una mecánica de cambiar el ambiente (color de fondo) para simular el pas
 
 _Crear una mecánica simple donde el Sprite salta al presionar una tecla._
 
-# 47. **Crea tu Propia Música**
+# 47. **Generador de Música**
 
 _Crear una mecánica musical usando diferentes sonidos y la entrada del teclado para crear secuencias musicales._
 
