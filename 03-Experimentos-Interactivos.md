@@ -406,21 +406,79 @@ func _on_CollisionArea_body_entered(body):
 _Usar input del teclado para cambiar entre diferentes escenas._
 
 ```gdscript
+extends Node
+
+func _ready():
+    # Esto asegura que el nodo no sea eliminado al cambiar de escena.
+    if is_inside_tree():
+        get_tree().root.add_child(self)
+        self.owner = get_tree().root
+
+func _input(event):
+    if event is InputEventKey and event.pressed:
+        if event.scancode == KEY_F1:
+            change_scene("res://Scene1.tscn")
+        elif event.scancode == KEY_F2:
+            change_scene("res://Scene2.tscn")
+        elif event.scancode == KEY_F3:
+            change_scene("res://Scene3.tscn")
+
+func change_scene(scene_path: String): 
+    get_tree().change_scene(scene_path)
 ```
 
-# 27. **Animación Simple**
+# 27. **Señales Personalizadas**
+
+_Crear una señal personalizada para cambiar el color de un sprite._
+
+* Crea una Nueva Escena y añade un nodo de tipo Node como el nodo raíz.
+* Añade un Nodo Sprite como hijo del nodo Node. Asegúrate de que el Sprite tenga asignada una textura para que sea visible.
+* Crea un Script para el nodo Node y ábrelo.
+* En el editor de scripts, define una señal personalizada y un método que emitirá la señal:
+
+```gdscript
+extends Node
+
+# Definir una señal personalizada
+signal color_changed(new_color)
+
+func _ready():
+    # Conectar la señal personalizada a un método receptor en este mismo nodo.
+    connect("color_changed", self, "_on_color_changed")
+
+func _input(event):
+    if event is InputEventKey and event.pressed:
+        if event.scancode == KEY_SPACE:
+            # Emitir la señal con un color aleatorio al presionar Espacio
+            emit_signal("color_changed", Color(randf(), randf(), randf()))
+
+func _on_color_changed(new_color):
+    # Cambiar el color del Sprite hijo cuando la señal es recibida
+    $Sprite.modulate = new_color
+```
+
+# 28. **Animación Simple**
 
 _Introducir el AnimationPlayer para animar propiedades de los Sprites._
 
-```gdscript
-```
+* Crea una Nueva Escena y añade un nodo de tipo Node2D como el nodo raíz.
+* Añade un Nodo Sprite como hijo del nodo Node2D. Asegúrate de asignarle una textura al Sprite para que sea visible.
+* Añade un Nodo AnimationPlayer, haz clic derecho sobre el nodo raíz (Node2D) y selecciona "Añadir Hijo Nodo".
+* Busca y añade un nodo AnimationPlayer y crea una Nueva Animación.
+* Selecciona el nodo AnimationPlayer en el árbol de la escena.
+* En el panel inferior de la ventana de Godot, verás las pestañas para el AnimationPlayer. Haz clic en "Animación" > "Nueva Animación".
+* Ponle un nombre a tu animación, como "ColorScaleAnimation".
+* Añadir Pistas de Animación:
+    * Con la animación "ColorScaleAnimation" seleccionada, haz clic en "Añadir Pista" y luego selecciona "Añadir Pista de Propiedad".
+    * En el árbol de la escena que aparece, selecciona el Sprite y luego elige la propiedad modulate para animar el color.
+    * Repite el proceso para añadir otra pista de propiedad, pero esta vez selecciona la propiedad scale del Sprite para animar la escala.
+* Editar los Keyframes:
+    * Para modulate, haz clic en el nuevo keyframe (marco clave) en el tiempo 0 y establece el color inicial que desees.
+    * Avanza en la línea de tiempo hasta el final de tu animación (por ejemplo, a los 5 segundos) y añade otro keyframe con un color diferente.
+    * Haz lo mismo para scale, estableciendo el tamaño inicial en el tiempo 0 y un tamaño diferente para el final de la animación.
+    * Configura la Reproducción de la Animación:
 
-# 28. **Cambiar Escenas con Señales**
-
-_Conectar señales para realizar un cambio de escena._
-
-```gdscript
-```
+* En las propiedades del AnimationPlayer, puedes ajustar la reproducción de la animación, como establecerla en bucle si lo deseas, marcando la casilla "Loop".
 
 # 29. **Vectores para Movimiento Diagonal**
 
