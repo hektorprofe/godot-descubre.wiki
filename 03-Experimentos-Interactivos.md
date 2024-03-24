@@ -382,6 +382,23 @@ func update_label():
 _Implementar detección de colisiones para hacer que un Sprite rebote al tocar los bordes de la pantalla._
 
 ```gdscript
+extends Area2D
+
+func _ready():
+    # Asegúrate de conectar las señales para detectar áreas y cuerpos entrando.
+    connect("area_entered", self, "_on_CollisionArea_area_entered")
+    connect("body_entered", self, "_on_CollisionArea_body_entered")
+
+# Colisiones contra áreas
+func _on_CollisionArea_area_entered(area):
+    # Detección a partir del nombre del nodo
+    if area.name == "MovingObject":
+        print("El objeto en movimiento ha entrado en la zona de colisión.")
+
+# Colisiones contra cuerpos
+func _on_CollisionArea_body_entered(body):
+    if "Wall" in body.get_groups():
+        print("Un StaticBody2D del grupo Wall ha sido tocado.")
 ```
 
 # 26. **Cambio de Escenas**
