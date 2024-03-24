@@ -457,7 +457,7 @@ func _on_color_changed(new_color):
     $Sprite.modulate = new_color
 ```
 
-# 28. **Animación Simple**
+# 28. **Animación Simple con Propiedades**
 
 _Introducir el AnimationPlayer para animar propiedades de los Sprites._
 
