@@ -319,7 +319,7 @@ _Introducir el uso de timers para hacer que un Sprite aparezca y desaparezca a i
 ```gdscript
 extends Sprite
 
-@onready var timer = $Timer
+@onready var timer : Timer = $Timer
 
 func _ready():
     # Conectar la señal 'timeout' del Timer o hacerlo desde la interfaz
