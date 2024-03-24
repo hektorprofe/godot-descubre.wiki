@@ -2,7 +2,6 @@ Escena con nombre `SandboxInteractivo.tscn` y los scripts en un directorio `scri
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
-
 # 18. **Ilusión de Movimiento Básico**
 
 _Aplicar variables para crear movimiento básico de izquierda a derecha._
@@ -382,17 +381,29 @@ func update_label():
 
 _Implementar detección de colisiones para hacer que un Sprite rebote al tocar los bordes de la pantalla._
 
+```gdscript
+```
+
 # 26. **Cambio de Escenas**
 
 _Usar input del teclado para cambiar entre diferentes escenas._
+
+```gdscript
+```
 
 # 27. **Animación Simple**
 
 _Introducir el AnimationPlayer para animar propiedades de los Sprites._
 
-# 28. **Señales Simples**
+```gdscript
+```
 
-_Conectar señales para realizar acciones, como cambiar de escena o actualizar nodo._
+# 28. **Cambiar Escenas con Señales**
+
+_Conectar señales para realizar un cambio de escena._
+
+```gdscript
+```
 
 # 29. **Vectores para Movimiento Diagonal**
 
