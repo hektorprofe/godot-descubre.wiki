@@ -358,6 +358,26 @@ func _input(event):
 
 _Crear un contador que aumenta al interactuar con un Sprite, mostrando el uso de variables para llevar la cuenta._
 
+```gdscript
+extends Node2D
+
+var counter = 0 # La variable del contador
+
+func _ready():
+    $Sprite.connect("mouse_entered", self, "_on_Sprite_mouse_entered")
+    update_label()
+
+func _input(event):
+    if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
+        # Comprueba si el cursor está sobre el Sprite y aumenta el contador
+        if $Sprite.get_rect().has_point($Sprite.to_local(event.position)):
+            counter += 1
+            update_label()
+
+func update_label():
+    $Label.text = str(counter)
+```
+
 # 25. **Colisiones Básicas**
 
 _Implementar detección de colisiones para hacer que un Sprite rebote al tocar los bordes de la pantalla._
