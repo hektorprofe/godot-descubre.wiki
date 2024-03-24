@@ -279,9 +279,56 @@ if Input.is_action_pressed("clic_izquierdo"):
 
 _Cambiar la imagen (textura) de un Sprite utilizando la entrada del teclado._
 
+```gdscript
+extends Sprite
+
+# Define una lista de rutas a las texturas que deseas usar
+var textures = [
+    "res://path_to_your_first_image.png",
+    "res://path_to_your_second_image.png",
+    "res://path_to_your_third_image.png",
+    # Añade más según sea necesario
+]
+
+var current_texture = 0
+
+func _process(delta):
+    # Cambiar a la textura anterior con la flecha izquierda
+    if Input.is_action_just_pressed("ui_left"):
+        current_texture -= 1
+        if current_texture < 0:
+            current_texture = textures.size() - 1
+        update_texture()
+
+    # Cambiar a la siguiente textura con la flecha derecha
+    elif Input.is_action_just_pressed("ui_right"):
+        current_texture += 1
+        if current_texture >= textures.size():
+            current_texture = 0
+        update_texture()
+
+func update_texture():
+    texture = load(textures[current_texture])
+    self.texture = texture
+```
+
 # 22. **Usar Timers**
 
 _Introducir el uso de timers para hacer que un Sprite aparezca y desaparezca a intervalos._
+
+```gdscript
+extends Sprite
+
+@onready var timer = $Timer
+
+func _ready():
+    # Conectar la señal 'timeout' del Timer o hacerlo desde la interfaz
+    timer.connect("timeout", self, "_on_Timeout")
+
+func _on_Timeout():
+    # Cambiar la visibilidad del Sprite cada vez que el timer se agota
+    visible = !visible
+```
 
 # 23. **Sonidos Simples**
 
