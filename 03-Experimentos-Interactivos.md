@@ -334,6 +334,26 @@ func _on_Timeout():
 
 _Reproducir sonidos en respuesta a eventos como clics del mouse o teclado._
 
+```gdscript
+extends Node
+
+# Pre-cargar tus archivos de sonido si aún no lo has hecho
+var my_sound = preload("res://path_to_your_sound_file.ogg")
+
+func _ready():
+    $AudioStreamPlayer.stream = my_sound
+
+func _input(event):
+    if event is InputEventMouseButton:
+        if event.button_index == BUTTON_LEFT and event.pressed:
+            # Reproducir sonido en clic izquierdo del mouse
+            $AudioStreamPlayer.play()
+    elif event is InputEventKey:
+        if event.pressed and event.scancode == KEY_SPACE:
+            # Reproducir sonido con la tecla Espacio
+            $AudioStreamPlayer.play()
+```
+
 # 24. **Contador Simple**
 
 _Crear un contador que aumenta al interactuar con un Sprite, mostrando el uso de variables para llevar la cuenta._
