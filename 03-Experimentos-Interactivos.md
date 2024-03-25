@@ -510,33 +510,62 @@ func _physics_process(delta):
 # 28. **Cámara de seguimiento**
 _Configurar una cámara que siga al personaje y examinar sus propiedades._
 
-```gdscript
-```
+El nodo Camera2D es esencial para controlar la vista de la cámara en juegos 2D. Puede seguir a un personaje o cualquier otro nodo en movimiento, mantenerlo centrado, y ajustar su comportamiento basado en las propiedades configuradas. Aquí te explicaré cómo funciona, cómo configurarlo para seguir a un nodo en movimiento y las propiedades más importantes que deberías conocer.
+
+Para hacer que `Camera2D` siga a un nodo en movimiento, como un personaje, debes hacer lo siguiente:
+
+* Añadir el Nodo `Camera2D`: Coloca el nodo `Camera2D` como hijo del nodo que deseas seguir. Esto podría ser, por ejemplo, tu personaje jugador.
+* Establecer como Cámara Actual: Activa la propiedad `Current` en el inspector de Godot para hacer de esta cámara la que se usa actualmente en la vista.
+* Ajustar el `Camera2D`: Coloca la cámara de manera que su posición inicial sea la deseada respecto al nodo padre.
+
+Propiedades Importantes:
+
+* `Drag Margin`: Estos márgenes definen cuánto puede moverse el nodo seguido dentro de la vista de la cámara antes de que la cámara comience a seguirlo. Por defecto, todos están configurados al 0.5 (50%), lo que significa que la cámara comenzará a moverse cuando el nodo se mueva fuera del centro de la pantalla. Ajusta estos valores para cambiar cuándo debería la cámara empezar a seguir al nodo.
+* `Smoothing`: La suavización permite que la cámara siga al nodo de manera más fluida en lugar de replicar cada movimiento de manera exacta e instantánea. Al aumentar el valor de Speed en Smoothing, harás que la cámara se atrase ligeramente detrás del nodo seguido, creando un efecto de seguimiento más suave.
+* `Limit`: Establece los límites de la cámara para evitar que muestre áreas fuera de tu mundo de juego (como el vacío fuera de los bordes del nivel). Estos límites restringen hasta dónde puede moverse la cámara en las direcciones X e Y.
+* `Zoom`: Esta propiedad te permite ajustar el nivel de zoom de la cámara. Un valor de Vector2(1, 1) significa que no hay zoom. Valores más bajos acercan la cámara, mientras que valores más altos la alejan.
 
 # 29. **Contador simple**
-_Imprimir en la consola el número de clics en un sprite._
+_Imprimir en la consola el número de clics sobre un sprite._
+
+Primero nos aseguraremos de que el `Sprite2D` pueda detectar clics. Para ello, crearemos un nodo padre `Area2D` con el `Sprite2D` dentro y un nodo hermano de éste `CollisionShape2D`.
 
 ```gdscript
-extends Node2D
+extends Area2D
 
-var counter = 0 # La variable del contador
+var clics = 0  # Contador de clics
 
 func _ready():
-    $Sprite.connect("mouse_entered", self, "_on_Sprite_mouse_entered")
-    update_label()
+    connect("input_event", self, "_on_Area2D_input_event")
 
-func _input(event):
+func _on_Area2D_input_event(viewport, event, shape_idx):
     if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
-        # Comprueba si el cursor está sobre el Sprite y aumenta el contador
-        if $Sprite.get_rect().has_point($Sprite.to_local(event.position)):
-            counter += 1
-            print(counter)
+        clics += 1
+        print("Número de clics: ", clics)
 ```
 
 # 30. **Cronómetro con timer**
-_Escribir en el título de la ventana un cronómetro que se llama cada 1 segundo._
+_Imprimir un cronómetro que se llama cada 1 segundo._
 
+Primero, añadimos un nodo Timer a la escena:
+
+* Establece Wait Time a 1. Esto hará que el temporizador tenga un intervalo de un segundo.
+* Asegúrate de que `One Shot` esté desactivado, para que el temporizador se repita.
+* Activa `Autostart` si deseas que el temporizador comience a contar automáticamente al iniciar la escena.
+* Configurar la señal `timeout` del tomperizador:
 ```gdscript
+extends Node
+
+var segundos = 0  # Contador de segundos
+
+# func _ready():
+#     var timer = $Timer  # Asume que el nodo Timer es un hijo directo y se llama "Timer"
+#     timer.connect("timeout", self, "_on_Timer_timeout")
+#     timer.start()  # Inicia el timer si no has activado Autostart
+
+func _on_Timer_timeout():
+    segundos += 1
+    print("Tiempo transcurrido: ", segundos, " segundos")
 ```
 
 # 31. **Reproducción de audios**
