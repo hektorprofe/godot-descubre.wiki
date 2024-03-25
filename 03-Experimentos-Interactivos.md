@@ -274,9 +274,16 @@ if Input.is_action_pressed("clic_izquierdo"):
 
 * Ahora que ya sabemos mover sprites y detectar acciones desde dispositivos externos podemos pasar a la siguiente sección de `Experimentos Interactivos`, os espero.
 
-# 21. **Cambiar Imágenes con el Teclado**
 
-_Cambiar la imagen (textura) de un Sprite utilizando la entrada del teclado._
+
+
+
+
+
+
+
+# 21. **Cambiar imágenes con teclado**
+_Mediante el teclado cambiar las imágenes de un sprite._
 
 ```gdscript
 extends Sprite
@@ -311,75 +318,32 @@ func update_texture():
     self.texture = texture
 ```
 
-# 22. **Temporizadores**
-
-_Introducir el uso de timers para hacer que un Sprite aparezca y desaparezca a intervalos._
-
-```gdscript
-extends Sprite
-
-@onready var timer : Timer = $Timer
-
-func _ready():
-    # Conectar la señal 'timeout' del Timer o hacerlo desde la interfaz
-    timer.connect("timeout", self, "_on_Timeout")
-
-func _on_Timeout():
-    # Cambiar la visibilidad del Sprite cada vez que el timer se agota
-    visible = !visible
-```
-
-# 23. **Sonidos Simples**
-
-_Reproducir sonidos en respuesta a eventos como clics del mouse o teclado._
+# 22. **Rotación y escalado**
+_Como funciona la rotación en grados y radianos y el escalado._
 
 ```gdscript
-extends Node
-
-# Pre-cargar tus archivos de sonido si aún no lo has hecho
-var my_sound = preload("res://path_to_your_sound_file.ogg")
-
-func _ready():
-    $AudioStreamPlayer.stream = my_sound
-
-func _input(event):
-    if event is InputEventMouseButton:
-        if event.button_index == BUTTON_LEFT and event.pressed:
-            # Reproducir sonido en clic izquierdo del mouse
-            $AudioStreamPlayer.play()
-    elif event is InputEventKey:
-        if event.pressed and event.scancode == KEY_SPACE:
-            # Reproducir sonido con la tecla Espacio
-            $AudioStreamPlayer.play()
 ```
 
-# 24. **Contador Simple**
-
-_Crear un contador que aumenta al interactuar con un Sprite, mostrando el uso de variables para llevar la cuenta._
+# 23. **Movimiento diagonal rectificado**
+_Descubrir el bug del movimiento diagonal y rectificar la velocidad._
 
 ```gdscript
-extends Node2D
-
-var counter = 0 # La variable del contador
-
-func _ready():
-    $Sprite.connect("mouse_entered", self, "_on_Sprite_mouse_entered")
-    update_label()
-
-func _input(event):
-    if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
-        # Comprueba si el cursor está sobre el Sprite y aumenta el contador
-        if $Sprite.get_rect().has_point($Sprite.to_local(event.position)):
-            counter += 1
-            update_label()
-
-func update_label():
-    $Label.text = str(counter)
 ```
 
-# 25. **Colisiones Básicas**
+# 24. **Seguimiento del mouse**
+_Mover un nodo en dirección a otro nodo o al mouse_
 
-_Implementar detección de colisiones para hacer que un Sprite rebote al tocar los bordes de la pantalla._
+```gdscript
+```
+
+# 25. **Cuerpos estáticos y rígidos**
+_Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos._
+
+```gdscript
+```
+
+# 26. **Colisiones con cuerpos y áreas**
+_Entender la diferencia entre las colisiones de cuerpos y áreas._
 
 ```gdscript
 extends Area2D
@@ -401,9 +365,117 @@ func _on_CollisionArea_body_entered(body):
         print("Un StaticBody2D del grupo Wall ha sido tocado.")
 ```
 
-# 26. **Cambio de Escenas**
+# 27. **Controlador de personaje**
+_Aprender sobre el nodo que controla personajes, las diferencias para un control cenital o lateral y como interactúa con los cuerpos y áreas por defecto._
 
-_Usar input del teclado para cambiar entre diferentes escenas._
+```gdscript
+```
+
+# 28. **Cámara de seguimiento**
+_Configurar una cámara que siga al personaje y examinar sus propiedades._
+
+```gdscript
+```
+
+# 29. **Contador simple**
+_Imprimir en la consola el número de clics en un sprite._
+
+```gdscript
+extends Node2D
+
+var counter = 0 # La variable del contador
+
+func _ready():
+    $Sprite.connect("mouse_entered", self, "_on_Sprite_mouse_entered")
+    update_label()
+
+func _input(event):
+    if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
+        # Comprueba si el cursor está sobre el Sprite y aumenta el contador
+        if $Sprite.get_rect().has_point($Sprite.to_local(event.position)):
+            counter += 1
+            print(counter)
+```
+
+# 30. **Cronómetro con timer**
+_Escribir en el título de la ventana un cronómetro que se llama cada 1 segundo._
+
+```gdscript
+```
+
+# 31. **Reproducción de audios**
+_Reproducir diferentes sonidos con el teclado usando el mismo reproductor_
+
+```gdscript
+extends Node
+
+# Pre-cargar tus archivos de sonido si aún no lo has hecho
+var my_sound = preload("res://path_to_your_sound_file.ogg")
+
+func _ready():
+    $AudioStreamPlayer.stream = my_sound
+
+func _input(event):
+    if event is InputEventMouseButton:
+        if event.button_index == BUTTON_LEFT and event.pressed:
+            # Reproducir sonido en clic izquierdo del mouse
+            $AudioStreamPlayer.play()
+    elif event is InputEventKey:
+        if event.pressed and event.scancode == KEY_SPACE:
+            # Reproducir sonido con la tecla Espacio
+            $AudioStreamPlayer.play()
+```
+
+# 32. **Alarma de cuenta regresiva**
+_Hacer que suene un sonido al finalizar un temporizador._
+
+```gdscript
+```
+
+# 33. **Efectos de sonido**
+_Enseñar a utilizar el plugin `gdfxr` para generar, guardar y reproducir sonidos._
+
+```gdscript
+```
+
+# 34. **Animación con propiedades**
+_Crear una animación de bola rebotando usando el animador de propiedades de Godot._
+
+```gdscript
+```
+
+# 35. **Animaciones con spritesheets**
+_Crear una animación para un personaje usando spritesheets._
+
+```gdscript
+```
+
+# 36. **Dibujo de cuadrículas**
+_Dibujar una cuadrícula manualmente usando líneas y bucles._
+
+```gdscript
+```
+
+# 37. **Cuadrículas con Tilemaps**
+_Aprender sobre estos nodos y como nos facilitan trabajar con cuadriculas, detectar posición del mouse y posición de la cuadricula._
+
+```gdscript
+```
+
+# 38. **Escenarios con Tilemaps**
+_Dibujar un escenario utilizando las herramientas de diseño de Tiles._
+
+```gdscript
+```
+
+# 39. **Colisiones con Tilemaps**
+_Implementar una capa de colisiones sobre le tilemap_
+
+```gdscript
+```
+
+# 40. **Cambio de escenas**
+_Crear un script que cambie entre escenas al occurir algún evento concreto._
 
 ```gdscript
 extends Node
@@ -427,86 +499,14 @@ func change_scene(scene_path: String):
     get_tree().change_scene(scene_path)
 ```
 
-# 27. **Animación con Propiedades**
+# 41. **Interpolación básica**
+_Introducir el uso de tweens con el movimiento de un nodo a una posición._
 
-_Introducir el AnimationPlayer para animar propiedades de los Sprites._
+```gdscript
+```
 
-* Crea una Nueva Escena y añade un nodo de tipo Node2D como el nodo raíz.
-* Añade un Nodo Sprite como hijo del nodo Node2D. Asegúrate de asignarle una textura al Sprite para que sea visible.
-* Añade un Nodo AnimationPlayer, haz clic derecho sobre el nodo raíz (Node2D) y selecciona "Añadir Hijo Nodo".
-* Busca y añade un nodo AnimationPlayer y crea una Nueva Animación.
-* Selecciona el nodo AnimationPlayer en el árbol de la escena.
-* En el panel inferior de la ventana de Godot, verás las pestañas para el AnimationPlayer. Haz clic en "Animación" > "Nueva Animación".
-* Ponle un nombre a tu animación, como "ColorScaleAnimation".
-* Añadir Pistas de Animación:
-    * Con la animación "ColorScaleAnimation" seleccionada, haz clic en "Añadir Pista" y luego selecciona "Añadir Pista de Propiedad".
-    * En el árbol de la escena que aparece, selecciona el Sprite y luego elige la propiedad modulate para animar el color.
-    * Repite el proceso para añadir otra pista de propiedad, pero esta vez selecciona la propiedad scale del Sprite para animar la escala.
-* Editar los Keyframes:
-    * Para modulate, haz clic en el nuevo keyframe (marco clave) en el tiempo 0 y establece el color inicial que desees.
-    * Avanza en la línea de tiempo hasta el final de tu animación (por ejemplo, a los 5 segundos) y añade otro keyframe con un color diferente.
-    * Haz lo mismo para scale, estableciendo el tamaño inicial en el tiempo 0 y un tamaño diferente para el final de la animación.
-    * Configura la Reproducción de la Animación:
+# 42. **Transición entre escenas**
+_Suavizar el cambio entre escenas utilizando una transición con tweens._
 
-* En las propiedades del AnimationPlayer, puedes ajustar la reproducción de la animación, como establecerla en bucle si lo deseas, marcando la casilla "Loop".
-
-
-# 28. **Animación con Spritesheet**
-
-_Crear una animación para un personaje utilizando un Spritesheet_
-
-# 29. **Vectores para Movimiento Diagonal**
-
-_Usar vectores para controlar el movimiento diagonal de un Sprite._
-
-# 30. **Input del Mouse para Arrastrar y Soltar**
-
-_Implementar funcionalidad para arrastrar y soltar un Sprite con el mouse._
-
-# 31. **Cambio de Tamaño con el Teclado**
-
-_Ajustar el tamaño de un Sprite usando la entrada del teclado._
-
-# 32. **Rotación Continua**
-
-_Hacer que un Sprite rote constantemente._
-
-# 33. **Seguimiento del Mouse**
-
-_Hacer que un Sprite siga la posición del cursor del mouse._
-
-# 34. **Uso de Tween para Suavizar Movimiento**
-
-_Aplicar el nodo Tween para crear animaciones suaves de propiedades de objetos._
-
-# 35. **Cambiar la Visibilidad**
-
-_Alternar la visibilidad de un Sprite con la entrada del teclado._
-
-# 36. **Cambiar Escenas con Animación**
-
-_Animar la transición entre escenas para crear una experiencia de usuario más fluida._
-
-# 37. **Cambio de Gravedad**
-
-_Permitir al usuario cambiar la dirección de la gravedad en el juego._
-
-# 38. **Control de Volumen con el Teclado**
-
-_Ajustar el volumen de la música de fondo con la entrada del teclado._
-
-# 39. **Temporizador de Cuenta Regresiva**
-
-_Implementar un temporizador que realiza una acción cuando llega a cero._
-
-# 40. **Sprite que Cambia de Forma**
-
-_Alternar entre diferentes sprites o formas para un objeto._
-
-# 41. **Animación de Explosión Sencilla**
-
-_Crear una secuencia de animación para simular una explosión._
-
-# 42. **Cámara que Sigue al Jugador**
-
-_Configurar la cámara para que siga al Sprite del jugador._
+```gdscript
+```
