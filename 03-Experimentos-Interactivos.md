@@ -552,7 +552,7 @@ Primero, añadimos un nodo Timer a la escena:
 * Establece Wait Time a 1. Esto hará que el temporizador tenga un intervalo de un segundo.
 * Asegúrate de que `One Shot` esté desactivado, para que el temporizador se repita.
 * Activa `Autostart` si deseas que el temporizador comience a contar automáticamente al iniciar la escena.
-* Configurar la señal `timeout` del tomperizador:
+* Configurar la señal `timeout` del temporizador:
 ```gdscript
 extends Node
 
