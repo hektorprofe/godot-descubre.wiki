@@ -594,7 +594,35 @@ func _input(event):
 # 32. **Alarma de cuenta regresiva**
 _Hacer que suene un sonido al finalizar un temporizador._
 
+* Añade un nodo `Timer` a tu escena: Este nodo será el encargado de llevar la cuenta regresiva.
+* Añade un nodo `AudioStreamPlayer`: Este nodo reproducirá el sonido de la alarma cuando el temporizador llegue a cero.
+* Coloca tu archivo de sonido `Alarma.ogg` en el proyecto: Asegúrate de que el archivo de sonido esté dentro de la carpeta del proyecto de Godot para poder acceder a él desde el nodo `AudioStreamPlayer`.
+* Selecciona el nodo `Timer` y ajusta las siguientes propiedades en el inspector:
+    * `Wait Time`: Establece esto al número de segundos para la cuenta regresiva.
+    * `One Shot`: Activa esta opción para que el temporizador solo cuente una vez y no se repita.
+* Selecciona el nodo `AudioStreamPlayer` y en el inspector, bajo la propiedad `Stream`, asigna tu archivo `Alarma.ogg`.
+* Adjunta un nuevo script a tu nodo `Timer` o al nodo padre que contenga tanto el `Timer` como el `AudioStreamPlayer`. Asegúrate de exportar una variable para configurar la cuenta regresiva desde el inspector:
+
 ```gdscript
+extends Node
+
+# Exporta la variable para configurar los segundos de la cuenta regresiva desde el inspector.
+@export var segundos_cuenta_regresiva : float = 5.0
+
+# Referencia al nodo AudioStreamPlayer
+@onready var alarma = $AudioStreamPlayer
+
+func _ready():
+    # Configura el Timer con la duración deseada y lo inicia.
+    var timer = $Timer
+    timer.wait_time = segundos_cuenta_regresiva
+    timer.one_shot = true
+    timer.connect("timeout", self, "_on_Timer_timeout")
+    timer.start()
+
+func _on_Timer_timeout():
+    # Reproduce el sonido de la alarma cuando el temporizador llega a cero.
+    alarma.play()
 ```
 
 # 33. **Efectos de sonido**
