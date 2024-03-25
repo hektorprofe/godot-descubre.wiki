@@ -354,7 +354,36 @@ func _process(delta):
 # 23. **Movimiento diagonal rectificado**
 _Descubrir el bug del movimiento diagonal y rectificar la velocidad._
 
+Cuando implementas movimiento diagonal en un videojuego utilizando los métodos comunes de sumar las velocidades horizontal y vertical, a menudo encuentras un "bug" no intencionado donde el movimiento diagonal es más rápido que el movimiento horizontal o vertical por sí solos. Esto se debe a que al moverse diagonalmente, en realidad estás sumando los vectores de movimiento horizontal y vertical, resultando en un vector con una magnitud mayor que los vectores individuales. Para "rectificar" este aumento de velocidad y hacer que el movimiento diagonal sea consistente con el movimiento en un solo eje, necesitas normalizar el vector de velocidad y luego multiplicarlo por la velocidad deseada.
+
 ```gdscript
+extends CharacterBody2D
+
+# Velocidad del personaje
+var speed = 200
+# Dirección actual basada en la última tecla presionada
+var current_direction = Vector2.ZERO
+
+func _physics_process(delta):
+    # Resetear la dirección si se acaba de presionar una tecla de movimiento
+    var direction_pressed = Vector2.ZERO
+    
+    if Input.is_action_just_pressed("ui_right"):
+        direction_pressed.x += 1
+    if Input.is_action_just_pressed("ui_left"):
+        direction_pressed.x -= 1
+    if Input.is_action_just_pressed("ui_down"):
+        direction_pressed.y += 1
+    if Input.is_action_just_pressed("ui_up"):
+        direction_pressed.y -= 1
+
+    # Si se detectó una nueva dirección, actualizar la dirección actual
+    if direction_pressed != Vector2.ZERO:
+        current_direction = direction_pressed.normalized()
+
+    # Calcular la velocidad y mover el personaje
+    var velocity = current_direction * speed
+    move_and_slide(velocity)
 ```
 
 # 24. **Seguimiento del mouse**
