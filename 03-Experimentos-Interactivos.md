@@ -389,9 +389,27 @@ func _physics_process(delta):
 # 24. **Nodo perseguidor**
 _Mover un nodo en dirección hacia el mouse al clicar._
 
-# Plan de Implementación para Cuerpos Estáticos y Rígidos en Godot
+```gdscript
+extends CharacterBody2D
 
-Este plan tiene como objetivo ayudarte a aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos físicos importantes en el motor Godot.
+@export var speed = 400
+
+var target = position
+
+func _input(event):
+	if event.is_action_pressed("click"):
+		target = get_global_mouse_position()
+
+func _physics_process(delta):
+	velocity = position.direction_to(target) * speed
+	# look_at(target)
+	if position.distance_to(target) > 10:
+		move_and_slide()
+```
+
+# 25. **Cuerpos estáticos y rígidos**
+_Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos._
+
 
 ## Configurar el Proyecto y la Escena
 
