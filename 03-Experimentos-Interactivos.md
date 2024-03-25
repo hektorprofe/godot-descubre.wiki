@@ -274,27 +274,16 @@ if Input.is_action_pressed("clic_izquierdo"):
 
 * Ahora que ya sabemos mover sprites y detectar acciones desde dispositivos externos podemos pasar a la siguiente sección de `Experimentos Interactivos`, os espero.
 
-
-
-
-
-
-
-
-
 # 21. **Cambiar imágenes con teclado**
 _Mediante el teclado cambiar las imágenes de un sprite._
+
+La lista de sprites son el logo de Godot modificado de color usando `modulate`, si es que se puede al asignarlo.
 
 ```gdscript
 extends Sprite
 
 # Define una lista de rutas a las texturas que deseas usar
-var textures = [
-    "res://path_to_your_first_image.png",
-    "res://path_to_your_second_image.png",
-    "res://path_to_your_third_image.png",
-    # Añade más según sea necesario
-]
+@export var textures : Array[Sprite2D]
 
 var current_texture = 0
 
