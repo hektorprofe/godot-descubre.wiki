@@ -561,17 +561,17 @@ func _on_Timer_timeout():
     print("Tiempo transcurrido: ", segundos, " segundos")
 ```
 
-# 31. **Reproducción de audios**
-_Reproducir diferentes sonidos con el teclado usando el mismo reproductor_
+# 31. **Reproducción de audio**
+_Reproducir un sonido con al presionar el mouse o una tecla._
 
 ```gdscript
 extends Node
 
 # Pre-cargar tus archivos de sonido si aún no lo has hecho
-var my_sound = preload("res://path_to_your_sound_file.ogg")
+var sound = preload("res://alarm.ogg")
 
 func _ready():
-    $AudioStreamPlayer.stream = my_sound
+    $AudioStreamPlayer.stream = sound
 
 func _input(event):
     if event is InputEventMouseButton:
