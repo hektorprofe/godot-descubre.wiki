@@ -620,9 +620,17 @@ func _ready():
     timer.connect("timeout", self, "_on_Timer_timeout")
     timer.start()
 
+func _process(delta):
+    var timer = $Timer
+    # Obtiene el tiempo restante del Timer y actualiza el título de la ventana con este valor.
+    var tiempo_restante = timer.time_left
+    DisplayServer.window_set_title("Tiempo restante: " + str(tiempo_restante) + " segundos")
+
 func _on_Timer_timeout():
     # Reproduce el sonido de la alarma cuando el temporizador llega a cero.
     alarma.play()
+    # Opcional: resetear el título de la ventana o establecer un mensaje final.
+    DisplayServer.set_window_title("¡Tiempo agotado!")
 ```
 
 # 33. **Efectos de sonido**
