@@ -277,6 +277,10 @@ if Input.is_action_pressed("clic_izquierdo"):
 # 21. **Cambiar imágenes con teclado**
 _Mediante el teclado cambiar las imágenes de un sprite._
 
+![icon-green](https://github.com/hcosta/godot-descubre/assets/748822/88e5b919-98d1-447d-933e-dd4286ad8af1)
+![icon-red](https://github.com/hcosta/godot-descubre/assets/748822/fbaa690c-6153-4c9a-a809-dee5e9e83ad5)
+![icon-yellow](https://github.com/hcosta/godot-descubre/assets/748822/03ecfdc3-0a40-4b95-89eb-1438f77e600a)
+
 La lista de sprites son el logo de Godot modificado de color usando `modulate`, si es que se puede al asignarlo.
 
 ```gdscript
