@@ -1,4 +1,4 @@
-Escena con nombre `SandboxInterfaz.tscn` y los scripts en un directorio `scripts/SandboxInterfaz`. 
+Escena con nombre `SandboxInterface.tscn` y los scripts en un directorio `scripts/SandboxInterface`. 
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
