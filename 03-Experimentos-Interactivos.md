@@ -386,17 +386,38 @@ func _physics_process(delta):
     move_and_slide(velocity)
 ```
 
-# 24. **Seguimiento del mouse**
-_Mover un nodo en dirección a otro nodo o al mouse_
+# 24. **Nodo perseguidor**
+_Mover un nodo en dirección hacia el mouse al clicar._
 
-```gdscript
-```
+# Plan de Implementación para Cuerpos Estáticos y Rígidos en Godot
 
-# 25. **Cuerpos estáticos y rígidos**
-_Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos._
+Este plan tiene como objetivo ayudarte a aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos físicos importantes en el motor Godot.
 
-```gdscript
-```
+## Configurar el Proyecto y la Escena
+
+- **Crear una nueva escena en Godot** y configurarla como la escena principal.
+- **Asegurarse** de que el proyecto tenga activada la física 2D en las configuraciones del proyecto.
+
+## Agregar un Cuerpo Estático
+
+1. **Crear un nodo `StaticBody2D`** que actúe como el suelo.
+2. **Añadirle un nodo hijo `CollisionShape2D`** para definir su forma física. Para un suelo, una forma rectangular es adecuada.
+3. **Configurar el `StaticBody2D`** para que se sitúe en la parte inferior de la escena.
+
+## Agregar un Cuerpo Rígido
+
+1. **Crear un nodo `RigidBody2D`** que actuará como un objeto que cae bajo la influencia de la gravedad.
+2. **Añadir un `CollisionShape2D` como hijo** para definir su forma física. Puede ser un círculo o un rectángulo, según prefieras.
+3. **Establecer las propiedades de masa, fricción, y rebote** del `RigidBody2D` para ver cómo afectan su comportamiento al interactuar con el suelo.
+
+## Configurar la Gravedad
+
+- **Ajustar la gravedad del proyecto** desde las configuraciones del proyecto bajo la categoría de físicas 2D, o
+- **Modificar la gravedad específicamente para el `RigidBody2D`** mediante sus propiedades.
+
+## Añadir un Script GDScript para Interactuar
+
+- **Crear un nuevo script GDScript** y asociarlo con uno de los cuerpos para modificar sus propiedades o responder a eventos en tiempo de ejecución, como colisiones.
 
 # 26. **Colisiones con cuerpos y áreas**
 _Entender la diferencia entre las colisiones de cuerpos y áreas._
