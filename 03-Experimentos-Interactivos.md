@@ -427,37 +427,7 @@ func change_scene(scene_path: String):
     get_tree().change_scene(scene_path)
 ```
 
-# 27. **Señales Personalizadas**
-
-_Crear una señal personalizada para cambiar el color de un sprite._
-
-* Crea una Nueva Escena y añade un nodo de tipo Node como el nodo raíz.
-* Añade un Nodo Sprite como hijo del nodo Node. Asegúrate de que el Sprite tenga asignada una textura para que sea visible.
-* Crea un Script para el nodo Node y ábrelo.
-* En el editor de scripts, define una señal personalizada y un método que emitirá la señal:
-
-```gdscript
-extends Node
-
-# Definir una señal personalizada
-signal color_changed(new_color)
-
-func _ready():
-    # Conectar la señal personalizada a un método receptor en este mismo nodo.
-    connect("color_changed", self, "_on_color_changed")
-
-func _input(event):
-    if event is InputEventKey and event.pressed:
-        if event.scancode == KEY_SPACE:
-            # Emitir la señal con un color aleatorio al presionar Espacio
-            emit_signal("color_changed", Color(randf(), randf(), randf()))
-
-func _on_color_changed(new_color):
-    # Cambiar el color del Sprite hijo cuando la señal es recibida
-    $Sprite.modulate = new_color
-```
-
-# 28. **Animación Simple con Propiedades**
+# 27. **Animación con Propiedades**
 
 _Introducir el AnimationPlayer para animar propiedades de los Sprites._
 
@@ -479,6 +449,11 @@ _Introducir el AnimationPlayer para animar propiedades de los Sprites._
     * Configura la Reproducción de la Animación:
 
 * En las propiedades del AnimationPlayer, puedes ajustar la reproducción de la animación, como establecerla en bucle si lo deseas, marcando la casilla "Loop".
+
+
+# 28. **Animación con Spritesheet**
+
+_Crear una animación para un personaje utilizando un Spritesheet_
 
 # 29. **Vectores para Movimiento Diagonal**
 
