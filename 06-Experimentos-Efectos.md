@@ -1,4 +1,4 @@
-Escena con nombre `SandboxEfectos.tscn` y los scripts en un directorio `scripts/SandboxEfectos`. 
+Escena con nombre `SandboxEffects.tscn` y los scripts en un directorio `scripts/SandboxEffects`. 
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
