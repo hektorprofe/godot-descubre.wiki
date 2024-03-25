@@ -1,4 +1,4 @@
-Escena con nombre `SandboxInteractivo.tscn` y los scripts en un directorio `scripts/SandboxInteractivo`. 
+Escena con nombre `SandboxExperiments.tscn` y los scripts en un directorio `scripts/SandboxExperiments`. 
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
