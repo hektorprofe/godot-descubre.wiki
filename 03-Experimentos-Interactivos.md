@@ -432,10 +432,6 @@ _Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros 
 - **Ajustar la gravedad del proyecto** desde las configuraciones del proyecto bajo la categoría de físicas 2D, o
 - **Modificar la gravedad específicamente para el `RigidBody2D`** mediante sus propiedades.
 
-**Añadir un Script GDScript para Interactuar**
-
-- **Crear un nuevo script GDScript** y asociarlo con uno de los cuerpos para modificar sus propiedades o responder a eventos en tiempo de ejecución, como colisiones.
-
 # 26. **Colisiones con cuerpos y áreas**
 _Entender la diferencia entre las colisiones de cuerpos y áreas._
 
@@ -459,10 +455,51 @@ func _on_CollisionArea_body_entered(body):
         print("Un StaticBody2D del grupo Wall ha sido tocado.")
 ```
 
-# 27. **Controlador de personaje**
-_Aprender sobre el nodo que controla personajes, las diferencias para un control cenital o lateral y como interactúa con los cuerpos y áreas por defecto._
+# 27. **Cuerpo de personaje**
+_Aprender sobre el nodo que controla el cuerpo de personaje, las diferencias para un control cenital o lateral y como interactúa con los cuerpos y áreas por defecto._
+
+El nodo `CharacterBody2D` es una adición relativamente nueva en Godot (introducida en Godot 4.0), diseñado específicamente para facilitar la creación de personajes que interactúan con el entorno de manera física, especialmente en juegos 2D. Este nodo es una abstracción sobre los `RigidBody2D`, ofreciendo funcionalidades específicas que hacen más sencilla la implementación de movimientos y comportamientos comunes de personajes, como caminar, saltar, colisionar con el entorno, etc., sin tener que manejar directamente las complejidades de la física.
+
+* Movimiento y Colisión: Proporciona métodos para mover el personaje mientras se manejan automáticamente las colisiones con el entorno. Esto simplifica significativamente el código necesario para, por ejemplo, caminar por un terreno irregular o interactuar con objetos en el juego.
+* Snap y Deslizamiento (Sliding): Permite que el personaje "se adhiera" al suelo, lo que es especialmente útil para escenarios con pendientes y para mantener la consistencia en la gravedad y el salto. Además, facilita el manejo de movimientos en pendientes, permitiendo que el personaje se deslice hacia abajo si es necesario.
+* Salto y Gravedad: Incluye funcionalidades para implementar el salto del personaje de manera más intuitiva, permitiendo ajustar fácilmente la gravedad y la potencia del salto, lo que da una mayor flexibilidad para diferentes estilos de juego.
+* Detección de Piso y Techo: Ofrece propiedades y señales para detectar cuando el personaje está en contacto con el suelo o un techo, lo que puede ser muy útil para modificar el comportamiento del personaje, como evitar que salte cuando está en el aire.
+* Personalización de la Física: Aunque maneja muchas interacciones físicas automáticamente, CharacterBody2D permite una amplia personalización, incluyendo la fricción, rebote, y más, permitiendo ajustar el comportamiento físico del personaje a las necesidades específicas del juego.
+
+Cuando creas un nuevo script en Godot y lo asocias a un nodo CharacterBody2D existe la posibilidad de añadir un template de movimiento básico como el siguiente:
 
 ```gdscript
+extends CharacterBody2D
+
+# Definir constantes para la velocidad de movimiento y la velocidad de salto.
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
+# Obtener la gravedad de las configuraciones del proyecto para sincronizarla con los nodos RigidBody.
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+
+func _physics_process(delta):
+    # Añadir gravedad si el personaje no está en el suelo.
+    if not is_on_floor():
+        velocity.y += gravity * delta
+
+    # Manejar el salto. Se activa al presionar el botón asignado a "ui_accept" (por defecto, es la tecla 'Espacio' o 'Enter')
+    # y solo si el personaje está tocando el suelo.
+    if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+        velocity.y = JUMP_VELOCITY  # Aplicar la velocidad de salto
+
+    # Obtener la dirección de entrada del usuario y manejar el movimiento/desaceleración.
+    # Como buena práctica, se deben reemplazar las acciones de UI con acciones personalizadas de juego.
+    var direction = Input.get_axis("ui_left", "ui_right")
+    if direction:
+        # Si hay entrada del usuario, mover en esa dirección multiplicando por la constante SPEED.
+        velocity.x = direction * SPEED
+    else:
+        # Si no hay entrada, desacelerar gradualmente hasta detenerse.
+        velocity.x = move_toward(velocity.x, 0, SPEED)
+
+    # Mover el personaje y deslizar sobre el suelo. Esta función automáticamente maneja colisiones y rebotes.
+    move_and_slide(velocity, Vector2.UP)
 ```
 
 # 28. **Cámara de seguimiento**
