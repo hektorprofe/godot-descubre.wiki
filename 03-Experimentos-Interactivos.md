@@ -311,7 +311,7 @@ func update_texture():
     self.texture = texture
 ```
 
-# 22. **Usar Timers**
+# 22. **Uso de Temporizadores**
 
 _Introducir el uso de timers para hacer que un Sprite aparezca y desaparezca a intervalos._
 
