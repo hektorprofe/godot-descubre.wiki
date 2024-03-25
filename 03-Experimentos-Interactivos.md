@@ -322,6 +322,33 @@ func update_texture():
 _Como funciona la rotación en grados y radianos y el escalado._
 
 ```gdscript
+extends Sprite
+
+# Variables para controlar la velocidad de rotación y escala
+var rotation_speed_degrees = 90 # Grados por segundo
+var rotation_speed_radians = PI # Radianes por segundo, PI radianes son 180 grados
+var scaling_speed = 0.5 # Unidades de escala por segundo
+
+func _ready():
+    # Configuración inicial opcional
+    pass
+
+func _process(delta):
+    # Ejemplo de rotación en grados
+    rotate_degrees(rotation_speed_degrees * delta)
+    # Si prefieres rotar en radianes, puedes usar la siguiente línea en su lugar
+    # rotate(rotation_speed_radians * delta)
+
+    # Ejemplo de escalado
+    scale = scale + Vector2(scaling_speed * delta, scaling_speed * delta)
+
+    # Para demostrar la conversión entre grados y radianes, podríamos imprimir los valores
+    var angle_in_degrees = rotation_degrees
+    var angle_in_radians = rotation
+    print("Ángulo en grados: ", angle_in_degrees, ", Ángulo en radianes: ", angle_in_radians)
+
+    # Nota: `rotation_degrees` y `rotation` son propiedades que obtienen o establecen la rotación del Sprite
+    # en grados o radianes, respectivamente.
 ```
 
 # 23. **Movimiento diagonal rectificado**
