@@ -589,11 +589,11 @@ _Hacer que suene un sonido al finalizar un temporizador._
 
 * Añade un nodo `Timer` a tu escena: Este nodo será el encargado de llevar la cuenta regresiva.
 * Añade un nodo `AudioStreamPlayer`: Este nodo reproducirá el sonido de la alarma cuando el temporizador llegue a cero.
-* Coloca tu archivo de sonido `Alarma.ogg` en el proyecto: Asegúrate de que el archivo de sonido esté dentro de la carpeta del proyecto de Godot para poder acceder a él desde el nodo `AudioStreamPlayer`.
+* Coloca tu archivo de sonido `alarm.ogg` en el proyecto: Asegúrate de que el archivo de sonido esté dentro de la carpeta del proyecto de Godot para poder acceder a él desde el nodo `AudioStreamPlayer`.
 * Selecciona el nodo `Timer` y ajusta las siguientes propiedades en el inspector:
     * `Wait Time`: Establece esto al número de segundos para la cuenta regresiva.
     * `One Shot`: Activa esta opción para que el temporizador solo cuente una vez y no se repita.
-* Selecciona el nodo `AudioStreamPlayer` y en el inspector, bajo la propiedad `Stream`, asigna tu archivo `Alarma.ogg`.
+* Selecciona el nodo `AudioStreamPlayer` y en el inspector, bajo la propiedad `Stream`, asigna tu archivo `alarm.ogg`.
 * Adjunta un nuevo script a tu nodo `Timer` o al nodo padre que contenga tanto el `Timer` como el `AudioStreamPlayer`. Asegúrate de exportar una variable para configurar la cuenta regresiva desde el inspector:
 
 ```gdscript
