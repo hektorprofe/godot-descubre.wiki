@@ -327,10 +327,11 @@ func _ready():
     pass
 
 func _process(delta):
-    # Ejemplo de rotación en grados
-    rotate_degrees(rotation_speed_degrees * delta)
-    # Si prefieres rotar en radianes, puedes usar la siguiente línea en su lugar
-    # rotate(rotation_speed_radians * delta)
+    # Ejemplo de rotación en radianes
+    rotate(rotation_speed_radians * delta)
+    # Si prefieres rotar en grados, puedes usar la siguiente línea en su lugar
+    var degrees_to_radians = deg_to_rad(rotation_speed_degrees)
+    rotate(degrees_to_radians * delta)
 
     # Ejemplo de escalado
     scale = scale + Vector2(scaling_speed * delta, scaling_speed * delta)
