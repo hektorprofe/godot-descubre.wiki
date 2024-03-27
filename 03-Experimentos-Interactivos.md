@@ -380,28 +380,7 @@ func _physics_process(delta):
     move_and_slide(velocity)
 ```
 
-# 24. **Nodo perseguidor**
-_Mover un nodo en dirección hacia el mouse al clicar._
-
-```gdscript
-extends CharacterBody2D
-
-@export var speed = 400
-
-var target = position
-
-func _input(event):
-	if event.is_action_pressed("click"):
-		target = get_global_mouse_position()
-
-func _physics_process(delta):
-	velocity = position.direction_to(target) * speed
-	# look_at(target)
-	if position.distance_to(target) > 10:
-		move_and_slide()
-```
-
-# 25. **Cuerpos estáticos y rígidos**
+# 24. **Cuerpos estáticos y rígidos**
 _Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos._
 
 **Configurar el Proyecto y la Escena**
@@ -426,7 +405,7 @@ _Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros 
 - **Ajustar la gravedad del proyecto** desde las configuraciones del proyecto bajo la categoría de físicas 2D, o
 - **Modificar la gravedad específicamente para el `RigidBody2D`** mediante sus propiedades.
 
-# 26. **Colisiones con cuerpos y áreas**
+# 25. **Colisiones con cuerpos y áreas**
 _Entender la diferencia entre las colisiones de cuerpos y áreas._
 
 En Godot 4.1, los "cuerpos" (`StaticBody2D`, `RigidBody2D` y `CharacterBody2D`) son elementos que interactúan con las físicas del juego. Para detectar colisiones cada cuerpo debe tener un `CollisionShape2D` o `CollisionPolygon2D` asignado que define su forma física. La colisión ocurre cuando estas formas físicas se intersectan en el espacio de juego. La respuesta física (como rebote o bloqueo) se maneja automáticamente basándose en las propiedades físicas configuradas en los cuerpos. Los desarrolladores pueden capturar y responder a estas colisiones utilizando señales o sobrescribiendo métodos como `_physics_process(delta)` para implementar lógica personalizada.
@@ -454,7 +433,7 @@ func _on_CollisionArea_body_entered(body):
         print("Un StaticBody2D del grupo Wall ha sido tocado.")
 ```
 
-# 27. **Cuerpo de personaje**
+# 26. **Cuerpo de personaje**
 _Aprender sobre el nodo que controla el cuerpo de personaje, las diferencias para un control cenital o lateral y como interactúa con los cuerpos y áreas por defecto._
 
 El nodo `CharacterBody2D` es una adición relativamente nueva en Godot (introducida en Godot 4.0), diseñado específicamente para facilitar la creación de personajes que interactúan con el entorno de manera física, especialmente en juegos 2D. Este nodo es una abstracción sobre los `RigidBody2D`, ofreciendo funcionalidades específicas que hacen más sencilla la implementación de movimientos y comportamientos comunes de personajes, como caminar, saltar, colisionar con el entorno, etc., sin tener que manejar directamente las complejidades de la física.
@@ -499,6 +478,27 @@ func _physics_process(delta):
 
     # Mover el personaje y deslizar sobre el suelo. Esta función automáticamente maneja colisiones y rebotes.
     move_and_slide(velocity, Vector2.UP)
+```
+
+# 27. **Nodo perseguidor**
+_Mover un nodo CharcaterBody2D en dirección hacia el mouse al clicar._
+
+```gdscript
+extends CharacterBody2D
+
+@export var speed = 400
+
+var target = position
+
+func _input(event):
+	if event.is_action_pressed("click"):
+		target = get_global_mouse_position()
+
+func _physics_process(delta):
+	velocity = position.direction_to(target) * speed
+	# look_at(target)
+	if position.distance_to(target) > 10:
+		move_and_slide()
 ```
 
 # 28. **Cámara de seguimiento**
