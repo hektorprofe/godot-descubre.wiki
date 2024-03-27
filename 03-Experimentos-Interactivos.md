@@ -377,15 +377,200 @@ func _process(delta):
 # 24. **Cuerpos estáticos y rígidos**
 _Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos._
 
-# 25. **Colisiones con cuerpos y áreas**
+* En Godot 4.1, los nodos de "cuerpos" `StaticBody2D`, `RigidBody2D` y `CharacterBody2D` son elementos que interactúan con las físicas del juego. 
+* Sin embargo para que los cuerpos puedan detectar colisiones deben tener un `CollisionShape2D` o `CollisionPolygon2D` que defina su forma física. 
+* Cuando dos formas físicas se intersecan en el espacio dan lugar a una colisión que se maneja automáticamente dando lugar a rebotes y bloqueos de movimiento.
+* Godot nos permite capturar y responder a estas colisiones utilizando señales y sobrescribiendo el método `_physics_process(delta)` para implementar lógica personalizada.
+
+* Empecemos experimentando con los cuerpos estáticos `StaticBody2D` que sirven para representar objetos inamovibles a los que no les afectan las fuerzas externas, como por ejemplo suelos y paredes.
+* Vamos a crear un suelo usando un nodo `StaticBody2D` con un `Sprite2D` que puede ser un `PlaceHolderTexture` con un color establecido en el `Self Modulate` y una `CollisionShape2D`.
+* Si ejecutamos el juego veremos que no ocurre nada, el cuerpo estático se queda quieto.
+
+* Por otra parte los cuerpos rígidos `RigidBody2D` son movidos por el sistema de simulación de físicas en función de sus propiedades especificas o en su defecto utilizando los valores de configuración del proyecto.
+* Vamos a crear una caja con `RigidBody2D`, un `Sprite2D` y `CollisionShape2D`.
+* Si ejecutamos el juego, como por defecto a los `RigidBody2D` les afecta la gravedad pues cae sobre el piso.
+* Al trabajar con simulaciones de físicas los cuerpos tienden a comportarte con en la realidad.
+* Podemos experimentar creando una pendiente y observando la diferencia entre objetos deslizándose por ella y cambiando sus masas.
+* También es interesante crear algunos cuerpos circulares en forma de bola para observar su comportamiento.
+* Es posible añadir materiales físicos para extender aún más sus comportamientos, por ejemplo para modificar su fricción `friction` o el rebote `rebound`. 
+
+* Por último observemos como afecta cambiar de forma general la gravedad de todos los cuerpos al modificarla desde los ajustes del proyectos en el apartado `Físicas > 2D`.
+
+# 25. **Cuerpo de personaje**
+
+* El nodo `CharacterBody2D` es una adición introducida en Godot 4.0 que substituye los antiguos `KinematicBody2D`. 
+* Es una abstracción de un `RigidBody2D` diseñada específicamente para facilitar la creación de personajes que interactúan con el entorno de manera física pero controladas a través de scripts de código.
+* Ofrecen funcionalidades para implementar movimientos y comportamientos comunes de personajes, como caminar, saltar o colisionar con el entorno sin tener que manejar directamente las complejidades de la física.
+
+* Vamos a añadir un `CharacterBody2D` con un `Sprite2D` y un `CollisionShape2D`.
+* Por defecto a este cuerpo no le afecta nada, somos nosotros mediante código quienes debemos programar sus movimientos y colisiones. 
+* Hagamos un ejemplo muy sencillo para entender cómo funciona.
+* Los cuerpos rígidos se mueven internamente procesando un vector llamado `velocity`. Éste no solo almacena la velocidad de movimiento, sino también la dirección. Como un `CharacterBody2D` es una abstracción de un `RigidBody2D` se mueve de la misma manera:
+
+```gdscript
+extends CharacterBody2D
+
+func _ready(delta):
+    velocity = Vector2(50, 0) # Derecha 50 píxel por segundo
+```
+
+* Sin embargo no es suficiente con establecer el vector, también es necesario decirle que en cada ciclo de físicas Godot aplique la velocidad al cuerpo mediante la función `move_and_slice()`:
+
+```gdscript
+extends CharacterBody2D
+
+func _ready():
+    velocity = Vector2(50, 0) # Derecha 50 píxel por segundo
+
+func _physics_process(delta):
+    move_and_slide()
+```
+
+* Os habréis fijado que no estamos teniendo en cuenta `delta` para rectificar la velocidad, eso es porque ya se hace automáticamente en la función `move_and_slide()`, sin embargo hay una variante de esta función llamada `move_and_collide()` que requiere enviar el vector de velocidad que deseamos utilizar y sí requiere rectificarlo por delta:
+
+```gdscript
+extends CharacterBody2D
+
+func _ready():
+    velocity = Vector2(50, 0) # Derecha 50 píxel por segundo
+
+func _physics_process(delta):
+    # move_and_slide()
+    move_and_collide(velocity * delta)
+```
+
+* Algo que nos ofrecen ambas funciones es la posibilidad de detectar el nodo contra el que ocurre una colisión:
+
+```gdscript
+var collision = move_and_slide()
+if collision:
+    print("Colisión detectada")
+```
+
+* Pero ya hablaremos más adelante de colisiones más adelante, por ahora hagamos un experimento. 
+* Veamos cómo mover el `CharacterBody2D` hacia la posición donde hacemos clic con el ratón:
+
+```gdscript
+extends CharacterBody2D
+
+@export var speed = 200
+
+var target = position
+
+func _input(event):
+    if event.is_action_pressed("ui_click"):
+        target = get_global_mouse_position()
+        prints("Posición del clic", target)
+
+func _physics_process(delta):
+    # Como conseguimos la dirección a la posición de clic?
+    velocity = ????
+    move_and_slide()
+```
+
+* Los `Vector2` tienen muchos métodos útiles, uno de ellos es `direction_to` y devuelve el vector de dirección desde el propio vector hacia otro vector:
+
+```gdscript
+func _physics_process(delta):
+    velocity = position.direction_to(target) * speed  # new
+    move_and_slide()
+```
+
+* Listo, pero fijaros que cuando llega al destino se mueve constantemente.
+* Esto es porque nunca llega al punto concreto, siempre se pasa de largo debido a la velocidad.
+* Una forma de solucionarlo es comprobar si estamos suficiente cerca del destino y detener el movimiento:
+
+```gdscript
+func _physics_process(delta):
+    velocity = position.direction_to(target) * speed
+    if position.distance_to(target) > 10:
+        move_and_slide()
+```
+
+* Por último otra función que tenemos disponible es `look_at()`, ésta permite rotar el cuerpo en dirección a un `Vector2`:
+
+```gdscript
+func _physics_process(delta):
+    velocity = position.direction_to(target) * speed
+    if position.distance_to(target) > 10:
+        look_at(target)  # new
+        move_and_slide()
+```
+
+* Claro, aquí se genera un efecto raro porque el sprite rota sobre sí mismo al moverse a la izquierda, si por defecto el icono mirase a la derecha quedaría mejor. Solo tenemos que cambiar la rotación del sprite a 90º.
+
+![animation-gif](https://github.com/hcosta/godot-descubre/assets/748822/694b3d00-d4d3-4feb-9fc3-2ee6af6bc356)
+
+# 26. **Template de cuerpo de personaje**
+
+* En los nodos `CharacterBody2D`, Godot nos da la posibilidad de añadir un template de movimiento básico para un típico juego de plataformas 2D.
+* En esta práctica vamos a analizar el código de ese script para aprender más sobre el manejo de físicas:
+
+```gdscript
+extends CharacterBody2D
+
+# Definir constantes para la velocidad de movimiento y la velocidad de salto.
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
+# Obtener la gravedad de las configuraciones del proyecto para sincronizarla con los nodos RigidBody.
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+
+
+func _physics_process(delta):
+    # Añadir gravedad si el personaje no está en el suelo.
+    if not is_on_floor():
+        velocity.y += gravity * delta
+    # Manejar el salto. Se activa al presionar el botón asignado a "ui_accept" (por defecto, es la tecla 'Espacio' o 'Enter')    
+    # y solo si el personaje está tocando el suelo.
+    if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+        velocity.y = JUMP_VELOCITY
+
+    # Obtener la dirección de entrada del usuario y manejar el movimiento/desaceleración.
+    var direction = Input.get_axis("ui_left", "ui_right")
+    if direction:
+        velocity.x = direction * SPEED
+    else:
+        velocity.x = move_toward(velocity.x, 0, SPEED)
+
+    # Mover el personaje y deslizar sobre el suelo. Esta función automáticamente maneja colisiones y rebotes.
+    move_and_slide()
+```
+
+# 27. **Áreas de colisión**
 _Entender la diferencia entre las colisiones de cuerpos y áreas._
 
-# 26. **Cuerpo de personaje**
-_Aprender sobre el nodo que controla el cuerpo de personaje, las diferencias para un control cenital o lateral y como interactúa con los cuerpos y áreas por defecto._
+* Anteriormente hemos visto cómo detectar colisiones entre cuerpos desde un `CharacterBody2D`. 
+* ¿Pero y si queremos detectar colisiones sin influir en las físicas de los cuerpos? Pues para eso existen los nodos `Area2D`.
+* Una `Area2D` también necesita un `CollisionShape2D` o `CollisionPolygon2D` para establecer su espacio de detección.
+* Lo bueno es que pueden emitir señales como `body_entered(body: Node)` y `body_exited(body: Node)` para notificar la entrada y salida de cuerpos en su espacio.
+* Con ellas podemos disparar eventos como activar una trampa, abrir una puerta, cambiar el estado del juego o cualquier otro comportamiento sin influir en las físicas del cuerpo que interseca su espacio.
 
-# 27. **Nodo perseguidor**
-_Mover un nodo CharcaterBody2D en dirección hacia el mouse al clicar._
+```gdscript
+extends Area2D
 
+func _ready():
+  connect("body_entered", _on_body_entered)
+  connect("body_exited", _on_body_exited)
+
+func _on_body_entered(body: Node):
+  print("El área ha colisionado con el cuerpo: ", body.name)
+
+func _on_body_exited(body: Node):
+  print("El área ha dejado de colisionar con el cuerpo: ", body.name)
+```
+
+* Las áreas no sirven solo para detectar colisiones contra cuerpos sino que pueden modificar sus propiedades físicas mientras estos se encuentran en ellos.
+* Para ello podemos activar sus propiedades de `Space Override` a `Replace` y cambiar el eje de gravedad vertical a `-1`.
+* Cuando un cuerpo rígido entre en el área su gravedad se invertirá creando un efecto de rebotar en él:
+
+![animation2-gif](https://github.com/hcosta/godot-descubre/assets/748822/0c17044b-dcc7-4792-b115-517225807bf3)
+
+* Si tenemos el origen del área centrado y activamos la opción `Point` la gravedad se calculará respecto a ese punto, cambiando el comportamiento a una especie de oscilización a su alrededor:
+
+![animation3-gif](https://github.com/hcosta/godot-descubre/assets/748822/9a7e8fe9-5360-4fd5-9937-26ee4dda2b83)
+
+* Os animo a experimentar añadiendo más cuerpos a la escena y sobrescribiendo otras propiedades físicas. 
 # 28. **Cámara de seguimiento**
 _Configurar una cámara que siga al personaje y examinar sus propiedades._
 
