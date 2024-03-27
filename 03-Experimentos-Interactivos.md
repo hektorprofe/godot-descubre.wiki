@@ -404,7 +404,7 @@ Propiedades Importantes:
 * `Limit`: Establece los límites de la cámara para evitar que muestre áreas fuera de tu mundo de juego (como el vacío fuera de los bordes del nivel). Estos límites restringen hasta dónde puede moverse la cámara en las direcciones X e Y.
 * `Zoom`: Esta propiedad te permite ajustar el nivel de zoom de la cámara. Un valor de Vector2(1, 1) significa que no hay zoom. Valores más bajos acercan la cámara, mientras que valores más altos la alejan.
 
-# 29. **Contador simple**
+# 29. **Contador simple con input**
 _Imprimir en la consola el número de clics sobre un sprite._
 
 Primero nos aseguraremos de que el `Sprite2D` pueda detectar clics. Para ello, crearemos un nodo padre `Area2D` con el `Sprite2D` dentro y un nodo hermano de éste `CollisionShape2D`.
