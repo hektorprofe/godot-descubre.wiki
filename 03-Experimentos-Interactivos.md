@@ -351,155 +351,40 @@ _Descubrir el bug del movimiento diagonal y rectificar la velocidad._
 Cuando implementas movimiento diagonal en un videojuego utilizando los métodos comunes de sumar las velocidades horizontal y vertical, a menudo encuentras un "bug" no intencionado donde el movimiento diagonal es más rápido que el movimiento horizontal o vertical por sí solos. Esto se debe a que al moverse diagonalmente, en realidad estás sumando los vectores de movimiento horizontal y vertical, resultando en un vector con una magnitud mayor que los vectores individuales. Para "rectificar" este aumento de velocidad y hacer que el movimiento diagonal sea consistente con el movimiento en un solo eje, necesitas normalizar el vector de velocidad y luego multiplicarlo por la velocidad deseada.
 
 ```gdscript
-extends CharacterBody2D
+extends Sprite2D
 
-# Velocidad del personaje
-var speed = 200
-# Dirección actual basada en la última tecla presionada
-var current_direction = Vector2.ZERO
+@export var speed : int = 200
 
-func _physics_process(delta):
-    # Resetear la dirección si se acaba de presionar una tecla de movimiento
-    var direction_pressed = Vector2.ZERO
-    
-    if Input.is_action_just_pressed("ui_right"):
+func _process(delta):
+    var direction_pressed : Vector2
+     
+    if Input.is_action_pressed("ui_right"):
         direction_pressed.x += 1
-    if Input.is_action_just_pressed("ui_left"):
+    if Input.is_action_pressed("ui_left"):
         direction_pressed.x -= 1
-    if Input.is_action_just_pressed("ui_down"):
-        direction_pressed.y += 1
-    if Input.is_action_just_pressed("ui_up"):
+    if Input.is_action_pressed("ui_up"):
         direction_pressed.y -= 1
-
-    # Si se detectó una nueva dirección, actualizar la dirección actual
-    if direction_pressed != Vector2.ZERO:
-        current_direction = direction_pressed.normalized()
-
-    # Calcular la velocidad y mover el personaje
-    var velocity = current_direction * speed
-    move_and_slide(velocity)
+    if Input.is_action_pressed("ui_down"):
+        direction_pressed.y += 1
+	
+    var direccion_normalizada = direction_pressed.normalized()
+    var longitud_direccion = sqrt(direccion_normalizada.x ** 2 + direccion_normalizada.y ** 2)
+    print(longitud_direccion)
+		
+    position += direccion_normalizada * speed * delta
 ```
 
 # 24. **Cuerpos estáticos y rígidos**
 _Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos._
 
-**Configurar el Proyecto y la Escena**
-
-- **Crear una nueva escena en Godot** y configurarla como la escena principal.
-- **Asegurarse** de que el proyecto tenga activada la física 2D en las configuraciones del proyecto.
-
-**Agregar un Cuerpo Estático**
-
-1. **Crear un nodo `StaticBody2D`** que actúe como el suelo.
-2. **Añadirle un nodo hijo `CollisionShape2D`** para definir su forma física. Para un suelo, una forma rectangular es adecuada.
-3. **Configurar el `StaticBody2D`** para que se sitúe en la parte inferior de la escena.
-
-**Agregar un Cuerpo Rígido**
-
-1. **Crear un nodo `RigidBody2D`** que actuará como un objeto que cae bajo la influencia de la gravedad.
-2. **Añadir un `CollisionShape2D` como hijo** para definir su forma física. Puede ser un círculo o un rectángulo, según prefieras.
-3. **Establecer las propiedades de masa, fricción, y rebote** del `RigidBody2D` para ver cómo afectan su comportamiento al interactuar con el suelo.
-
-**Configurar la Gravedad**
-
-- **Ajustar la gravedad del proyecto** desde las configuraciones del proyecto bajo la categoría de físicas 2D, o
-- **Modificar la gravedad específicamente para el `RigidBody2D`** mediante sus propiedades.
-
 # 25. **Colisiones con cuerpos y áreas**
 _Entender la diferencia entre las colisiones de cuerpos y áreas._
-
-En Godot 4.1, los "cuerpos" (`StaticBody2D`, `RigidBody2D` y `CharacterBody2D`) son elementos que interactúan con las físicas del juego. Para detectar colisiones cada cuerpo debe tener un `CollisionShape2D` o `CollisionPolygon2D` asignado que define su forma física. La colisión ocurre cuando estas formas físicas se intersectan en el espacio de juego. La respuesta física (como rebote o bloqueo) se maneja automáticamente basándose en las propiedades físicas configuradas en los cuerpos. Los desarrolladores pueden capturar y responder a estas colisiones utilizando señales o sobrescribiendo métodos como `_physics_process(delta)` para implementar lógica personalizada.
-
-Las "áreas" (`Area2D`) sirven para detectar la presencia de cuerpos dentro de un espacio definido, pero no afectan sus propiedades físicas directamente. Al igual que con los cuerpos, una `Area2D` debe tener un `CollisionShape2D` o `CollisionPolygon2D` para establecer su espacio de detección.
-A diferencia de los cuerpos, las áreas detectan la presencia de cuerpos sin generar una respuesta física automática. Las áreas emiten señales como `body_entered(body: Node)` y `body_exited(body: Node)` para notificar la entrada y salida de cuerpos. Estas señales pueden ser conectadas a métodos personalizados en el script del área para ejecutar acciones específicas, como activar trampas, cambiar el estado del juego, o cualquier otro comportamiento deseado sin influir en las físicas del cuerpo que entra en el área.
-
-```gdscript
-extends Area2D
-
-func _ready():
-    # Asegúrate de conectar las señales para detectar áreas y cuerpos entrando.
-    connect("area_entered", self, "_on_CollisionArea_area_entered")
-    connect("body_entered", self, "_on_CollisionArea_body_entered")
-
-# Colisiones contra áreas
-func _on_CollisionArea_area_entered(area):
-    # Detección a partir del nombre del nodo
-    if area.name == "MovingObject":
-        print("El objeto en movimiento ha entrado en la zona de colisión.")
-
-# Colisiones contra cuerpos
-func _on_CollisionArea_body_entered(body):
-    if "Wall" in body.get_groups():
-        print("Un StaticBody2D del grupo Wall ha sido tocado.")
-```
 
 # 26. **Cuerpo de personaje**
 _Aprender sobre el nodo que controla el cuerpo de personaje, las diferencias para un control cenital o lateral y como interactúa con los cuerpos y áreas por defecto._
 
-El nodo `CharacterBody2D` es una adición relativamente nueva en Godot (introducida en Godot 4.0), diseñado específicamente para facilitar la creación de personajes que interactúan con el entorno de manera física, especialmente en juegos 2D. Este nodo es una abstracción sobre los `RigidBody2D`, ofreciendo funcionalidades específicas que hacen más sencilla la implementación de movimientos y comportamientos comunes de personajes, como caminar, saltar, colisionar con el entorno, etc., sin tener que manejar directamente las complejidades de la física.
-
-* Movimiento y Colisión: Proporciona métodos para mover el personaje mientras se manejan automáticamente las colisiones con el entorno. Esto simplifica significativamente el código necesario para, por ejemplo, caminar por un terreno irregular o interactuar con objetos en el juego.
-* Snap y Deslizamiento (Sliding): Permite que el personaje "se adhiera" al suelo, lo que es especialmente útil para escenarios con pendientes y para mantener la consistencia en la gravedad y el salto. Además, facilita el manejo de movimientos en pendientes, permitiendo que el personaje se deslice hacia abajo si es necesario.
-* Salto y Gravedad: Incluye funcionalidades para implementar el salto del personaje de manera más intuitiva, permitiendo ajustar fácilmente la gravedad y la potencia del salto, lo que da una mayor flexibilidad para diferentes estilos de juego.
-* Detección de Piso y Techo: Ofrece propiedades y señales para detectar cuando el personaje está en contacto con el suelo o un techo, lo que puede ser muy útil para modificar el comportamiento del personaje, como evitar que salte cuando está en el aire.
-* Personalización de la Física: Aunque maneja muchas interacciones físicas automáticamente, CharacterBody2D permite una amplia personalización, incluyendo la fricción, rebote, y más, permitiendo ajustar el comportamiento físico del personaje a las necesidades específicas del juego.
-
-Cuando creas un nuevo script en Godot y lo asocias a un nodo CharacterBody2D existe la posibilidad de añadir un template de movimiento básico como el siguiente:
-
-```gdscript
-extends CharacterBody2D
-
-# Definir constantes para la velocidad de movimiento y la velocidad de salto.
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-
-# Obtener la gravedad de las configuraciones del proyecto para sincronizarla con los nodos RigidBody.
-var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-
-func _physics_process(delta):
-    # Añadir gravedad si el personaje no está en el suelo.
-    if not is_on_floor():
-        velocity.y += gravity * delta
-
-    # Manejar el salto. Se activa al presionar el botón asignado a "ui_accept" (por defecto, es la tecla 'Espacio' o 'Enter')
-    # y solo si el personaje está tocando el suelo.
-    if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-        velocity.y = JUMP_VELOCITY  # Aplicar la velocidad de salto
-
-    # Obtener la dirección de entrada del usuario y manejar el movimiento/desaceleración.
-    # Como buena práctica, se deben reemplazar las acciones de UI con acciones personalizadas de juego.
-    var direction = Input.get_axis("ui_left", "ui_right")
-    if direction:
-        # Si hay entrada del usuario, mover en esa dirección multiplicando por la constante SPEED.
-        velocity.x = direction * SPEED
-    else:
-        # Si no hay entrada, desacelerar gradualmente hasta detenerse.
-        velocity.x = move_toward(velocity.x, 0, SPEED)
-
-    # Mover el personaje y deslizar sobre el suelo. Esta función automáticamente maneja colisiones y rebotes.
-    move_and_slide(velocity, Vector2.UP)
-```
-
 # 27. **Nodo perseguidor**
 _Mover un nodo CharcaterBody2D en dirección hacia el mouse al clicar._
-
-```gdscript
-extends CharacterBody2D
-
-@export var speed = 400
-
-var target = position
-
-func _input(event):
-	if event.is_action_pressed("click"):
-		target = get_global_mouse_position()
-
-func _physics_process(delta):
-	velocity = position.direction_to(target) * speed
-	# look_at(target)
-	if position.distance_to(target) > 10:
-		move_and_slide()
-```
 
 # 28. **Cámara de seguimiento**
 _Configurar una cámara que siga al personaje y examinar sus propiedades._
