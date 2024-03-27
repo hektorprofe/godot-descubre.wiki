@@ -1,6 +1,6 @@
-# 43. **Atrapar Objetos**
+# 43. **Evitar la Lluvia de Objetos**
 
-_Crear una mecánica simple donde se deben atrapar objetos que caen._
+_Crear una mecánica donde un Sprite debe esquivar objetos que caen del cielo._
 
 # 44. **Generador de Obstáculos**
 
@@ -34,9 +34,9 @@ _Crear una mecánica de laberinto simple donde el jugador navega para alcanzar u
 
 _Crear una mecánica que involucre plataformas que se inclinan basadas en el peso del jugador._
 
-# 52. **Evitar la Lluvia de Objetos**
+# 52. **Atrapar Objetos**
 
-_Crear una mecánica donde un Sprite debe esquivar objetos que caen del cielo._
+_Crear una mecánica simple donde se deben atrapar objetos que caen._
 
 # 53. **Disparos Simplificados**
 
