@@ -2,7 +2,7 @@ Escena con nombre `SandboxInterface.tscn` y los scripts en un directorio `script
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
-# 61. **Botón que Cambia de Color** 
+# 43. **Botón que Cambia de Color** 
 
 _Crear un botón que cambie de color cada vez que se hace clic en él._
 
@@ -25,7 +25,7 @@ func _on_Button_pressed():
     self.self_modulate = colors[current_color_index]  # no afecta a los hijos
 ```
 
-# 62. **Contador de Clics**
+# 44. **Contador de Clics**
 
 _Usar un Label para mostrar cuántas veces se ha hecho clic en un botón._
 
@@ -54,7 +54,7 @@ func _on_Button_pressed():
     get_node("../Label").text = "Clics: " + str(click_count)            # Acceso relativo
 ```
 
-# 63. **Slider de Tamaño**
+# 45. **Slider de Tamaño**
 
 _Ajustar el tamaño de un Sprite usando un Slider._
 
@@ -83,7 +83,7 @@ func _on_Slider_value_changed(value):
     get_node("../Icon").scale = Vector2(value, value)            # Acceso relativo
 ```
 
-# 64. **Menú de Selección con OptionButton**
+# 46. **Menú de Selección con OptionButton**
 
 _Elegir entre varias opciones de un menú desplegable y mostrar la selección en un Label._
 
@@ -104,7 +104,7 @@ func _on_OptionButton_item_selected(index):
     label.text = self.get_item_text(index)
 ```
 
-# 65. **Selector de Fecha con SpinBox**
+# 47. **Selector de Fecha con SpinBox**
 
 _Implementar un selector de fecha simple usando nodos SpinBox._
 
@@ -125,62 +125,62 @@ func actualizar(value):
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/dec9ae22-ef61-4eef-bdc2-fd4ac0ddcd29)
 
-# 66. **Pantalla de Inicio con TextureButton**
+# 48. **Pantalla de Inicio con TextureButton**
 
 Crear una pantalla de inicio con botones que tienen imágenes.
 
-# 67. **Barra de Progreso de Carga**
+# 49. **Barra de Progreso de Carga**
 
 Simular una barra de progreso que se llena al presionar un botón.
 
-# 68. **Tablas de Puntuaciones con ItemList**
+# 50. **Tablas de Puntuaciones con ItemList**
 
 Mostrar una lista de puntuaciones altas en pantalla.
 
-# 69. **Formulario de Entrada de Datos**
+# 51. **Formulario de Entrada de Datos**
 
 Recoger información del usuario con LineEdit y mostrarla en pantalla.
 
-# 70. **Animaciones de UI con AnimationPlayer**
+# 52. **Animaciones de UI con AnimationPlayer**
 
 Crear una animación para la aparición de un menú.
 
-# 71. **Cambio Dinámico de Escenas**
+# 53. **Cambio Dinámico de Escenas**
 
 Usar botones para cambiar entre múltiples escenas.
 
-# 72. **Popup de Información**
+# 54. **Popup de Información**
 
 Mostrar una ventana emergente con información o ayuda.
 
-# 73. **Ajustes de Sonido con HSlider**
+# 55. **Ajustes de Sonido con HSlider**
 
 Controlar el volumen del juego con un deslizador horizontal.
 
-# 74. **Selector de Personajes con TextureRect**
+# 56. **Selector de Personajes con TextureRect**
 
 Elegir un personaje de varios mostrados en pantalla.
 
-# 75. **Navegación con TabContainer**
+# 57. **Navegación con TabContainer**
 
 Usar pestañas para cambiar entre diferentes pantallas de configuración o menús.
 
-# 76. **Visualización de Imágenes con Sprite**
+# 58. **Visualización de Imágenes con Sprite**
 
 Mostrar y cambiar imágenes en respuesta a la interacción del usuario.
 
-# 77. **Tutorial Paso a Paso**
+# 59. **Tutorial Paso a Paso**
 
 Crear una serie de pantallas de tutorial que el usuario puede avanzar.
 
-# 78. **Menú Pausa**
+# 60. **Menú Pausa**
 
 Implementar un menú de pausa que detiene el tiempo de juego y muestra opciones.
 
-# 79. **Estrellas de Calificación**
+# 61. **Estrellas de Calificación**
 
 Permitir a los usuarios calificar con estrellas y mostrar la calificación promedio.
 
-# 80. **Vista de Cuadrícula de Elementos**
+# 62. **Vista de Cuadrícula de Elementos**
 
 Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
