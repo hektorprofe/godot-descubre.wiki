@@ -2,7 +2,7 @@ Escena con nombre `SandboxEffects.tscn` y los scripts en un directorio `scripts/
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
-# 81. **Efecto Parallax para Fondos**
+# 63. **Efecto Parallax para Fondos**
 
 _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
@@ -52,7 +52,7 @@ func _process(delta):
     scroll_offset += parallax_speed * delta
 ```
 
-# 82. **Efecto de Lluvia**
+# 64. **Efecto de Lluvia**
 
 _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.com/watch?v=p4z_j3dS5ds](https://www.youtube.com/watch?v=p4z_j3dS5ds)_
 
@@ -78,7 +78,7 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/de3e9c2f-c328-4b9d-b71c-b33cf7df5c38)
 
-# 83. **Efecto de Humo**
+# 65. **Efecto de Humo**
 
 _Simular humo ascendente desde una chimenea._
 
@@ -105,7 +105,7 @@ _Simular humo ascendente desde una chimenea._
     * Time > Lifetime: `2`
     * Preprocess > Lifetime: `2`
 
-# 84. **Efecto de Fuego**
+# 66. **Efecto de Fuego**
 
 _Configurar partículas para simular el fuego de una antorcha._
 
@@ -142,7 +142,7 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Time > Lifetime: `1.1`
     * Preprocess > Lifetime: `5`
 
-# 85. **Efecto Estrella Fugaz**
+# 67. **Efecto Estrella Fugaz**
 
 _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
@@ -203,76 +203,76 @@ func _process(delta: float) -> void:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/330bbc27-27a3-4c72-8546-37da319747fe)
 * Cuanto más rápido se mueva la estrella, más largo será el rastro.
 
-# 86. **Explosión al Golpear**
+# 68. **Explosión al Golpear**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
-# 87. **Burbujas Flotantes**
+# 69. **Burbujas Flotantes**
 
 Generar burbujas que suben por la pantalla.
 
-# 88. **Efecto de Teletransporte**
+# 70. **Efecto de Teletransporte**
 nodo 
 ```gdscript
 ```
 
-# 86. **Explosión al Golpear**
+# 71. **Explosión al Golpear**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
-087. **Burbujas Flotantes**
+# 72. **Burbujas Flotantes**
 
 Generar burbujas que suben por la pantalla.
 
-# 88. **Efecto de Teletransporte**
+# 73. **Efecto de Teletransporte**
 
 Usar partículas para si
 Usar partículas para simular un personaje que se teletransporta.
 
-# 89. **Luz Mágica**
+# 74. **Luz Mágica**
 
 Crear un haz de luz mágico con partículas brillantes.
 
-# 90. **Cascada**
+# 75. **Cascada**
 
 Simular el flujo de agua con partículas.
 
-# 91. **Suavizado de Movimiento con Tween**
+# 76. **Suavizado de Movimiento con Tween**
 
 Aplicar movimiento suave a un objeto que se desplaza.
 
-# 92. **Transiciones de Color con Tween**
+# 77. **Transiciones de Color con Tween**
 
 Cambiar el color de un fondo o Sprite gradualmente.
 
-# 93. **Efecto de Latido**
+# 78. **Efecto de Latido**
 
 Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
 
-# 94. **Rotación Continua**
+# 79. **Rotación Continua**
 
 Rotar un objeto indefinidamente con animación suave.
 
-# 95. **Animación de Apertura de Puerta**
+# 80. **Animación de Apertura de Puerta**
 
 Usar Tween para simular una puerta que se abre.
 
-# 96. **Movimiento Parabólico**
+# 81. **Movimiento Parabólico**
 
 Simular el lanzamiento de un objeto con una trayectoria parabólica.
 
-# 97. **Efecto de Desvanecimiento**
+# 82. **Efecto de Desvanecimiento**
 
 Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 
-# 98. **Animación de Ola**
+# 83. **Animación de Ola**
 
 Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
 
-# 99. **Efecto de Rebote**
+# 84. **Efecto de Rebote**
 
 Hacer que un objeto rebote cuando toca los bordes de la pantalla.
 
-# 100. **Gravedad Artificial**
+# 85. **Gravedad Artificial**
 
 Simular gravedad afectando a partículas o Sprites para que caigan hacia un punto.
