@@ -378,6 +378,7 @@ func _process(delta):
 _Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros conceptos._
 
 * Durante las próximas lecciones vamos a aprender sobre el manejo de físicas.
+* Pero antes vamos a hacer limpieza guardando estos nodos como escenas en su propio subdirectorio `SandboxInteractivo`.
 * En Godot 4 o superior, los nodos de "cuerpos" `StaticBody2D`, `RigidBody2D` y `CharacterBody2D` son elementos que interactúan con las físicas del juego. 
 * Sin embargo para que los cuerpos puedan detectar colisiones deben tener un `CollisionShape2D` o `CollisionPolygon2D` que defina su forma física. 
 * Cuando dos formas físicas se intersecan en el espacio dan lugar a una colisión que se maneja automáticamente dando lugar a rebotes y bloqueos de movimiento.
