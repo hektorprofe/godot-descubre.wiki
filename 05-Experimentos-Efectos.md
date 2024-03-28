@@ -237,42 +237,30 @@ Crear un haz de luz mágico con partículas brillantes.
 
 Simular el flujo de agua con partículas.
 
-# 76. **Suavizado de Movimiento con Tween**
-
-Aplicar movimiento suave a un objeto que se desplaza.
-
-# 77. **Transiciones de Color con Tween**
-
-Cambiar el color de un fondo o Sprite gradualmente.
-
-# 78. **Efecto de Latido**
+# 76. **Efecto de Latido**
 
 Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
 
-# 79. **Rotación Continua**
-
-Rotar un objeto indefinidamente con animación suave.
-
-# 80. **Animación de Apertura de Puerta**
+# 77. **Animación de Apertura de Puerta**
 
 Usar Tween para simular una puerta que se abre.
 
-# 81. **Movimiento Parabólico**
+# 78. **Movimiento Parabólico**
 
 Simular el lanzamiento de un objeto con una trayectoria parabólica.
 
-# 82. **Efecto de Desvanecimiento**
+# 79. **Efecto de Desvanecimiento**
 
 Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 
-# 83. **Animación de Ola**
+# 80. **Animación de Ola**
 
 Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
 
-# 84. **Efecto de Rebote**
+# 81. **Efecto de Rebote**
 
 Hacer que un objeto rebote cuando toca los bordes de la pantalla.
 
-# 85. **Gravedad Artificial**
+# 82. **Gravedad Artificial**
 
 Simular gravedad afectando a partículas o Sprites para que caigan hacia un punto.
