@@ -392,7 +392,7 @@ _Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros 
 * Si ejecutamos el juego, como por defecto a los `RigidBody2D` les afecta la gravedad pues cae sobre el piso.
 * Al trabajar con simulaciones de físicas los cuerpos tienden a comportarte con en la realidad.
 * Podemos experimentar creando una pendiente y observando la diferencia entre objetos deslizándose por ella y cambiando sus masas.
-* También es interesante crear algunos cuerpos circulares en forma de bola para observar su comportamiento.
+* También es interesante crear algunos cuerpos circulares en forma de bola para observar su comportamiento. Os adjunto un sprite con un icono redondo para hacer unas pruebas.
 * Es posible añadir materiales físicos para extender aún más sus comportamientos, por ejemplo para modificar su fricción `friction` o el rebote `rebound`. 
 
 * Por último observemos como afecta cambiar de forma general la gravedad de todos los cuerpos al modificarla desde los ajustes del proyectos en el apartado `Físicas > 2D`.
