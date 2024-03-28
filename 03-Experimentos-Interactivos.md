@@ -381,7 +381,7 @@ _Aprender sobre los objetos físicos estáticos y rígidos, la gravedad y otros 
 * En Godot 4 o superior, los nodos de "cuerpos" `StaticBody2D`, `RigidBody2D` y `CharacterBody2D` son elementos que interactúan con las físicas del juego. 
 * Sin embargo para que los cuerpos puedan detectar colisiones deben tener un `CollisionShape2D` o `CollisionPolygon2D` que defina su forma física. 
 * Cuando dos formas físicas se intersecan en el espacio dan lugar a una colisión que se maneja automáticamente dando lugar a rebotes y bloqueos de movimiento.
-* Godot nos permite capturar y responder a estas colisiones utilizando señales y sobrescribiendo el método `_physics_process(delta)` para implementar lógica personalizada.
+* Godot nos permite capturar y responder a estas colisiones utilizando señales como `on_body_entered` y `on_body_exited` o sobrescribiendo el método `_physics_process(delta)` para implementar lógica personalizada.
 
 * Empecemos experimentando con los cuerpos estáticos `StaticBody2D` que sirven para representar objetos inamovibles a los que no les afectan las fuerzas externas, como por ejemplo suelos y paredes.
 * Vamos a crear un suelo usando un nodo `StaticBody2D` con un `Sprite2D` que puede ser un `PlaceHolderTexture` con un color establecido en el `Self Modulate` y una `CollisionShape2D`.
