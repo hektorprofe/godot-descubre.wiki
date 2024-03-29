@@ -52,97 +52,7 @@ func _process(delta):
     scroll_offset += parallax_speed * delta
 ```
 
-# 64. **Efecto de Lluvia**
-
-_Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.com/watch?v=p4z_j3dS5ds](https://www.youtube.com/watch?v=p4z_j3dS5ds)_
-
-![vfx2](https://github.com/hcosta/godot-descubre/assets/748822/3118f3d7-d5f5-4666-b0bb-28d128f1eaed)
-
-* Añadimos un fondo y unas nubes para crear un poco de escenografía.
-* Añadir `GPUParticles2D`: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia;
-    * `Amount`: Número de partículas activas `500`.
-    * `Time > Lifetime`: Segundos de vida `1.5`.
-* Crear un `ParticlesMaterial` para `ProcessMaterial`: En la propiedad Process Material del nodo GPUParticles2D, crea un nuevo ParticlesMaterial.
-
-![image](https://github.com/hcosta/godot-descubre/assets/748822/f4c98929-f080-4158-be3a-98a28c66f1e9)
-
-* Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario: SPRITE (![gota](https://github.com/hcosta/godot-descubre/assets/748822/d39f5463-c8ca-4bf9-91b4-d14e702b2e39))
-
-![image](https://github.com/hcosta/godot-descubre/assets/748822/00bab06a-7a2e-494f-a37b-dda71ed9ec20)
-
-* Activamos el alineamiento Y para que la gota apunte en dirección hacia donde cae:
-
-![image](https://github.com/hcosta/godot-descubre/assets/748822/72116407-b332-40a9-911b-09e84994077f)
-
-* Acabamos de pulir las configuraciones con la textura, como el escalado de la partícula si lo deseamos.
-
-![image](https://github.com/hcosta/godot-descubre/assets/748822/de3e9c2f-c328-4b9d-b71c-b33cf7df5c38)
-
-# 65. **Efecto de Humo**
-
-_Simular humo ascendente desde una chimenea._
-
-![vfx3](https://github.com/hcosta/godot-descubre/assets/748822/e7500704-3a06-400f-9f11-fa66de5c2103)
-
-* La escena está formado por un cielo de fondo, una chimenea y el sistema de partículas:
-    * ![chimenea](https://github.com/hcosta/godot-descubre/assets/748822/19746db4-2748-4ef3-b060-5b8cd841d161)
-* Amount: `200`
-* Process material:
-    * Particle Flags: `Align Y`
-    * Spawn > Position > Emission Shape Scale: `7 1 1`
-    * Spawn > Position > Emission Shape: `Box`
-    * Spawn > Velocity > Direction: `0 -1 0`
-    * Spawn > Velocity > Spread: `10`
-    * Spawn > Velocity > Initial Velocity Min: `50`
-    * Spawn > Velocity > Initial Velocity Max: `70`
-    * Accelerations > Gravity: `0 0 0`
-    * Display > Scale > Scale Min: `12`
-    * Display > Scale > Scale Max: `15`
-    * Display > Scale > Scale Curve:
-        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/c9083efd-d8de-4846-aee3-c7c846e45ec1)
-    * Display > Color Curves > Color Ramp: (`#191919`, `#5c5c5c`, `#747474ae`): 
-        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/20d8137b-f9a9-416a-b3ad-5a4ab542fc58)
-    * Time > Lifetime: `2`
-    * Preprocess > Lifetime: `2`
-
-# 66. **Efecto de Fuego**
-
-_Configurar partículas para simular el fuego de una antorcha._
-
-![vfx4](https://github.com/hcosta/godot-descubre/assets/748822/2684a566-bfe7-4b5b-bf64-89347f293388)
-
-* La escena está formado por un color oscuro de fondo, la antorcha, una sombra y el sistema de partículas:
-    * ![antocha](https://github.com/hcosta/godot-descubre/assets/748822/cbd7ef11-62e2-435f-aa2e-ec72b50431e3)
-* Amount: `250`
-* Process material:
-    * Particle Flags: `Align Y`
-    * Spawn > Position > Emission Shape Scale: `1 1 1`
-    * Spawn > Position > Emission Shape: `Box`
-    * Spawn > Velocity > Direction: `0 -1 0`
-    * Spawn > Velocity > Spread: `45`
-    * Spawn > Velocity > Initial Velocity Min: `0`
-    * Spawn > Velocity > Initial Velocity Max: `0`
-    * Accelerations > Gravity: `0 -98 0`
-    * Display > Scale > Scale Min: `5`
-    * Display > Scale > Scale Max: `7`
-    * Display > Scale > Scale Curve:
-        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/c6582666-4b99-4636-b924-b011e88db79c)
-    * Display > Color Curves > Color Ramp: (`#ffffff51`, `#ffbf00`, `#f35a17`, `#e70000`, `#e7000000`): 
-        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/d665cc8c-d8c5-4d8f-baf8-649cb3215edb)
-    * Turbulence: `Enabled`
-    * Turbulence > Noise Strength: `2`
-    * Turbulence > Noise Scale: `1`
-    * Turbulence > Noise Speed Random: `0.7`
-    * Turbulence > Influence Min: `0.1`
-    * Turbulence > Influence Max: `0.3`
-    * Turbulence > Initial Displacement Min: `-30`
-    * Turbulence > Initial Displacement Min: `3`
-    * Turbulence > Influence over Time:
-        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/dd29d3b1-cc6a-437f-86ec-5a3a4e98791d)
-    * Time > Lifetime: `1.1`
-    * Preprocess > Lifetime: `5`
-
-# 67. **Efecto Cielo Estrellado**
+# 64. **Efecto Cielo Estrellado**
 
 _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
@@ -163,7 +73,7 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
         * Time > Lifetime: `60`
         * Time > Preprocess: `60`
 
-# 68. **Efecto Estrella Fugaz**
+# 65. **Efecto Estrella Fugaz**
 
 * La escena está formado por un fondo oscuro con partículas a modo de estrellas lejanas y una estrella amarilla con estela.
     * ![star](https://github.com/hcosta/godot-descubre/assets/748822/ce1740db-0348-4444-9052-a3d2da7df17c)
@@ -206,6 +116,96 @@ func _process(delta: float) -> void:
     * Fill > Gradient (`ffff0093`, `ffff00`):
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/330bbc27-27a3-4c72-8546-37da319747fe)
 * Cuanto más rápido se mueva la estrella, más largo será el rastro.
+
+# 66. **Efecto de Lluvia**
+
+_Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.com/watch?v=p4z_j3dS5ds](https://www.youtube.com/watch?v=p4z_j3dS5ds)_
+
+![vfx2](https://github.com/hcosta/godot-descubre/assets/748822/3118f3d7-d5f5-4666-b0bb-28d128f1eaed)
+
+* Añadimos un fondo y unas nubes para crear un poco de escenografía.
+* Añadir `GPUParticles2D`: En tu escena, añade un nodo GPUParticles2D para el efecto de lluvia;
+    * `Amount`: Número de partículas activas `500`.
+    * `Time > Lifetime`: Segundos de vida `1.5`.
+* Crear un `ParticlesMaterial` para `ProcessMaterial`: En la propiedad Process Material del nodo GPUParticles2D, crea un nuevo ParticlesMaterial.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/f4c98929-f080-4158-be3a-98a28c66f1e9)
+
+* Asignar Textura: En el ParticlesMaterial bajo el Process Material, puedes asignar una textura a las partículas. Para la lluvia, una textura de gota de agua simple funcionará bien. Asegúrate de ajustar la propiedad Scale para cambiar el tamaño de las partículas según sea necesario: SPRITE (![gota](https://github.com/hcosta/godot-descubre/assets/748822/d39f5463-c8ca-4bf9-91b4-d14e702b2e39))
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/00bab06a-7a2e-494f-a37b-dda71ed9ec20)
+
+* Activamos el alineamiento Y para que la gota apunte en dirección hacia donde cae:
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/72116407-b332-40a9-911b-09e84994077f)
+
+* Acabamos de pulir las configuraciones con la textura, como el escalado de la partícula si lo deseamos.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/de3e9c2f-c328-4b9d-b71c-b33cf7df5c38)
+
+# 67. **Efecto de Humo**
+
+_Simular humo ascendente desde una chimenea._
+
+![vfx3](https://github.com/hcosta/godot-descubre/assets/748822/e7500704-3a06-400f-9f11-fa66de5c2103)
+
+* La escena está formado por un cielo de fondo, una chimenea y el sistema de partículas:
+    * ![chimenea](https://github.com/hcosta/godot-descubre/assets/748822/19746db4-2748-4ef3-b060-5b8cd841d161)
+* Amount: `200`
+* Process material:
+    * Particle Flags: `Align Y`
+    * Spawn > Position > Emission Shape Scale: `7 1 1`
+    * Spawn > Position > Emission Shape: `Box`
+    * Spawn > Velocity > Direction: `0 -1 0`
+    * Spawn > Velocity > Spread: `10`
+    * Spawn > Velocity > Initial Velocity Min: `50`
+    * Spawn > Velocity > Initial Velocity Max: `70`
+    * Accelerations > Gravity: `0 0 0`
+    * Display > Scale > Scale Min: `12`
+    * Display > Scale > Scale Max: `15`
+    * Display > Scale > Scale Curve:
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/c9083efd-d8de-4846-aee3-c7c846e45ec1)
+    * Display > Color Curves > Color Ramp: (`#191919`, `#5c5c5c`, `#747474ae`): 
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/20d8137b-f9a9-416a-b3ad-5a4ab542fc58)
+    * Time > Lifetime: `2`
+    * Preprocess > Lifetime: `2`
+
+# 68. **Efecto de Fuego**
+
+_Configurar partículas para simular el fuego de una antorcha._
+
+![vfx4](https://github.com/hcosta/godot-descubre/assets/748822/2684a566-bfe7-4b5b-bf64-89347f293388)
+
+* La escena está formado por un color oscuro de fondo, la antorcha, una sombra y el sistema de partículas:
+    * ![antocha](https://github.com/hcosta/godot-descubre/assets/748822/cbd7ef11-62e2-435f-aa2e-ec72b50431e3)
+* Amount: `250`
+* Process material:
+    * Particle Flags: `Align Y`
+    * Spawn > Position > Emission Shape Scale: `1 1 1`
+    * Spawn > Position > Emission Shape: `Box`
+    * Spawn > Velocity > Direction: `0 -1 0`
+    * Spawn > Velocity > Spread: `45`
+    * Spawn > Velocity > Initial Velocity Min: `0`
+    * Spawn > Velocity > Initial Velocity Max: `0`
+    * Accelerations > Gravity: `0 -98 0`
+    * Display > Scale > Scale Min: `5`
+    * Display > Scale > Scale Max: `7`
+    * Display > Scale > Scale Curve:
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/c6582666-4b99-4636-b924-b011e88db79c)
+    * Display > Color Curves > Color Ramp: (`#ffffff51`, `#ffbf00`, `#f35a17`, `#e70000`, `#e7000000`): 
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/d665cc8c-d8c5-4d8f-baf8-649cb3215edb)
+    * Turbulence: `Enabled`
+    * Turbulence > Noise Strength: `2`
+    * Turbulence > Noise Scale: `1`
+    * Turbulence > Noise Speed Random: `0.7`
+    * Turbulence > Influence Min: `0.1`
+    * Turbulence > Influence Max: `0.3`
+    * Turbulence > Initial Displacement Min: `-30`
+    * Turbulence > Initial Displacement Min: `3`
+    * Turbulence > Influence over Time:
+        * ![image](https://github.com/hcosta/godot-descubre/assets/748822/dd29d3b1-cc6a-437f-86ec-5a3a4e98791d)
+    * Time > Lifetime: `1.1`
+    * Preprocess > Lifetime: `5`
 
 # 69. **Efecto de Teletransporte**
 
