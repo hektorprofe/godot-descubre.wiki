@@ -16,7 +16,7 @@ _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
 
-# 02. **Explorar Administrador Proyectos**
+# 02. **Administrador de Proyectos**
 
 _Aprender a nombrarlo y seleccionar un directorio._
 
@@ -101,7 +101,7 @@ _Practicar el guardado y carga de escenas._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/4b893323-7ed6-441d-ad17-120ba0ab0538)
 
-# 07. **Explorar Configuración Proyecto**
+# 07. **Configuración de Proyecto**
 
 _Aprender a configurar el proyecto y modificar el color de fondo._
 
