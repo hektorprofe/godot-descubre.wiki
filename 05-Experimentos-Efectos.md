@@ -235,21 +235,21 @@ Mostrar una explosión de partículas cuando un objeto es golpeado.
 ```gdscript
 ```
 
-# 73. **Efecto de Ola**
+# 73. **Efecto Luz Mágica**
+
+```gdscript
+```
+
+# 74. **Efecto de Ola**
 
 Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
 
 ```gdscript
 ```
 
-# 74. **Efecto de Burbujas**
+# 75. **Efecto de Burbujas**
 
 Generar burbujas que suben por la pantalla.
-
-```gdscript
-```
-
-# 75. **Efecto Luz Mágica**
 
 ```gdscript
 ```
