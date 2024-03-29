@@ -2,7 +2,7 @@ Escena con nombre `SandboxEffects.tscn` y los scripts en un directorio `scripts/
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
-# 63. **Efecto Parallax para Fondos**
+# 63. **Efecto de Fondo Parallax**
 
 _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
