@@ -4,7 +4,7 @@ Vamos escondiendo los nodos que no usemos y yastá.
 
 # 43. **Botón que Cambia de Color** 
 
-_Crear un botón que cambie de color cada vez que se hace clic en él._
+_Node base: BotonColor_
 
 ![gui1](https://github.com/hcosta/godot-descubre/assets/748822/9a8a85e7-d698-47ce-9433-37e12a4369f2)
 
@@ -27,7 +27,7 @@ func _on_Button_pressed():
 
 # 44. **Contador de Clics**
 
-_Usar un Label para mostrar cuántas veces se ha hecho clic en un botón._
+_Node base: BotonContador_
 
 ![gui2](https://github.com/hcosta/godot-descubre/assets/748822/190b382e-17f1-41be-9278-fab60e276012)
 
@@ -56,7 +56,7 @@ func _on_Button_pressed():
 
 # 45. **Slider de Tamaño**
 
-_Ajustar el tamaño de un Sprite usando un Slider._
+_Node base: SliderTamano_
 
 ![gui3](https://github.com/hcosta/godot-descubre/assets/748822/1ac19b55-8e02-47e7-b11b-30cf1085c335)
 
@@ -85,7 +85,7 @@ func _on_Slider_value_changed(value):
 
 # 46. **Menú de Selección con OptionButton**
 
-_Elegir entre varias opciones de un menú desplegable y mostrar la selección en un Label._
+_Node base: BotonSeleccion_
 
 ![gui4](https://github.com/hcosta/godot-descubre/assets/748822/9b9f4615-ef0b-4037-a9ef-874f966ae2f3)
 
@@ -106,7 +106,7 @@ func _on_OptionButton_item_selected(index):
 
 # 47. **Selector de Fecha con SpinBox**
 
-_Implementar un selector de fecha simple usando nodos SpinBox._
+_Node base: SelectorFecha_
 
 ![gui5](https://github.com/hcosta/godot-descubre/assets/748822/3adb8d3e-287d-4167-9c24-e5d173d28947)
 
