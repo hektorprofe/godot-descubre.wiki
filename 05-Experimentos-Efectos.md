@@ -164,6 +164,8 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
             * ![image](https://github.com/hcosta/godot-descubre/assets/748822/eca283d8-02fe-43a6-912b-59043c9c5258)
         * Time > Lifetime: `60`
         * Time > Preprocess: `60`
+
+# 68. **Efecto Estrella Fugaz**
 * Instalamos el addon `Trail2D` de la `AssetLib` y lo activamos.
 * Creamos un  `Node2D` llamado `Estrella` y dentro un `Trail2D` llamado `Rastro` y un `Sprite2D` llamado `Sprite`.
 * Modulamos el color del propio `Sprite` `Self Modulate` a un tono amarillo `#ffff00` y su `rotation` a `45` .
@@ -203,16 +205,13 @@ func _process(delta: float) -> void:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/330bbc27-27a3-4c72-8546-37da319747fe)
 * Cuanto más rápido se mueva la estrella, más largo será el rastro.
 
-# 68. **Explosión al Golpear**
+# 69. **????**
 
-Mostrar una explosión de partículas cuando un objeto es golpeado.
+```gdscript
+```
 
-# 69. **Burbujas Flotantes**
+# 70. **????**
 
-Generar burbujas que suben por la pantalla.
-
-# 70. **Efecto de Teletransporte**
-nodo 
 ```gdscript
 ```
 
