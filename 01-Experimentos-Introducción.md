@@ -1,4 +1,4 @@
-# 01. **Ejecutar Godot por Primera Vez** 
+# 01. **Ejecutar Godot Primera Vez** 
 
 _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
@@ -16,7 +16,7 @@ _Descargar y ejecutar Godot, observar y describir la pantalla inicial._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/1b7831e7-94a7-4494-b06f-e28e6d3d13be)
 
-# 02. **Explorar el Administrador de Proyectos**
+# 02. **Explorar Administrador Proyectos**
 
 _Aprender a nombrarlo y seleccionar un directorio._
 
@@ -31,7 +31,7 @@ _Aprender a nombrarlo y seleccionar un directorio._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/75e2f1b7-0b0e-4797-9a80-2435e1a807f7)
 
-# 03. **Explorar la Interfaz del Motor**
+# 03. **Explorar Interfaz del Motor**
 
 _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
@@ -49,7 +49,7 @@ _Identificar las áreas principales (Viewport, Scene Tree, Inspector)._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/97aedccd-c8e8-4d57-97f2-83b8b3cb57eb)
 
-# 04. **Explorar la Jerarquía de Nodos**
+# 04. **Explorar Jerarquía Nodos**
 
 _Aprender sobre los Nodos de Godot._
 
@@ -101,7 +101,7 @@ _Practicar el guardado y carga de escenas._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/4b893323-7ed6-441d-ad17-120ba0ab0538)
 
-# 07. **Explorar la Configuración del Proyecto**
+# 07. **Explorar Configuración Proyecto**
 
 _Aprender a configurar el proyecto y modificar el color de fondo._
 
@@ -142,7 +142,7 @@ _Aprender a añadir un nodo Sprite2D y asignarle una imagen._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/8bb1c172-1bec-411e-9a13-78155cfa7083)
 
-# 09. **Transformaciones de los Nodos 2D**
+# 09. **Transformaciones Nodos 2D**
 
 _Experimentar con posicionar, rotar, escalar y torcer un Sprite._
 
