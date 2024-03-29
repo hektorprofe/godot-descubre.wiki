@@ -274,7 +274,7 @@ if Input.is_action_pressed("clic_izquierdo"):
 
 * Ahora que ya sabemos mover sprites y detectar acciones desde dispositivos externos podemos pasar a la siguiente sección de `Experimentos Interactivos`, os espero.
 
-# 21. **Cambiar imágenes con teclado**
+# 21. **Cambiar imágenes teclado**
 _Mediante el teclado cambiar las imágenes de un sprite._
 
 ![icon-green](https://github.com/hcosta/godot-descubre/assets/748822/88e5b919-98d1-447d-933e-dd4286ad8af1)
@@ -345,7 +345,7 @@ func _process(delta):
     # en grados o radianes, respectivamente.
 ```
 
-# 23. **Movimiento diagonal rectificado**
+# 23. **Movimiento diagonal**
 _Descubrir el bug del movimiento diagonal y rectificar la velocidad._
 
 Cuando implementas movimiento diagonal en un videojuego utilizando los métodos comunes de sumar las velocidades horizontal y vertical, a menudo encuentras un "bug" no intencionado donde el movimiento diagonal es más rápido que el movimiento horizontal o vertical por sí solos. Esto se debe a que al moverse diagonalmente, en realidad estás sumando los vectores de movimiento horizontal y vertical, resultando en un vector con una magnitud mayor que los vectores individuales. Para "rectificar" este aumento de velocidad y hacer que el movimiento diagonal sea consistente con el movimiento en un solo eje, necesitas normalizar el vector de velocidad y luego multiplicarlo por la velocidad deseada.
@@ -503,7 +503,7 @@ func _physics_process(delta):
 
 ![animation-gif](https://github.com/hcosta/godot-descubre/assets/748822/694b3d00-d4d3-4feb-9fc3-2ee6af6bc356)
 
-# 26. **Template de cuerpo de personaje**
+# 26. **Template cuerpo personaje**
 
 * En los nodos `CharacterBody2D`, Godot nos da la posibilidad de añadir un template de movimiento básico para un típico juego de plataformas 2D.
 * En esta práctica vamos a analizar el código de ese script para aprender más sobre el manejo de físicas:
