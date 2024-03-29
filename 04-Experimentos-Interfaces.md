@@ -151,7 +151,7 @@ Mostrar una lista de puntuaciones altas en pantalla.
 
 Recoger información del usuario con LineEdit y mostrarla en pantalla.
 
-# 52. **Menú animado AnimationPlayer**
+# 52. **UI animada AnimationPlayer**
 
 Crear una animación para la aparición de un menú.
 
