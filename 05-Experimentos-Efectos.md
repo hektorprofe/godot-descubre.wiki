@@ -142,7 +142,7 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Time > Lifetime: `1.1`
     * Preprocess > Lifetime: `5`
 
-# 67. **Cierlo Nocturno con Estrella Fugaz**
+# 67. **Efecto Cielo Estrellado**
 
 _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
