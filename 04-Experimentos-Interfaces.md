@@ -21,6 +21,12 @@ func _ready():
 
 func _on_Button_pressed():
     # Cambiar al siguiente color
+    # 0+1 % 4 => 1
+    # 1+1 % 4 => 2
+    # 2+1 % 4 => 3
+    # 3+1 % 4 => 0
+    # 4+1 % 4 => 1
+    # 5+1 % 4 => 2
     current_color_index = (current_color_index + 1) % colors.size()
     self.self_modulate = colors[current_color_index]  # no afecta a los hijos
 ```
