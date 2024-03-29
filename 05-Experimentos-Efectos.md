@@ -170,6 +170,7 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 * Creamos un  `Node2D` llamado `Estrella` y dentro un `Trail2D` llamado `Rastro` y un `Sprite2D` llamado `Sprite`.
 * Modulamos el color del propio `Sprite` `Self Modulate` a un tono amarillo `#ffff00` y su `rotation` a `45` .
 * El código del nodo padre `Estrella` moverá el sprite y lo reiniciará al salirse de los márgenes:
+
 ```gdscript
 extends Node2D
 @export var speed : float = 500.0
@@ -205,61 +206,97 @@ func _process(delta: float) -> void:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/330bbc27-27a3-4c72-8546-37da319747fe)
 * Cuanto más rápido se mueva la estrella, más largo será el rastro.
 
-# 69. **????**
-
-```gdscript
-```
-
-# 70. **????**
-
-```gdscript
-```
-
-# 71. **Explosión al Golpear**
-
-Mostrar una explosión de partículas cuando un objeto es golpeado.
-
-# 72. **Burbujas Flotantes**
-
-Generar burbujas que suben por la pantalla.
-
-# 73. **Efecto de Teletransporte**
+# 69. **Efecto de Teletransporte**
 
 Usar partículas para si
 Usar partículas para simular un personaje que se teletransporta.
 
-# 74. **Luz Mágica**
+```gdscript
+```
 
-Crear un haz de luz mágico con partículas brillantes.
-
-# 75. **Cascada**
-
-Simular el flujo de agua con partículas.
-
-# 76. **Efecto de Latido**
+# 70. **Efecto de Latido**
 
 Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
 
-# 77. **Animación de Apertura de Puerta**
+```gdscript
+```
 
-Usar Tween para simular una puerta que se abre.
-
-# 78. **Movimiento Parabólico**
-
-Simular el lanzamiento de un objeto con una trayectoria parabólica.
-
-# 79. **Efecto de Desvanecimiento**
+# 71. **Efecto de Desvanecimiento**
 
 Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 
-# 80. **Animación de Ola**
+```gdscript
+```
 
-Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
-
-# 81. **Efecto de Rebote**
+# 72. **Efecto de Rebote**
 
 Hacer que un objeto rebote cuando toca los bordes de la pantalla.
 
-# 82. **Gravedad Artificial**
+```gdscript
+```
+
+# 73. **Efectos de Explosión**
+
+Mostrar una explosión de partículas cuando un objeto es golpeado.
+
+```gdscript
+```
+
+# 74. **Efecto de Ola**
+
+Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
+
+```gdscript
+```
+
+# 75. **Efecto de Burbujas**
+
+Generar burbujas que suben por la pantalla.
+
+```gdscript
+```
+
+# 76. **Luz Mágica**
+
+```gdscript
+```
+
+Crear un haz de luz mágico con partículas brillantes.
+
+# 77. **Cascada**
+
+Simular el flujo de agua con partículas.
+
+```gdscript
+```
+
+# 78. **Animación de Apertura de Puerta**
+
+Usar Tween para simular una puerta que se abre.
+
+```gdscript
+```
+
+# 79. **Movimiento Parabólico**
+
+Simular el lanzamiento de un objeto con una trayectoria parabólica.
+
+```gdscript
+```
+
+# 80. **Gravedad Artificial**
+
+```gdscript
+```
 
 Simular gravedad afectando a partículas o Sprites para que caigan hacia un punto.
+
+# 81. **????**
+
+```gdscript
+```
+
+# 82. **????**
+
+```gdscript
+```
