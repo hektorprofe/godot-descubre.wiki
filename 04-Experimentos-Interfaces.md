@@ -93,7 +93,7 @@ func _on_Slider_value_changed(value):
     get_node("../Icon").scale = Vector2(value, value)            # Acceso relativo
 ```
 
-# 46. **Menú de Selección con OptionButton**
+# 46. **Menú Selección OptionButton**
 
 _Node base: BotonSeleccion_
 
@@ -114,7 +114,7 @@ func _on_OptionButton_item_selected(index):
     label.text = self.get_item_text(index)
 ```
 
-# 47. **Selector de Fecha con SpinBox**
+# 47. **Selector Fecha SpinBox**
 
 _Node base: SelectorFecha_
 
@@ -135,23 +135,23 @@ func actualizar(value):
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/dec9ae22-ef61-4eef-bdc2-fd4ac0ddcd29)
 
-# 48. **Pantalla de Inicio con TextureButton**
+# 48. **Pantalla Inicio TextureButton**
 
 Crear una pantalla de inicio con botones que tienen imágenes.
 
-# 49. **Barra de Progreso de Carga**
+# 49. **Barra Progreso de Carga**
 
 Simular una barra de progreso que se llena al presionar un botón.
 
-# 50. **Tablas de Puntuaciones con ItemList**
+# 50. **Tablas Puntuación ItemList**
 
 Mostrar una lista de puntuaciones altas en pantalla.
 
-# 51. **Formulario de Entrada de Datos**
+# 51. **Formulario Entrada de Datos**
 
 Recoger información del usuario con LineEdit y mostrarla en pantalla.
 
-# 52. **Animaciones de UI con AnimationPlayer**
+# 52. **Animación UI AnimationPlayer**
 
 Crear una animación para la aparición de un menú.
 
@@ -163,11 +163,11 @@ Usar botones para cambiar entre múltiples escenas.
 
 Mostrar una ventana emergente con información o ayuda.
 
-# 55. **Ajustes de Sonido con HSlider**
+# 55. **Ajustes Sonido con HSlider**
 
 Controlar el volumen del juego con un deslizador horizontal.
 
-# 56. **Selector de Personajes con TextureRect**
+# 56. **Selector Personaje TextureRect**
 
 Elegir un personaje de varios mostrados en pantalla.
 
@@ -175,7 +175,7 @@ Elegir un personaje de varios mostrados en pantalla.
 
 Usar pestañas para cambiar entre diferentes pantallas de configuración o menús.
 
-# 58. **Visualización de Imágenes con Sprite**
+# 58. **Visualización Imágenes Sprite**
 
 Mostrar y cambiar imágenes en respuesta a la interacción del usuario.
 
@@ -191,6 +191,6 @@ Implementar un menú de pausa que detiene el tiempo de juego y muestra opciones.
 
 Permitir a los usuarios calificar con estrellas y mostrar la calificación promedio.
 
-# 62. **Vista de Cuadrícula de Elementos**
+# 62. **Vista Cuadrícular de Elementos**
 
 Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
