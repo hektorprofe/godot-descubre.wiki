@@ -191,6 +191,6 @@ Implementar un menú de pausa que detiene el tiempo de juego y muestra opciones.
 
 Permitir a los usuarios calificar con estrellas y mostrar la calificación promedio.
 
-# 62. **Vista Cuadrícular de Elementos**
+# 62. **Vista Cuadricular Elementos**
 
 Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
