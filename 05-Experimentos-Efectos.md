@@ -228,69 +228,71 @@ Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 ```gdscript
 ```
 
-# 72. **Efecto de Rebote**
-
-Hacer que un objeto rebote cuando toca los bordes de la pantalla.
-
-```gdscript
-```
-
-# 73. **Efectos de Explosión**
+# 72. **Efectos de Explosión**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
 ```gdscript
 ```
 
-# 74. **Efecto de Ola**
+# 73. **Efecto de Ola**
 
 Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
 
 ```gdscript
 ```
 
-# 75. **Efecto de Burbujas**
+# 74. **Efecto de Burbujas**
 
 Generar burbujas que suben por la pantalla.
 
 ```gdscript
 ```
 
-# 76. **Efecto Luz Mágica**
+# 75. **Efecto Luz Mágica**
 
 ```gdscript
 ```
 
 Crear un haz de luz mágico con partículas brillantes.
 
-# 77. **Efecto de Cascada**
+# 76. **Efecto de Cascada**
 
 Simular el flujo de agua con partículas.
 
 ```gdscript
 ```
 
-# 78. **????**
+# 77. **Animación de Puerta**
+
+Animar una puerta que se abre y se cierra.
 
 ```gdscript
 ```
 
-# 79. **????**
+# 78. **Animación de Rebote**
+
+Hacer que un objeto rebote cuando toca los bordes de la pantalla.
 
 ```gdscript
 ```
 
-# 80. **????**
+# 79. **Animación de ????**
 
 ```gdscript
 ```
 
-# 81. **????**
+# 80. **Animación de ????**
 
 ```gdscript
 ```
 
-# 82. **????**
+# 81. **Animación de ????**
+
+```gdscript
+```
+
+# 82. **Animación de ????**
 
 ```gdscript
 ```
