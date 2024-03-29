@@ -256,40 +256,34 @@ Generar burbujas que suben por la pantalla.
 ```gdscript
 ```
 
-# 76. **Luz Mágica**
+# 76. **Efecto Luz Mágica**
 
 ```gdscript
 ```
 
 Crear un haz de luz mágico con partículas brillantes.
 
-# 77. **Cascada**
+# 77. **Efecto de Cascada**
 
 Simular el flujo de agua con partículas.
 
 ```gdscript
 ```
 
-# 78. **Animación de Apertura de Puerta**
-
-Usar Tween para simular una puerta que se abre.
+# 78. **????**
 
 ```gdscript
 ```
 
-# 79. **Movimiento Parabólico**
-
-Simular el lanzamiento de un objeto con una trayectoria parabólica.
+# 79. **????**
 
 ```gdscript
 ```
 
-# 80. **Gravedad Artificial**
+# 80. **????**
 
 ```gdscript
 ```
-
-Simular gravedad afectando a partículas o Sprites para que caigan hacia un punto.
 
 # 81. **????**
 
