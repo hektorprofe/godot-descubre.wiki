@@ -228,7 +228,7 @@ Mostrar una explosión de partículas cuando un objeto es golpeado.
 ```gdscript
 ```
 
-# 72. **Efecto Luz Mágica**
+# 72. **Efecto de Luz Mágica**
 
 ```gdscript
 ```
