@@ -52,7 +52,7 @@ func _process(delta):
     scroll_offset += parallax_speed * delta
 ```
 
-# 64. **Efecto Cielo Estrellado**
+# 64. **Efecto de Cielo Estrellado**
 
 _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
@@ -73,7 +73,7 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
         * Time > Lifetime: `60`
         * Time > Preprocess: `60`
 
-# 65. **Efecto Estrella Fugaz**
+# 65. **Efecto de Estrella Fugaz**
 
 * La escena está formado por un fondo oscuro con partículas a modo de estrellas lejanas y una estrella amarilla con estela.
     * ![star](https://github.com/hcosta/godot-descubre/assets/748822/ce1740db-0348-4444-9052-a3d2da7df17c)
