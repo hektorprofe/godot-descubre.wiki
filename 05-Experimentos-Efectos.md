@@ -207,36 +207,36 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Time > Lifetime: `1.1`
     * Preprocess > Lifetime: `5`
 
-# 69. **Efecto de Teletransporte**
-
-Usar partículas para si
-Usar partículas para simular un personaje que se teletransporta.
-
-```gdscript
-```
-
-# 70. **Efecto de Latido**
+# 69. **Efecto de Latido**
 
 Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
 
 ```gdscript
 ```
 
-# 71. **Efecto de Desvanecimiento**
+# 70. **Efecto de Desvanecimiento**
 
 Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 
 ```gdscript
 ```
 
-# 72. **Efectos de Explosión**
+# 71. **Efectos de Explosión**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
 ```gdscript
 ```
 
-# 73. **Efecto Luz Mágica**
+# 72. **Efecto Luz Mágica**
+
+```gdscript
+```
+
+# 73. **Efecto de Teletransporte**
+
+Usar partículas para si
+Usar partículas para simular un personaje que se teletransporta.
 
 ```gdscript
 ```
