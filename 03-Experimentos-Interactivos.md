@@ -711,7 +711,7 @@ _Crear una animación de bola rebotando usando el animador de propiedades de God
 ```gdscript
 ```
 
-# 35. **Animaciones con spritesheets**
+# 35. **Animación con spritesheet**
 _Crear una animación para un personaje usando spritesheets._
 
 ```gdscript
