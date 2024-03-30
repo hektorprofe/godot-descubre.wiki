@@ -221,7 +221,7 @@ Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 ```gdscript
 ```
 
-# 71. **Efectos de Explosión**
+# 71. **Efecto de Explosión**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
