@@ -187,10 +187,10 @@ Crear una serie de pantallas de tutorial que el usuario puede avanzar.
 
 Implementar un menú de pausa que detiene el tiempo de juego y muestra opciones.
 
-# 61. **Estrellas de Calificación**
-
-Permitir a los usuarios calificar con estrellas y mostrar la calificación promedio.
-
-# 62. **Vista Cuadricular Elementos**
+# 61. **Vista Cuadricular Elementos**
 
 Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
+
+# 62. **Estrellas de Calificación**
+
+Permitir a los usuarios calificar con estrellas y mostrar la calificación promedio.
