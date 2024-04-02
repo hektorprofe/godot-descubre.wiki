@@ -663,26 +663,29 @@ func _on_Timer_timeout():
 ```
 
 # 31. **Reproducción de audio**
-_En esta lección aprenderemos a reproducir ficheros de audio monitorizando eventos de entrada._
+_En esta lección vamos introducir la reproducción de audio al presionar el botón que creamos anteriormente._
 
 ```gdscript
-extends Node
+extends Area2D
+
+enum Estados {NORMAL, HOVER, CLIC}
+var estado : Estados
 
 # Pre-cargar tus archivos de sonido si aún no lo has hecho
-var sound = preload("res://alarm.ogg")
+var sonido = preload("res://alarm.ogg")  # new
 
 func _ready():
-    $AudioStreamPlayer.stream = sound
+  estado = Estados.NORMAL
+  $AudioStreamPlayer.stream = sound  # new
 
-func _input(event):
-    if event is InputEventMouseButton:
-        if event.button_index == BUTTON_LEFT and event.pressed:
-            # Reproducir sonido en clic izquierdo del mouse
-            $AudioStreamPlayer.play()
-    elif event is InputEventKey:
-        if event.pressed and event.scancode == KEY_SPACE:
-            # Reproducir sonido con la tecla Espacio
-            $AudioStreamPlayer.play()
+func _on_input_event(viewport, event, shape_idx):
+  if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+    if event.is_pressed():
+      estado = Estados.CLIC
+      $AudioStreamPlayer.play(from_position=0.0)  # new
+    if event.is_released():
+      estado = Estados.HOVER
+      $AudioStreamPlayer.stop()  # new
 ```
 
 # 32. **Alarma de cuenta regresiva**
