@@ -609,11 +609,10 @@ func _on_mouse_exited():
   estado = Estados.NORMAL
 
 func _on_input_event(viewport, event, shape_idx):
-  if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-    if event.is_pressed():
-      estado = Estados.CLIC
-    if event.is_released():
-      estado = Estados.HOVER
+    if event.is_action_pressed("ui_click"):
+        estado = Estados.CLIC
+    if event.is_action_released("ui_click"):
+        estado = Estados.HOVER
 ```
 
 # 29. **Cámaras de seguimiento**
@@ -679,13 +678,12 @@ func _ready():
   $AudioStreamPlayer.stream = sound  # new
 
 func _on_input_event(viewport, event, shape_idx):
-  if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-    if event.is_pressed():
-      estado = Estados.CLIC
-      $AudioStreamPlayer.play(from_position=0.0)  # new
-    if event.is_released():
-      estado = Estados.HOVER
-      $AudioStreamPlayer.stop()  # new
+    if event.is_action_pressed("ui_click"):
+        estado = Estados.CLIC
+        $AudioStreamPlayer.play(from_position=0.0)  # new
+    if event.is_action_released("ui_click"):
+        estado = Estados.HOVER
+        $AudioStreamPlayer.stop()  # new
 ```
 
 # 32. **Alarma de cuenta regresiva**
