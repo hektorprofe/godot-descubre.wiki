@@ -366,11 +366,11 @@ func _process(delta):
         direction_pressed.y -= 1
     if Input.is_action_pressed("ui_down"):
         direction_pressed.y += 1
-	
+  
     var direccion_normalizada = direction_pressed.normalized()
     var longitud_direccion = sqrt(direccion_normalizada.x ** 2 + direccion_normalizada.y ** 2)
     print(longitud_direccion)
-		
+    
     position += direccion_normalizada * speed * delta
 ```
 
@@ -573,12 +573,57 @@ func _on_body_exited(body: Node):
 ![animation3-gif](https://github.com/hcosta/godot-descubre/assets/748822/9a7e8fe9-5360-4fd5-9937-26ee4dda2b83)
 
 * Os animo a experimentar añadiendo más cuerpos a la escena y sobrescribiendo otras propiedades físicas. 
-# 28. **Cámara de seguimiento**
+
+# 28. **Botón con sprites y áreas**
+
+_En este experimento veremos otro uso que se le puede dar a las áreas._
+
+* Antes de nada vamos a crear un `Node` llamado `PruebasFisicas` y arrastraremos dentro todo lo que tengamos.
+* Ahora desactivaremos el nodo desde su propiedad `Process.Mode` en `Disabled`.
+* Ahora crearemos otro `Node` llamado `BotonSprite`:
+
+* Para que un `Sprite2D` pueda detectar clics crearemos un nodo padre `Area2D` con el `Sprite2D` dentro y un nodo hermano de éste `CollisionShape2D`. 
+
+```gdscript
+extends Area2D
+
+enum Estados {NORMAL, HOVER, CLIC}
+var estado : Estados
+
+func _ready():
+  estado = Estados.NORMAL
+      
+func _process(delta):
+  match estado:
+    Estados.NORMAL:
+      modulate = Color.RED
+    Estados.HOVER:
+      modulate = Color.ORANGE
+    Estados.CLIC:
+      modulate = Color.GREEN
+
+func _on_mouse_entered():
+  estado = Estados.HOVER
+  
+func _on_mouse_exited():
+  estado = Estados.NORMAL
+
+func _on_input_event(viewport, event, shape_idx):
+  if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+    if event.is_pressed():
+      estado = Estados.CLIC
+    if event.is_released():
+      estado = Estados.HOVER
+```
+
+# 29. **Cámaras de seguimiento**
 _Configurar una cámara que siga al personaje y examinar sus propiedades._
 
-El nodo Camera2D es esencial para controlar la vista de la cámara en juegos 2D. Puede seguir a un personaje o cualquier otro nodo en movimiento, mantenerlo centrado, y ajustar su comportamiento basado en las propiedades configuradas. Aquí te explicaré cómo funciona, cómo configurarlo para seguir a un nodo en movimiento y las propiedades más importantes que deberías conocer.
+Hasta ahora hemos trabajado siempre dentro del viewport por defecto, pero en muchas ocasiones nuestros juegos abarcarán un espacio mayor, como cuando nuestros personajes se mueven por un escenario.
 
-Para hacer que `Camera2D` siga a un nodo en movimiento, como un personaje, debes hacer lo siguiente:
+Para estos casos necesitamos crear una cámara que siga al personaje, de esa forma se renderizará lo que ve en el viewport.
+
+Para hacer que `Camera2D` siga a un nodo en movimiento necesitamos un personaje y un escenario más grande que lo que abarca la ventana. Vamos a recuperar el escenario que teníamos anteriormente volviendo a activarlo en su `Process`:
 
 * Añadir el Nodo `Camera2D`: Coloca el nodo `Camera2D` como hijo del nodo que deseas seguir. Esto podría ser, por ejemplo, tu personaje jugador.
 * Establecer como Cámara Actual: Activa la propiedad `Current` en el inspector de Godot para hacer de esta cámara la que se usa actualmente en la vista.
@@ -591,27 +636,10 @@ Propiedades Importantes:
 * `Limit`: Establece los límites de la cámara para evitar que muestre áreas fuera de tu mundo de juego (como el vacío fuera de los bordes del nivel). Estos límites restringen hasta dónde puede moverse la cámara en las direcciones X e Y.
 * `Zoom`: Esta propiedad te permite ajustar el nivel de zoom de la cámara. Un valor de Vector2(1, 1) significa que no hay zoom. Valores más bajos acercan la cámara, mientras que valores más altos la alejan.
 
-# 29. **Contador simple con input**
-_Imprimir en la consola el número de clics sobre un sprite._
-
-Primero nos aseguraremos de que el `Sprite2D` pueda detectar clics. Para ello, crearemos un nodo padre `Area2D` con el `Sprite2D` dentro y un nodo hermano de éste `CollisionShape2D`.
-
-```gdscript
-extends Area2D
-
-var clics = 0  # Contador de clics
-
-func _ready():
-    connect("input_event", self, "_on_Area2D_input_event")
-
-func _on_Area2D_input_event(viewport, event, shape_idx):
-    if event is InputEventMouseButton and event.pressed and event.button_index == BUTTON_LEFT:
-        clics += 1
-        print("Número de clics: ", clics)
-```
+Un addon muy útil que extiende el funcionamiento de las cámaras es `Phantom Camera`. Éste implementa dos nodos `PhantomCamera2D` y `PhantomCamera3D`, podemos echar un vistazo a las escenas de pruebas para ver su funcionamiento e intentar usarla en nuestro personaje.
 
 # 30. **Cronómetro con timer**
-_Imprimir un cronómetro que se llama cada 1 segundo._
+_En esta lección vamos a introducir el uso de temprizadores, un tipo de Nodo muy útil para programar eventos en el tiempo._
 
 Primero, añadimos un nodo Timer a la escena:
 
@@ -635,7 +663,7 @@ func _on_Timer_timeout():
 ```
 
 # 31. **Reproducción de audio**
-_Reproducir un sonido con al presionar el mouse o una tecla._
+_En esta lección aprenderemos a reproducir ficheros de audio monitorizando eventos de entrada._
 
 ```gdscript
 extends Node
@@ -658,7 +686,7 @@ func _input(event):
 ```
 
 # 32. **Alarma de cuenta regresiva**
-_Hacer que suene un sonido al finalizar un temporizador._
+_En este experimento vamos a fusionar lo que sabemos sobre temprizadores y reproducción de audio para hacer sonar una alarma programando un temprizador._
 
 * Añade un nodo `Timer` a tu escena: Este nodo será el encargado de llevar la cuenta regresiva.
 * Añade un nodo `AudioStreamPlayer`: Este nodo reproducirá el sonido de la alarma cuando el temporizador llegue a cero.
