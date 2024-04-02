@@ -578,11 +578,8 @@ func _on_body_exited(body: Node):
 
 _En este experimento veremos otro uso que se le puede dar a las áreas._
 
-* Antes de nada vamos a crear un `Node` llamado `PruebasFisicas` y arrastraremos dentro todo lo que tengamos.
-* Ahora desactivaremos el nodo desde su propiedad `Process.Mode` en `Disabled`.
-* Ahora crearemos otro `Node` llamado `BotonSprite`:
-
-* Para que un `Sprite2D` pueda detectar clics crearemos un nodo padre `Area2D` con el `Sprite2D` dentro y un nodo hermano de éste `CollisionShape2D`. 
+* Ahora crearemos un `Area2D` llamado `BotonSprite`:
+* Añadiremos un `Sprite2D` con un circulo blanco y un `CollisionShape2D` en su interior. 
 
 ```gdscript
 extends Area2D
