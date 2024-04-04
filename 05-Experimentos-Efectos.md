@@ -275,21 +275,21 @@ Simular el flujo de agua con partículas.
 ```gdscript
 ```
 
-# 77. **Animación de Puerta**
+# 77. **Efecto de ????**
+
+```gdscript
+```
+
+# 78. **Animación de Puerta**
 
 Animar una puerta que se abre y se cierra.
 
 ```gdscript
 ```
 
-# 78. **Animación de Rebote**
+# 79. **Animación de Rebote**
 
 Hacer que un objeto rebote cuando toca los bordes de la pantalla.
-
-```gdscript
-```
-
-# 79. **Animación de ????**
 
 ```gdscript
 ```
