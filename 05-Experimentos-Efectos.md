@@ -207,6 +207,15 @@ _Configurar partículas para simular el fuego de una antorcha._
     * Time > Lifetime: `1.1`
     * Preprocess > Lifetime: `5`
 
+* Una vez nos guste podemos añadir una luz radial. Dentro de la antorcha nuevo nodo `PointLight2D`, la llamamos `Luz`.
+* Le añadimos una `GradientTexture2` de dos colores, configuramos el `Fill` en `Radial` y centramos el emisor pero a la inversa.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/5c760331-6704-4511-a795-df265ce0c29b)
+
+* Le damos un tamaño como 100x100 píxeles, un `Energy` de `2.5` y modo `Add`.
+
+![image](https://github.com/hcosta/godot-descubre/assets/748822/37060b2a-a2dd-4822-af65-5648e71d1553)
+
 # 69. **Efecto de Latido**
 
 Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
