@@ -56,7 +56,7 @@ func _process(delta):
 
 _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
-![vfx5](https://github.com/hcosta/godot-descubre/assets/748822/26ff3d4c-1fd0-477d-83f1-4728d0cd8463)
+![image](https://github.com/hcosta/godot-descubre/assets/748822/a30d8b6d-5f78-41b2-9bab-f5480d3bc8df)
 
 * Empezamos con un `ColorRect` para el `Fondo`, pero no 100% negro, que cubra el viewport.
 * Sobre éste creamos un `GPUParticle2D` para el `Espacio` con la siguiente configuración:
@@ -74,6 +74,8 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
         * Time > Preprocess: `60`
 
 # 65. **Efecto de Estrella Fugaz**
+
+![vfx5](https://github.com/hcosta/godot-descubre/assets/748822/26ff3d4c-1fd0-477d-83f1-4728d0cd8463)
 
 * La escena está formado por un fondo oscuro con partículas a modo de estrellas lejanas y una estrella amarilla con estela.
     * ![star](https://github.com/hcosta/godot-descubre/assets/748822/ce1740db-0348-4444-9052-a3d2da7df17c)
