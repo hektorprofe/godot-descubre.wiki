@@ -847,9 +847,7 @@ func animate():
 ```
 
 * Para que la animación se ejecute más rápido podemos escalar la `speed_scale` del animador a `1.5`.
-* En este punto tenemos un personaje animado en cuatro direcciones, pero tenemos un problema.
-* Precisamente porque hemos desarrollado solo 4 direcciones, nuestra animación no funciona en las diagonales.
-* Pero no os preocupéis porque en la siguiente lección vamos a ver como solucionar este problema.
+* En este punto tenemos un personaje animado en cuatro direcciones.
 
 # 35. **Animaciones con árboles**
 _Sustituir la animación por código con una máquina de estados en un AnimationTree._
