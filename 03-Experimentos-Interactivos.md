@@ -734,8 +734,121 @@ _Enseñar a utilizar el plugin `gdfxr` para generar, guardar y reproducir sonido
 # 34. **Animaciones con código**
 _Configurar una animación de movimiento en diferentes direcciones con código._
 
+Preparamos el fondo:
+
+* Añadimos un `ParallaxBackground` con una `ParallaxLayer`.
+* En la capa añadimos un `Sprite2D` de fondo, no centrado y en (0,0).
+* Configuramos el mirroring con el tamaño extra de a repetir (480,120).
+
+Preparamos el personaje:
+
+* Creamos un `CharacterBody2D` y le cambiamos el nombre a `Personaje`.
+* Le añadimos un `Sprite2D` con todo el `spritesheet` y `Texture` en `Nearest` al ser pixel art.
+* En el `Sprite2D` activamos la `Region` y activamos la cuadrícula para seleccionar los 16 sprites.
+* Necesitaremos establecer un offset en el spritesheet como en la siguiente imagen:
+
+![anim0](https://github.com/hcosta/godot-descubre/assets/748822/947c5eba-da05-4a69-8cd6-f1ddc11c33d9)
+
+* También activaremos la opción `Region` > `Filter Clip Enabled` para evitar artefactos en los bordes.
+* Como la animación son 4 sprites establecemos el `Animation > HFrames` en 4 y ya lo tenemos listo.
+* Nos llevamos el `CharacterBody2D` al centro de la escena y escalamos la imagen a (4,4).
+
+Preparamos el script de movimiento:
+
+* Añadimos un script vacio al `CharacterBody2D` con el siguiente codigo:
+
 ```gdscript
+extends CharacterBody2D
+
+@export var speed = 250
+
+func move():
+	# Recuperamos un vector normalizado en base a las cuatro direcciones
+	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	# Establecemos la velocidad y movemos al personaje
+	velocity = direction * speed
+	move_and_slide()
+
+func _physics_process(delta: float):
+	move()
 ```
+
+Preparamos la primera animación:
+
+* Añadimos al personaje un `AnimationPlayer`.
+* Añadimos una nueva animación `walk_down`.
+* Este nodo permite animar cualquier propiedad, nosotros vamos a ir cambiando el sprite.
+* Dentro del animador seleccionamos el `Sprite2D` y en el `frame` hacemos clic en la `llave`.
+* Le damos a que cree las pistas y se creará una barra de animación en la parte inferior.
+* Como tenemos 4 animaciones vamos a crear 4 key frames cambiando los cuatro `frame` en el tiempo.
+* Podemos establecer el ajuste a `0.25` segundos para que la animación completa dure 1 segundo.
+
+![anim1](https://github.com/hcosta/godot-descubre/assets/748822/7b6f449e-1207-43b3-bb1d-6736b98c32e1)
+
+* Una vez tenemos la animación procedemos a controlarla mediante código:
+
+```gdscript
+extends CharacterBody2D
+
+@export var speed = 250
+@onready var animator: AnimationPlayer = $AnimationPlayer
+
+# Preparamos una máquina de estados
+enum PlayerState {IDLE, WALK}
+var state : PlayerState
+
+func _physics_process(delta: float):
+	move()
+	animate()
+
+func move():
+	# Recuperamos un vector normalizado en base a las cuatro direcciones
+	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	
+	# Establecemos el estado de la máquina en base al vector de dirección
+	if direction == Vector2.ZERO: state = PlayerState.IDLE
+	else: state = PlayerState.WALK
+		
+	# Establecemos la velocidad y movemos al personaje
+	velocity = direction * speed
+	move_and_slide()
+	
+func animate():
+	# Comprobamos el estado de la máquina
+	match state:
+		# Si estamos parados detenemos el animador
+		PlayerState.IDLE: 
+			animator.stop()
+		# Si estamos andando reproducimos la animación correspondiente 
+		PlayerState.WALK: 
+			animator.play("walk_down")
+```
+
+Finalizamos las animaciones y adaptamos la máquina de estados:
+
+* Repetimos el proceso para crear las animaciones `walk_up`, `walk_right` y `walk_left`.
+* Recordemos que las animaciones de caminar duran 1 segundo con tramos de 0.25 para cada imagen.
+
+```gdscript
+func animate():
+	# Comprobamos el estado de la máquina
+	match state:
+		# Si estamos parados detenemos el animador
+		PlayerState.IDLE: 
+			animator.stop()
+		# Si estamos andando reproducimos la animación correspondiente 
+		PlayerState.WALK: 
+			match velocity.normalized():
+				Vector2.UP: animator.play("walk_up")
+				Vector2.DOWN: animator.play("walk_down")
+				Vector2.LEFT: animator.play("walk_left")
+				Vector2.RIGHT: animator.play("walk_right")
+```
+
+* Para que la animación se ejecute más rápido podemos escalar la `speed_scale` del animador a `1.5`.
+* En este punto tenemos un personaje animado en cuatro direcciones, pero tenemos un problema.
+* Precisamente porque hemos desarrollado solo 4 direcciones, nuestra animación no funciona en las diagonales.
+* Pero no os preocupéis porque en la siguiente lección vamos a ver como solucionar este problema.
 
 # 35. **Animaciones con árboles**
 _Sustituir la animación por código con una máquina de estados en un AnimationTree._
