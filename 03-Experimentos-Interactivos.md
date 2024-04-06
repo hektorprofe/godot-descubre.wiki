@@ -860,8 +860,72 @@ func animate():
 # 35. **Animaciones con árboles**
 _Sustituir la animación por código con una máquina de estados en un AnimationTree._
 
+Configurar un árbol de animación:
+
+* Veamos una forma de manejar las animaciones automáticamente con árboles de animación.
+* En lugar de programar una máquina de estados manualmente podemos hacerlo desde la interfaz.
+* Dentro del `CharacterBody2D` añadimos un `AnimationTree`.
+* Creamos un nuevo `Tree Root` de tipo `AnimatioNodeStateMachine`.
+* Configuramos el `Anim Player` al `AnimationPlayer` del personaje.
+* Si tenemos activado el `AnimationMixer` ya no podemos reproducir animaciones directamente.
+* En su lugar las vamos a manejar a través del código del propio árbol de animación.
+
+Preparando la máquina de estados:
+
+* Lo primero que debemos tener en cuenta es que ahora no podemos simplemente detener el animador.
+* Eso significa que necesitamos crear 4 animaciones nuevas para las direcciones del estado `Idle`.
+* Podemos hacer clonando las que tenemos y dejando el primer sprite `idle_up`, `idle_down`, `idle_left` e `idle_right`.
+* En este punto diferenciamos dos estados `Idle` y `Walk` cada uno con 4 animaciones en base a una dirección.
+* Ambos serán de tipo `BlendSpace2D`, este espacio 2D permite determinar las animaciones automáticamente tomando un vector.
+
+![anim1](https://github.com/hcosta/godot-descubre/assets/748822/6ec0daf2-160e-47d8-87aa-f4fa951ccab5)
+
+Configurando el estado `Idle`:
+
+* Por comodidad podemos establecer en la mezcla `x` para el eje horizontal e `y` para el eje vertical.
+* Cuando `x=1` será `idle_right`, `x=-1` será `idle_left`, `y=1` será `idle_down` e `y=-1` será `idle_up`.
+* Recordemos que cuando `y` es positiva la dirección apunta hacia abajo y si es positiva apunta hacia arriba.
+* Por último es muy importante **cambiar la mezcla a discreta** para evitar la interpolación automática.
+
+![anim2](https://github.com/hcosta/godot-descubre/assets/748822/f5698492-3b0d-4edf-9798-89f3b38875a2)
+
+* Haremos exactamente lo mismo para el estado caminar `Walk`, configurando las mismas direcciones y la mezcla a discreta.
+
+Configurando el script:
+
+* La nueva versión del script no requerirá una máquina de estados ya que ésta se gestionará desde el árbol de animación.
+* Lo único que tenemos que hacer es establecer los valores de los vectores de mezcla y cambiar el estado actual dependiendo de si nos movemos o no:
+
 ```gdscript
+extends CharacterBody2D
+
+@export var speed = 200
+
+@onready var animation_tree: AnimationTree = $AnimationTree
+
+func _physics_process(delta: float):
+	move()
+
+func move():
+	# Recuperamos un vector normalizado en base a las cuatro direcciones
+	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	
+	# Actualizamos los espacios de mezcla al detectar un movimiento
+	if direction != Vector2.ZERO: 
+		animation_tree.set("parameters/Idle/blend_position", direction)
+		animation_tree.set("parameters/Walk/blend_position", direction)
+		# Cambiamos a la animación de caminar manualmente
+		animation_tree.get("parameters/playback").travel("Walk")
+	else: 
+		# Cambiamos a la animación de parado manualmente
+		animation_tree.get("parameters/playback").travel("Idle")
+		
+	# Establecemos la velocidad y movemos al personaje
+	velocity = direction * speed
+	move_and_slide()
 ```
+
+* En la siguiente lección veremos como automatizar todavía más este sistema.
 
 # 36. **Animaciones con transiciones**
 _Realizar el cambio de estados automáticamente usando transiciones._
