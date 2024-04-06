@@ -743,26 +743,28 @@ _Crear una animación para un personaje usando spritesheets._
 ```gdscript
 ```
 
-# 36. **Dibujo de cuadrículas**
-_Dibujar una cuadrícula manualmente usando líneas y bucles._
-
-```gdscript
-```
-
-# 37. **Cuadrículas con Tilemaps**
+# 36. **Cuadrículas con Tilemaps**
 _Aprender sobre estos nodos y como nos facilitan trabajar con cuadriculas, detectar posición del mouse y posición de la cuadricula._
 
 ```gdscript
 ```
 
-# 38. **Escenarios con Tilemaps**
+# 37. **Escenarios con Tilemaps**
 _Dibujar un escenario utilizando las herramientas de diseño de Tiles._
 
 ```gdscript
 ```
 
-# 39. **Colisiones con Tilemaps**
+# 38. **Colisiones con Tilemaps**
 _Implementar una capa de colisiones sobre le tilemap_
+
+```gdscript
+```
+
+# 39. **Navegación con Agentes 2D**
+_Implementar un movimiento a una celda_
+
+https://www.youtube.com/watch?v=DkAmGxRuCk4
 
 ```gdscript
 ```
