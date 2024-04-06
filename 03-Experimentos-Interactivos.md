@@ -947,10 +947,12 @@ Configurando las transiciones:
 ![anim2](https://github.com/hcosta/godot-descubre/assets/748822/7d759ba1-0275-4f9e-affa-e946cd9fbf1e)
 
 * A continuación estableceremos el `AdvancedExpresionBaseNode` como nuestro `CharacterBody2D`.
-* AL hacerlo le diremos que compruebe ahí la variable `is_walking`.
+* Al hacerlo le diremos que compruebe ahí la variable `is_walking`.
 * Solo tenemos que crearla y cambiarla cuando caminemos o dejemos de caminar:directamente los :
 
 ```gdscript
+@export var is_walking := false
+
 # Actualizamos los espacios de mezcla al detectar un movimiento
 if direction != Vector2.ZERO: 
 	animation_tree.set("parameters/Idle/blend_position", direction)
