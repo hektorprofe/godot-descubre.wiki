@@ -769,7 +769,7 @@ Preparamos el script de movimiento:
 ```gdscript
 extends CharacterBody2D
 
-@export var speed = 250
+@export var speed = 200
 
 func move():
 	# Recuperamos un vector normalizado en base a las cuatro direcciones
@@ -800,7 +800,7 @@ Preparamos la primera animación:
 ```gdscript
 extends CharacterBody2D
 
-@export var speed = 250
+@export var speed = 200
 @onready var animator: AnimationPlayer = $AnimationPlayer
 
 # Preparamos una máquina de estados
