@@ -728,8 +728,17 @@ func _on_Timer_timeout():
 # 33. **Efectos de sonido**
 _Enseñar a utilizar el plugin `gdfxr` para generar, guardar y reproducir sonidos._
 
+* Instalar el paquete gdfxr, acitvarlo, crear varios sonidos y **Guardarlos como**.
+* Añadir un `AudioStreamPlayer` y asignarle el efecto de sonido asignarles los efectos de sonido.
+* El código para la reproducción es muy simple:
+
 ```gdscript
+$AudioStreamPlayer.play()
 ```
+
+* Podemos ver la diferencia respecto al `AudioStreamPlayer2D`, que tiene posicionamiento.
+* Si el reproductor está situado en un nodo a la izquierda del viewport escucharemos el sonido por ese lado.
+* Pero si está situado a la derecha lo escucharemos por el otro altavoz.
 
 # 34. **Animaciones con código**
 _Configurar una animación de movimiento en diferentes direcciones con código._
