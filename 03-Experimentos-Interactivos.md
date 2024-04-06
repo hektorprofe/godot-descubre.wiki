@@ -761,7 +761,7 @@ _Implementar una capa de colisiones sobre le tilemap_
 ```gdscript
 ```
 
-# 39. **Navegación con Agentes 2D**
+# 39. **Navegación con Agentes**
 _Implementar un movimiento a una celda al hacer clic_
 
 https://www.youtube.com/watch?v=DkAmGxRuCk4
