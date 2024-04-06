@@ -927,7 +927,7 @@ func move():
 
 * En la siguiente lección veremos como automatizar todavía más este sistema.
 
-# 36. **Animaciones con transiciones**
+# 36. **Animaciones condicionadas**
 _Realizar el cambio de estados automáticamente usando transiciones._
 
 ```gdscript
