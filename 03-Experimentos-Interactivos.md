@@ -754,7 +754,7 @@ Preparamos el personaje:
 * Creamos un `CharacterBody2D` y le cambiamos el nombre a `Personaje`.
 * Le añadimos un `Sprite2D` con todo el `spritesheet` y `Texture` en `Nearest` al ser pixel art.
 * En el `Sprite2D` activamos la `Region` y activamos la cuadrícula para seleccionar los 16 sprites.
-* Necesitaremos establecer un offset en el spritesheet como en la siguiente imagen:
+* Nota: __Si usamos la versión con ropa__ necesitaremos establecer un offset en el spritesheet:
 
 ![anim0](https://github.com/hcosta/godot-descubre/assets/748822/947c5eba-da05-4a69-8cd6-f1ddc11c33d9)
 
