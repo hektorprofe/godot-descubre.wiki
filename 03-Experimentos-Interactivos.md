@@ -855,28 +855,26 @@ _Sustituir la animación por código con una máquina de estados en un Animation
 ```gdscript
 ```
 
-# 36. **Cuadrículas con Tilemaps**
+# 36. **Animaciones con transiciones**
+_Realizar el cambio de estados automáticamente usando transiciones._
+
+```gdscript
+```
+
+# 37. **Cuadrículas con Tilemaps**
 _Aprender sobre estos nodos y como nos facilitan trabajar con cuadriculas, detectar posición del mouse y posición de la cuadricula._
 
 ```gdscript
 ```
 
-# 37. **Escenarios con Tilemaps**
+# 38. **Escenarios con Tilemaps**
 _Dibujar un escenario utilizando las herramientas de diseño de Tiles._
 
 ```gdscript
 ```
 
-# 38. **Colisiones con Tilemaps**
+# 39. **Colisiones con Tilemaps**
 _Implementar una capa de colisiones sobre le tilemap_
-
-```gdscript
-```
-
-# 39. **Navegación con Agentes**
-_Implementar un movimiento a una celda al hacer clic_
-
-https://www.youtube.com/watch?v=DkAmGxRuCk4
 
 ```gdscript
 ```
