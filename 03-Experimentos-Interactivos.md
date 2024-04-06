@@ -928,10 +928,54 @@ func move():
 * En la siguiente lección veremos como automatizar todavía más este sistema.
 
 # 36. **Animaciones condicionadas**
-_Realizar el cambio de estados automáticamente usando transiciones._
+_Realizar el cambio de estados automáticamente usando condiciones._
+
+* Anteriormente hemos visto cómo configurar un árbol de animaciones con una máquina de estados manejada mediante código.
+* En esta lección os voy a enseñar cómo automatizar todavía más nuestra máquina de estados utilizando condicionantes.
+* Al hacerlo no necesitaremos decirle explícitamente qué animación debe reproducir sino que lo determinará automáticamente.
+
+Configurando las transiciones:
+
+* Empezaremos creando una transición del estado `Start` a `Idle`, ésta se ejecutará automáticamente al principio.
+
+![anim1](https://github.com/hcosta/godot-descubre/assets/748822/526d5866-5e7a-4ba3-867c-48ca9b36466f)
+
+* A continuación vamos a crear otra transición de `Idle` a `Walk`.
+* El modo será automático y la condición una expresión `is_walking`.
+* Añadiremos otra transición de vuelta a `Idle` con la expresión `not is_walking`.
+
+![anim2](https://github.com/hcosta/godot-descubre/assets/748822/7d759ba1-0275-4f9e-affa-e946cd9fbf1e)
+
+* A continuación estableceremos el `AdvancedExpresionBaseNode` como nuestro `CharacterBody2D`.
+* AL hacerlo le diremos que compruebe ahí la variable `is_walking`.
+* Solo tenemos que crearla y cambiarla cuando caminemos o dejemos de caminar:directamente los :
 
 ```gdscript
+# Actualizamos los espacios de mezcla al detectar un movimiento
+if direction != Vector2.ZERO: 
+	animation_tree.set("parameters/Idle/blend_position", direction)
+	animation_tree.set("parameters/Walk/blend_position", direction)
+	# Activamos la transición al estado caminar
+	is_walking = true
+else:
+	# O la desactivamos para volver al estado parado
+	is_walking = false
 ```
+
+* Esto incluso se puede simplificar en una sola línea:
+
+```gdscript
+# Actualizamos los espacios de mezcla al detectar un movimiento
+if direction != Vector2.ZERO: 
+	animation_tree.set("parameters/Idle/blend_position", direction)
+	animation_tree.set("parameters/Walk/blend_position", direction)
+
+# Establecemos la transición dependiendo de la longitud del vector dirección	
+is_walking = direction.length()
+```
+
+* El resultado final es el mismo pero tiene una ventaja clave.
+* En lugar de hacer código dependiente de los estados del árbol de animaciones, ahora es el árbol de animaciones quien depende de nuestro código y eso nos da un control total a la hora de manejar el sistema de animaciones.
 
 # 37. **Cuadrículas con Tilemaps**
 _Aprender sobre estos nodos y como nos facilitan trabajar con cuadriculas, detectar posición del mouse y posición de la cuadricula._
