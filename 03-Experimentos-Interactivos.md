@@ -731,13 +731,13 @@ _Enseñar a utilizar el plugin `gdfxr` para generar, guardar y reproducir sonido
 ```gdscript
 ```
 
-# 34. **Animación con propiedades**
+# 34. **Animaciones con código**
 _Crear una animación de bola rebotando usando el animador de propiedades de Godot._
 
 ```gdscript
 ```
 
-# 35. **Animación con spritesheet**
+# 35. **Animaciones con árboles**
 _Crear una animación para un personaje usando spritesheets._
 
 ```gdscript
