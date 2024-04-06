@@ -855,7 +855,6 @@ func animate():
 				Vector2.RIGHT: animator.play("walk_right")
 ```
 
-* Para que la animación se ejecute más rápido podemos escalar la `speed_scale` del animador a `1.5`.
 * En este punto tenemos un personaje animado en cuatro direcciones.
 
 # 35. **Animaciones con árboles**
