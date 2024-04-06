@@ -732,13 +732,13 @@ _Enseñar a utilizar el plugin `gdfxr` para generar, guardar y reproducir sonido
 ```
 
 # 34. **Animaciones con código**
-_Crear una animación de bola rebotando usando el animador de propiedades de Godot._
+_Configurar una animación de movimiento en diferentes direcciones con código._
 
 ```gdscript
 ```
 
 # 35. **Animaciones con árboles**
-_Crear una animación para un personaje usando spritesheets._
+_Sustituir la animación por código con una máquina de estados en un AnimationTree._
 
 ```gdscript
 ```
@@ -762,7 +762,7 @@ _Implementar una capa de colisiones sobre le tilemap_
 ```
 
 # 39. **Navegación con Agentes 2D**
-_Implementar un movimiento a una celda_
+_Implementar un movimiento a una celda al hacer clic_
 
 https://www.youtube.com/watch?v=DkAmGxRuCk4
 
