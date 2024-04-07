@@ -801,7 +801,7 @@ Preparamos la primera animación:
 extends CharacterBody2D
 
 @export var speed = 200
-@onready var animator: AnimationPlayer = $AnimationPlayer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer  # conservar para evitar bugs
 
 # Preparamos una máquina de estados
 enum PlayerState {IDLE, WALK}
@@ -900,7 +900,7 @@ Configurando el script:
 extends CharacterBody2D
 
 @export var speed = 200
-
+@onready var animation_player: AnimationPlayer = $AnimationPlayer  # conservar para evitar bugs
 @onready var animation_tree: AnimationTree = $AnimationTree
 
 func _physics_process(delta: float):
