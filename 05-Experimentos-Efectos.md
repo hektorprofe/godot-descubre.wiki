@@ -218,78 +218,73 @@ _Configurar partículas para simular el fuego de una antorcha._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/37060b2a-a2dd-4822-af65-5648e71d1553)
 
-# 69. **Efecto de Latido**
-
-Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
-
-```gdscript
-```
-
-# 70. **Efecto de Desvanecimiento**
-
-Hacer que un objeto se desvanezca lentamente hasta desaparecer.
-
-```gdscript
-```
-
-# 71. **Efecto de Explosión**
+# 69. **Efecto de Explosión**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
 ```gdscript
 ```
 
-# 72. **Efecto de Luz Mágica**
+# 70. **Efecto de Teletransporte**
 
-```gdscript
-```
-
-# 73. **Efecto de Teletransporte**
-
-Usar partículas para si
 Usar partículas para simular un personaje que se teletransporta.
 
 ```gdscript
 ```
 
-# 74. **Efecto de Ola**
+# 71. **Efecto de ????**
+
+```gdscript
+```
+
+# 72. **Efecto de ????**
+
+```gdscript
+```
+
+# 73. **Animación de Latido**
+
+Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
+
+```gdscript
+```
+
+# 74. **Animación de Desvanecimiento**
+
+Hacer que un objeto se desvanezca lentamente hasta desaparecer.
+
+```gdscript
+```
+
+# 75. **Animación de Ola**
 
 Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
 
 ```gdscript
 ```
 
-# 75. **Efecto de Burbujas**
-
-Generar burbujas que suben por la pantalla.
-
-```gdscript
-```
-
 Crear un haz de luz mágico con partículas brillantes.
 
-# 76. **Efecto de Cascada**
-
-Simular el flujo de agua con partículas.
-
-```gdscript
-```
-
-# 77. **Efecto de ????**
-
-```gdscript
-```
-
-# 78. **Animación de Puerta**
+# 76. **Animación de Puerta**
 
 Animar una puerta que se abre y se cierra.
 
 ```gdscript
 ```
 
-# 79. **Animación de Rebote**
+# 77. **Animación de Rebote**
 
 Hacer que un objeto rebote cuando toca los bordes de la pantalla.
+
+```gdscript
+```
+
+# 78. **Animación de ????**
+
+```gdscript
+```
+
+# 79. **Animación de ????**
 
 ```gdscript
 ```
