@@ -980,10 +980,84 @@ is_walking = direction.length()
 * En lugar de hacer código dependiente de los estados del árbol de animaciones, ahora es el árbol de animaciones quien depende de nuestro código y eso nos da un control total a la hora de manejar el sistema de animaciones.
 
 # 37. **Cuadrículas con Tilemaps**
-_Aprender sobre estos nodos y como nos facilitan trabajar con cuadriculas, detectar posición del mouse y posición de la cuadricula._
+
+_En este lección vamos a aprender a manejar el escenario usando cuadriculas con el nodo Tilemap._
+
+* Añadimos un Tilemap en la parte superior del escenario, lo configuramos a 64x64.
+* Si no se ve el preview hacer clic en la escena y ya se vera bien las líneas.
+* Añadirle un script para determinar la posición de clic y la celda:
 
 ```gdscript
+extends TileMap
+
+func _input(event):
+	if event.is_action_pressed("ui_click"):
+		# Obtiene la posición del mouse relativa al TileMap
+		var mouse_pos = get_local_mouse_position()  
+		# Convierte la posición del mundo a coordenadas del mapa (celda)
+		var clicked_cell = local_to_map(mouse_pos)  
+		print("Posición clicada: ", mouse_pos)
+		print("Celda clicada: ", clicked_cell)
 ```
+
+* Es difícil hacernos una idea de lo que esta ocurriendo asi que vamos a debugear la cuadrícula dibujándola:
+
+```gdscript
+@export var debug := false
+
+func _draw():
+	if debug:
+		var viewport_size = get_viewport_rect().size
+		var tile_size = tile_set.tile_size
+		
+		# Color de la cuadrícula, gris claro
+		var color = Color(0.3, 0.3, 0.3)  
+		
+		# Dibujar líneas verticales
+		for x in range(0, viewport_size.x, tile_size.x):
+			draw_line(Vector2(x, 0), Vector2(x, viewport_size.y), color)
+
+		# Dibujar líneas horizontales
+		for y in range(0, viewport_size.y, tile_size.y):
+			draw_line(Vector2(0, y), Vector2(viewport_size.x, y), color)
+```
+
+![anim1](https://github.com/hcosta/godot-descubre/assets/748822/3278ee2e-9ec8-4dd8-81af-b1772c6a1166)
+
+* Con el debug en marcha ya es más fácil hacernos una idea de qué está manejando el nodo Tilemap.
+* Pero aún podemos ir más un paso más allá y debugear la coordenada exacta de cada celda en base a su columna y fila.
+
+```gdscript
+@export var debug_font : Font
+
+func _input(event):
+	if event.is_action_pressed("ui_text_indent"):
+		debug = not debug
+		queue_redraw() # Llamar de nuevo al método draw al presionar tab
+
+	# ...
+
+func _draw():
+	if debug:
+		# ...
+
+		# Color del texto negro y tamaño en píxeles
+		var text_color = Color(0, 0, 0) 
+		var text_size = 16
+
+		# Dibujar el texto
+		for x in range(0, viewport_size.x, tile_size.x):
+			for y in range(0, viewport_size.y, tile_size.y):
+				 # Centrar el texto en la celda
+				var cell_position = Vector2(x, y + tile_size.y/2 + text_size/2)
+				var column = x / tile_size.x
+				var row = y / tile_size.y
+				# Formatea los números como strings de dos dígitos
+				var text = "(%0d,%0d)" % [column, row]  
+				draw_string(debug_font, cell_position, text, 1, tile_size.x, 16, text_color)
+```
+
+![anim2](https://github.com/hcosta/godot-descubre/assets/748822/9da4ec54-bf1e-43e3-b423-3fab6364bc69)
 
 # 38. **Escenarios con Tilemaps**
 _Dibujar un escenario utilizando las herramientas de diseño de Tiles._
