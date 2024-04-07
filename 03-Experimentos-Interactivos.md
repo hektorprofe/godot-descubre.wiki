@@ -1054,7 +1054,7 @@ func _draw():
 				var row = y / tile_size.y
 				# Formatea los números como strings de dos dígitos
 				var text = "(%0d,%0d)" % [column, row]  
-				draw_string(debug_font, cell_position, text, 1, tile_size.x, 16, text_color)
+				draw_string(debug_font, cell_position, text, 1, tile_size.x, text_size, text_color)
 ```
 
 ![anim2](https://github.com/hcosta/godot-descubre/assets/748822/9da4ec54-bf1e-43e3-b423-3fab6364bc69)
