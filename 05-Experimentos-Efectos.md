@@ -249,7 +249,7 @@ Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
 ```gdscript
 ```
 
-# 74. **Animación de Desvanecimiento**
+# 74. **Animación Desvanecimiento**
 
 Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 
