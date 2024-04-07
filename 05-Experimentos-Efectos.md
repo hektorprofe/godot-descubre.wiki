@@ -242,7 +242,7 @@ Usar partículas para simular un personaje que se teletransporta.
 ```gdscript
 ```
 
-# 73. **Animación de Latido**
+# 73. **Animación Latido**
 
 Hacer que un objeto escale hacia adentro y hacia afuera para simular un latido.
 
@@ -256,7 +256,7 @@ Hacer que un objeto se desvanezca lentamente hasta desaparecer.
 ```gdscript
 ```
 
-# 75. **Animación de Ola**
+# 75. **Animación Ola**
 
 Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
 
@@ -265,41 +265,41 @@ Crear un efecto de ola que mueve una serie de objetos arriba y abajo.
 
 Crear un haz de luz mágico con partículas brillantes.
 
-# 76. **Animación de Puerta**
+# 76. **Animación Puerta**
 
 Animar una puerta que se abre y se cierra.
 
 ```gdscript
 ```
 
-# 77. **Animación de Rebote**
+# 77. **Animación Rebote**
 
 Hacer que un objeto rebote cuando toca los bordes de la pantalla.
 
 ```gdscript
 ```
 
-# 78. **Animación de ????**
+# 78. **Animación ????**
 
 ```gdscript
 ```
 
-# 79. **Animación de ????**
+# 79. **Animación ????**
 
 ```gdscript
 ```
 
-# 80. **Animación de ????**
+# 80. **Animación ????**
 
 ```gdscript
 ```
 
-# 81. **Animación de ????**
+# 81. **Animación ????**
 
 ```gdscript
 ```
 
-# 82. **Animación de ????**
+# 82. **Animación ????**
 
 ```gdscript
 ```
