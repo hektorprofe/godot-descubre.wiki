@@ -791,8 +791,12 @@ Preparamos la primera animación:
 * Le damos a que cree las pistas y se creará una barra de animación en la parte inferior.
 * Como tenemos 4 animaciones vamos a crear 4 key frames cambiando los cuatro `frame` en el tiempo.
 * Podemos establecer el ajuste a `0.25` segundos para que la animación completa dure 1 segundo.
-* Muy importante 1: **Activamos el MODO DE ACTUALIZACIÓN** a `discreto` para evitar interpolaciones.
-* Muy importante 2: **Activamos el LOOP** para que se repitan al finalizar.
+* Muy importante 1: **Podemos cambiar el orden Quieto-Caminar-Quieto-Caminar** para más fluidez:
+
+![anim5](https://github.com/hcosta/godot-descubre/assets/748822/43af910c-7923-4d0d-9b6d-f5a2a52c0e76)
+
+* Muy importante 2: **Activamos el MODO DE ACTUALIZACIÓN** a `discreto` para evitar interpolaciones.
+* Muy importante 3: **Activamos el LOOP** para que se repitan al finalizar.
 
 ![anim1](https://github.com/hcosta/godot-descubre/assets/748822/7b6f449e-1207-43b3-bb1d-6736b98c32e1)
 
