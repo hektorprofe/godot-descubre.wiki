@@ -828,10 +828,10 @@ func animate():
 	match state:
 		# Si estamos parados detenemos el animador
 		PlayerState.IDLE: 
-			animator.stop()
+			animation_player.stop()
 		# Si estamos andando reproducimos la animación correspondiente 
 		PlayerState.WALK: 
-			animator.play("walk_down")
+			animation_player.play("walk_down")
 ```
 
 Finalizamos las animaciones y adaptamos la máquina de estados:
@@ -845,14 +845,14 @@ func animate():
 	match state:
 		# Si estamos parados detenemos el animador
 		PlayerState.IDLE: 
-			animator.stop()
+			animation_player.stop()
 		# Si estamos andando reproducimos la animación correspondiente 
 		PlayerState.WALK: 
 			match velocity.normalized():
-				Vector2.UP: animator.play("walk_up")
-				Vector2.DOWN: animator.play("walk_down")
-				Vector2.LEFT: animator.play("walk_left")
-				Vector2.RIGHT: animator.play("walk_right")
+				Vector2.UP: animation_player.play("walk_up")
+				Vector2.DOWN: animation_player.play("walk_down")
+				Vector2.LEFT: animation_player.play("walk_left")
+				Vector2.RIGHT: animation_player.play("walk_right")
 ```
 
 * En este punto tenemos un personaje animado en cuatro direcciones.
