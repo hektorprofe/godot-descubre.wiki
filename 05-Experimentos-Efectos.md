@@ -279,7 +279,9 @@ Hacer que un objeto rebote cuando toca los bordes de la pantalla.
 ```gdscript
 ```
 
-# 78. **Animación ????**
+# 78. **Animación Cambio Escena**
+
+Crear una transición al cambiar entre escenas y añadirlo al efecto de teletransporte.
 
 ```gdscript
 ```
