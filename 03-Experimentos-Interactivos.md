@@ -1062,6 +1062,84 @@ func _draw():
 
 ![anim2](https://github.com/hcosta/godot-descubre/assets/748822/9da4ec54-bf1e-43e3-b423-3fab6364bc69)
 
+* Refactorizar el código final para hacerlo más entendible y escalable:
+
+```gdscript
+extends TileMap
+
+@export var debug := false
+@export var debug_font : Font
+@export var draw_mouse_cell : bool
+@export var draw_character_cell : bool
+@export var character : CharacterBody2D
+
+var selected_mouse_cell := Vector2()
+var current_character_cell := Vector2()
+
+func _process(delta):
+	# Actualiza la celda actual bajo el personaje
+	current_character_cell = local_to_map(character.position)
+	queue_redraw() # Solicita redibujar el TileMap
+
+func _input(event):
+	toggle_debug_mode(event) # Cambia el modo de depuración
+	check_mouse_click(event) # Verifica si se hizo clic y actualiza la celda seleccionada
+
+func toggle_debug_mode(event):
+	# Alterna el modo de depuración con una tecla
+	if event.is_action_pressed("ui_text_indent"):
+		debug = not debug
+		queue_redraw() # Solicita redibujar para aplicar cambios de depuración
+
+func check_mouse_click(event):
+	# Detecta clics y actualiza la celda seleccionada
+	if event.is_action_pressed("ui_click"):
+		var mouse_pos = get_local_mouse_position()
+		var clicked_cell = local_to_map(mouse_pos)
+		# Imprime información de la celda
+		print_cell_info(mouse_pos, clicked_cell) if debug else null
+		selected_mouse_cell = clicked_cell
+		queue_redraw()
+
+func print_cell_info(mouse_pos, cell):
+	# Imprime información sobre la celda clicada
+	print("Posición clicada: ", mouse_pos)
+	print("Celda clicada", cell, " Columna: ", cell.x, " Fila: ", cell.y)
+
+func _draw():
+	# Dibuja elementos de depuración y resalta celdas según corresponda
+	draw_debug_grid_and_text() if debug else null
+	highlight_cell(selected_mouse_cell, Color(1, 0, 0, 0.5)) if draw_mouse_cell else null
+	highlight_cell(current_character_cell, Color(1, 1, 0, 0.5)) if draw_character_cell else null
+
+func draw_debug_grid_and_text():
+	# Dibuja la cuadrícula de depuración y etiquetas de celdas
+	var viewport_size = get_viewport_rect().size
+	var tile_size = tile_set.tile_size
+	draw_grid(viewport_size, tile_size, Color(0.3, 0.3, 0.3))
+	draw_grid_text(viewport_size, tile_size, debug_font, 16, Color(0, 0, 0))
+
+func draw_grid(viewport_size, tile_size, color):
+	# Dibuja líneas de cuadrícula
+	for x in range(0, viewport_size.x, tile_size.x):
+		draw_line(Vector2(x, 0), Vector2(x, viewport_size.y), color)
+	for y in range(0, viewport_size.y, tile_size.y):
+		draw_line(Vector2(0, y), Vector2(viewport_size.x, y), color)
+
+func draw_grid_text(viewport_size, tile_size, font, text_size, color):
+	# Dibuja coordenadas de celdas como texto
+	for x in range(0, viewport_size.x, tile_size.x):
+		for y in range(0, viewport_size.y, tile_size.y):
+			var cell_position = Vector2(x, y + tile_size.y/2 + text_size/2)
+			var text = "(%02d,%02d)" % [x / tile_size.x, y / tile_size.y]
+			draw_string(font, cell_position, text, 1, tile_size.x, text_size, color)
+
+func highlight_cell(cell, color):
+	# Resalta una celda específica
+	var cell_position = map_to_local(cell) - Vector2(tile_set.tile_size.x/2, tile_set.tile_size.y/2)
+	draw_rect(Rect2(cell_position, tile_set.tile_size), color, true)
+```
+
 # 38. **Seguimiento de celdas**
 
 _En esta lección continuaremos el ejemplo anterior para identificar y debugear celdas especificas._
