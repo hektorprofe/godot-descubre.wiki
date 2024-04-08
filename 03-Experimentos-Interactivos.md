@@ -1222,10 +1222,82 @@ _Implementar una capa de colisiones sobre le tilemap_
 ```
 
 # 41. **Navegación con Agentes**
+
 _Mover el personaje a una posición de la escena al hacer clic teniendo en cuenta las colisiones._
 
+* Añadir un `NavigationRegion2D` con el `TileMap` en su interior.
+* Ahora sobre el viewport creamos los polígonos y le damos a `Crear polígono de Navegación` para que genere el área de movimiento del agente. Esto hay que repetirlo si modifamos el tamaño del escenario o añadimos colisiones en el Tilemap tal como veremos en un futuro experimento.
+* Añadir al personaje un nodo `NavigationAgent2D`
+* Añadir una variable para controlar si se alcanza el punto de destino:
 ```gdscript
+@export var is_target_reached:= true
 ```
+* Configurar las dos formas de movernos:
+```gdscript
+func _physics_process(delta: float):
+	if not is_target_reached:
+		move_agent()
+	else:
+		move()
+```
+* Cuando presionamos el raton buscar la posición a la que movernos y establecerla como destino del agente:
+```gdscript
+func _input(event):
+	if event.is_action_pressed("ui_click"):
+		# Mover al personaje donde se hace clic
+		var mouse_pos = get_global_mouse_position()
+		navigation_agent_2d.target_position = mouse_pos
+		is_target_reached = false
+```
+* Programar la función de movimiento del agente, que es prácticamente calcada a una función de movimiento normal:
+```gdscript
+func move_agent():
+	# Recuperamos un vector normalizado en base a la siguiente posición del agente
+	var direction := (navigation_agent_2d.get_next_path_position() - global_position).normalized()
+	
+	# Actualizamos los espacios de mezcla al detectar un movimiento
+	if direction != Vector2.ZERO: 
+		animation_tree.set("parameters/Idle/blend_position", direction)
+		animation_tree.set("parameters/Walk/blend_position", direction)
+		
+	# Establecemos la animación a partir de la longitud del vector dirección	
+	is_walking = direction.length()
+	
+	# Establecemos la velocidad y movemos al personaje
+	velocity = direction * speed
+	move_and_slide()
+```
+* Configuramos una señal en el agente `target_reached` para establecer el fin del movimiento automático:
+```gdscript
+func _on_navigation_agent_2d_target_reached() -> void:
+	is_target_reached = true
+```
+* Podemos reducir el `Path Desired Distance` a `1` y el `Target Desired Distance` a `2` para que no se pase de largo en la cantidad de movimiento y activar el `Debug > Enabled` para visualizar una línea hasta el destino.
+
+![animation3-gif](https://github.com/hcosta/godot-descubre/assets/748822/74ca54be-7e34-45df-963d-0b720220089c)
+
+* Si queremos que el personaje se desplace hasta justo el centro de la celda podemos rectificar la posición recuperando la posición de la celda y sumando el offset hasta el centro:
+
+```gdscript
+func _input(event):
+	if event.is_action_pressed("ui_click"):
+		# Obtener la posición del clic del ratón en coordenadas del mundo
+		var mouse_pos = get_global_mouse_position()
+		# Convertir esa posición a coordenadas locales del TileMap
+		var local_mouse_pos = tile_map.to_local(mouse_pos)
+		# Obtener las coordenadas de la celda donde se hizo clic
+		var clicked_cell = tile_map.local_to_map(local_mouse_pos)
+		# Convertir las coordenadas de la celda de vuelta a coordenadas del mundo
+		var cell_center_world_pos = tile_map.map_to_local(clicked_cell)
+		# Mover el NavigationAgent2D al centro de la celda clicada
+		navigation_agent_2d.target_position = cell_center_world_pos
+		is_target_reached = false
+```
+
+![animation4-gif](https://github.com/hcosta/godot-descubre/assets/748822/7dc9ef6a-d56a-4367-8545-aa7431fe8155)
+
+* Lo que hemos hecho es un movimiento libre pero también es posible realizar un movimiento basado en cuadricula.
+* Sin embargo para hacerlo se necesita implementar un algoritmo de navegación llamado [AStarGrid2](https://docs.godotengine.org/es/4.x/classes/class_astargrid2d.html). Noy voy a enseñarlo en esta serie porque su uso es más avanzado y requiere desarrollar mucha lógica personalizada, me lo reservo para un futuro curso.
 
 # 42. **Cambio de escenas**
 _Crear un script que cambie entre escenas al ocurrir algún evento concreto._
