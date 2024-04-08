@@ -1062,6 +1062,10 @@ func _draw():
 
 ![anim2](https://github.com/hcosta/godot-descubre/assets/748822/9da4ec54-bf1e-43e3-b423-3fab6364bc69)
 
+# 38. **Seguimiento de celdas**
+
+_En esta lección continuaremos el ejemplo anterior para identificar y debugear celdas especificas._
+
 * Lo último que quiero hacer es resaltar la celda actual sobre la que el ratón haga clic:
 
 ```gdscript
@@ -1127,20 +1131,26 @@ func _draw():
 
 * Repasad a fuego este experimento porque lo que os he enseñado es la base para crear videojuegos basados en retículas cuadradas, isométricas y hexagonales.
 
-# 38. **Escenarios con Tilemaps**
+# 39. **Escenarios con Tilemaps**
 _Dibujar un escenario utilizando las herramientas de diseño de Tiles._
 
 ```gdscript
 ```
 
-# 39. **Colisiones con Tilemaps**
+# 40. **Colisiones con Tilemaps**
 _Implementar una capa de colisiones sobre le tilemap_
 
 ```gdscript
 ```
 
-# 40. **Cambio de escenas**
-_Crear un script que cambie entre escenas al occurir algún evento concreto._
+# 41. **Navegación con Agentes**
+_Mover el personaje a una posición de la escena al hacer clic teniendo en cuenta las colisiones._
+
+```gdscript
+```
+
+# 42. **Cambio de escenas**
+_Crear un script que cambie entre escenas al ocurrir algún evento concreto._
 
 ```gdscript
 extends Node
@@ -1162,16 +1172,4 @@ func _input(event):
 
 func change_scene(scene_path: String): 
     get_tree().change_scene(scene_path)
-```
-
-# 41. **Interpolación básica**
-_Introducir el uso de tweens con el movimiento de un nodo a una posición._
-
-```gdscript
-```
-
-# 42. **Transición entre escenas**
-_Suavizar el cambio entre escenas utilizando una transición con tweens._
-
-```gdscript
 ```
