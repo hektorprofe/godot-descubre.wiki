@@ -1137,7 +1137,7 @@ _Dibujar un escenario utilizando las herramientas de diseño de Tiles._
 ```gdscript
 ```
 
-# 40. **Colisiones con Tilemaps**
+# 40. **Colisiones en Tilemaps**
 _Implementar una capa de colisiones sobre le tilemap_
 
 ```gdscript
