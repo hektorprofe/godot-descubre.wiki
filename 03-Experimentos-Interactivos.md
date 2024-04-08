@@ -1209,19 +1209,7 @@ func highlight_cell(cell, color):
 
 * Repasad a fuego este experimento porque lo que os he enseñado es la base para crear videojuegos basados en retículas cuadradas, isométricas y hexagonales.
 
-# 39. **Escenarios con Tilemaps**
-_Dibujar un escenario utilizando las herramientas de diseño de Tiles._
-
-```gdscript
-```
-
-# 40. **Colisiones en Tilemaps**
-_Implementar una capa de colisiones sobre le tilemap_
-
-```gdscript
-```
-
-# 41. **Navegación con Agentes**
+# 39. **Navegación con Agente**
 
 _Mover el personaje a una posición de la escena al hacer clic teniendo en cuenta las colisiones._
 
@@ -1298,6 +1286,18 @@ func _input(event):
 
 * Lo que hemos hecho es un movimiento libre pero también es posible realizar un movimiento basado en cuadricula.
 * Sin embargo para hacerlo se necesita implementar un algoritmo de navegación llamado [AStarGrid2](https://docs.godotengine.org/es/4.x/classes/class_astargrid2d.html). Noy voy a enseñarlo en esta serie porque su uso es más avanzado y requiere desarrollar mucha lógica personalizada, me lo reservo para un futuro curso.
+
+# 40. **Escenarios con Tilemaps**
+_Dibujar un escenario utilizando las herramientas de diseño de Tiles._
+
+```gdscript
+```
+
+# 41. **Colisiones en Tilemaps**
+_Implementar una capa de colisiones sobre le tilemap_
+
+```gdscript
+```
 
 # 42. **Cambio de escenas**
 _Crear un script que cambie entre escenas al ocurrir algún evento concreto._
