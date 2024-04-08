@@ -1285,7 +1285,7 @@ func _input(event):
 ![animation4-gif](https://github.com/hcosta/godot-descubre/assets/748822/7dc9ef6a-d56a-4367-8545-aa7431fe8155)
 
 * Lo que hemos hecho es un movimiento libre pero también es posible realizar un movimiento basado en cuadricula.
-* Sin embargo para hacerlo se necesita implementar un algoritmo de navegación llamado [AStarGrid2](https://docs.godotengine.org/es/4.x/classes/class_astargrid2d.html). Noy voy a enseñarlo en esta serie porque su uso es más avanzado y requiere desarrollar mucha lógica personalizada, me lo reservo para un futuro curso.
+* Sin embargo para hacerlo se necesita implementar un algoritmo de navegación llamado [AStarGrid2D](https://docs.godotengine.org/es/4.x/classes/class_astargrid2d.html). No voy a enseñarlo en esta serie porque su uso es más avanzado y requiere desarrollar mucha lógica personalizada, me lo reservo para un futuro curso centrado en algun videojuego basado en cuadrícula.
 
 # 40. **Escenarios con Tilemaps**
 _Dibujar un escenario utilizando las herramientas de diseño de Tiles._
