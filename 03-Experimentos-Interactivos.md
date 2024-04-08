@@ -1062,6 +1062,73 @@ func _draw():
 
 ![anim2](https://github.com/hcosta/godot-descubre/assets/748822/9da4ec54-bf1e-43e3-b423-3fab6364bc69)
 
+# 38. **Seguimiento de celdas**
+
+_En esta lección continuaremos el ejemplo anterior para identificar y debugear celdas especificas._
+
+* Lo último que quiero hacer es resaltar la celda actual sobre la que el ratón haga clic:
+
+```gdscript
+@export var draw_mouse_cell : bool
+
+var selected_mouse_cell := Vector2()
+
+func _input(event):
+	# ...
+		
+	if event.is_action_pressed("ui_click"):
+		# ...
+		
+		# Establecer celda que clicamos
+		selected_mouse_cell = clicked_cell
+		queue_redraw() # llamar de nuevo al método draw
+
+func _draw():
+	if debug:
+		# ...
+		
+		# Si queremos dibujar la celda seleccionada
+		if draw_mouse_cell:
+			# Convertir coordenadas de celda a posición local
+			var cell_position = map_to_local(selected_mouse_cell) - Vector2(tile_size.x/2, tile_size.y/2)
+			# Color rojo semitransparente para resaltar
+			var highlight_color = Color(1, 0, 0, 0.5)  
+			
+			# Dibuja un rectángulo sobre la celda actual
+			draw_rect(Rect2(cell_position, tile_size), highlight_color, true)
+```
+
+![anim3](https://github.com/hcosta/godot-descubre/assets/748822/34b9afb4-5ba4-4e7b-80cf-efe70a9f5305)
+
+* Y aplicando esta lógica incluso podemos resaltar la celda sobre la que se esta moviendo el personaje en todo momento, solo tenemos que resaltar la celda en función de su posición en lugar de la posición del mouse:
+
+```gdscript
+@export var draw_character_cell : bool
+@export var character : CharacterBody2D
+
+var current_character_cell := Vector2()
+
+func _process(delta):
+	current_character_cell = local_to_map(character.position)
+	queue_redraw() # llamar de nuevo al método draw
+
+func _draw():
+	if debug:
+		# ...
+
+		# Si queremos dibujar la celda bajo el personaje
+		if draw_character_cell:
+			# Convertir coordenadas de celda a posición local
+			var cell_position = map_to_local(current_character_cell) - Vector2(tile_size.x/2, tile_size.y/2)
+			# Color amarillo semitransparente para resaltar
+			var highlight_color = Color(1, 1, 0, 0.5)  
+			
+			# Dibuja un rectángulo sobre la celda actual
+			draw_rect(Rect2(cell_position, tile_size), highlight_color, true)
+```
+
+![anim4](https://github.com/hcosta/godot-descubre/assets/748822/3550035e-e30c-4a6a-a496-a0edc3f9d93e)
+
 * Refactorizar el código final para hacerlo más entendible y escalable:
 
 ```gdscript
@@ -1139,73 +1206,6 @@ func highlight_cell(cell, color):
 	var cell_position = map_to_local(cell) - Vector2(tile_set.tile_size.x/2, tile_set.tile_size.y/2)
 	draw_rect(Rect2(cell_position, tile_set.tile_size), color, true)
 ```
-
-# 38. **Seguimiento de celdas**
-
-_En esta lección continuaremos el ejemplo anterior para identificar y debugear celdas especificas._
-
-* Lo último que quiero hacer es resaltar la celda actual sobre la que el ratón haga clic:
-
-```gdscript
-@export var draw_mouse_cell : bool
-
-var selected_mouse_cell := Vector2()
-
-func _input(event):
-	# ...
-		
-	if event.is_action_pressed("ui_click"):
-		# ...
-		
-		# Establecer celda que clicamos
-		selected_mouse_cell = clicked_cell
-		queue_redraw() # llamar de nuevo al método draw
-
-func _draw():
-	if debug:
-		# ...
-		
-		# Si queremos dibujar la celda seleccionada
-		if draw_mouse_cell:
-			# Convertir coordenadas de celda a posición local
-			var cell_position = map_to_local(selected_mouse_cell) - Vector2(tile_size.x/2, tile_size.y/2)
-			# Color rojo semitransparente para resaltar
-			var highlight_color = Color(1, 0, 0, 0.5)  
-			
-			# Dibuja un rectángulo sobre la celda actual
-			draw_rect(Rect2(cell_position, tile_size), highlight_color, true)
-```
-
-![anim3](https://github.com/hcosta/godot-descubre/assets/748822/34b9afb4-5ba4-4e7b-80cf-efe70a9f5305)
-
-* Y aplicando esta lógica incluso podemos resaltar la celda sobre la que se esta moviendo el personaje en todo momento, solo tenemos que resaltar la celda en función de su posición en lugar de la posición del mouse:
-
-```gdscript
-@export var draw_character_cell : bool
-@export var character : CharacterBody2D
-
-var current_character_cell := Vector2()
-
-func _process(delta):
-	current_character_cell = local_to_map(character.position)
-	queue_redraw() # llamar de nuevo al método draw
-
-func _draw():
-	if debug:
-		# ...
-
-		# Si queremos dibujar la celda bajo el personaje
-		if draw_character_cell:
-			# Convertir coordenadas de celda a posición local
-			var cell_position = map_to_local(current_character_cell) - Vector2(tile_size.x/2, tile_size.y/2)
-			# Color amarillo semitransparente para resaltar
-			var highlight_color = Color(1, 1, 0, 0.5)  
-			
-			# Dibuja un rectángulo sobre la celda actual
-			draw_rect(Rect2(cell_position, tile_size), highlight_color, true)
-```
-
-![anim4](https://github.com/hcosta/godot-descubre/assets/748822/3550035e-e30c-4a6a-a496-a0edc3f9d93e)
 
 * Repasad a fuego este experimento porque lo que os he enseñado es la base para crear videojuegos basados en retículas cuadradas, isométricas y hexagonales.
 
