@@ -1310,7 +1310,7 @@ Diseñar un escenario utilizando los tiles en Godot._
 
 * Una vez lo tengamos veremos que al ejecutar el juego ya no se debugea la información de nuestra cuadrícula, esto
 es porque el tilemap se dibuja por encima, para solucionarlo podemos crear otro nodo de tipo `Node2D` como hijo del `TileMap` con el nombre `TileMapDebug`. 
-* Ahora vamos a desconectar el script del `TileMap` y lo vamos a añadir al `TileMapDebug`, cambiando el `extends` a un `Node2D` y creando una referencia a su nodo padre `TileMap`, ejecutando de él las funciones como `local_to_map``, etc.
+* Nota (Este paso deberia haberlo arreglado con anterioridad): Ahora vamos a desconectar el script del `TileMap` y lo vamos a añadir al `TileMapDebug`, cambiando el `extends` a un `Node2D` y creando una referencia a su nodo padre `TileMap`, ejecutando de él las funciones como `local_to_map``, etc.
 
 ```gdscript
 extends Node2D  # <--- 
