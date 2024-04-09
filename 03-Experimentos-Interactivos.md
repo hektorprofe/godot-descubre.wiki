@@ -1288,17 +1288,169 @@ func _input(event):
 * Lo que hemos hecho es un movimiento libre pero también es posible realizar un movimiento basado en cuadricula.
 * Sin embargo para hacerlo se necesita implementar un algoritmo de navegación llamado [AStarGrid2D](https://docs.godotengine.org/es/4.x/classes/class_astargrid2d.html). No voy a enseñarlo en esta serie porque su uso es más avanzado y requiere desarrollar mucha lógica personalizada, me lo reservo para un futuro curso centrado en algun videojuego basado en cuadrícula.
 
-# 40. **Escenarios con Tilemaps**
-_Dibujar un escenario utilizando las herramientas de diseño de Tiles._
+# 40. Escenarios con Tilemaps
 
-```gdscript
+Diseñar un escenario utilizando los tiles en Godot._
+
+* Vamos a diseñar un escenario utilizando las herramientas que nos proveen los Tilemaps.
+* Os voy a facilitar una imagen `overworld.png` que contiene un tileset de un mundo, descardlo abajo.
+* Lo primero es borrar el nodo `ParallaxBackground`, ya no lo necesitaremos, crearemos el diseño en `Tilemap`.
+* Seleccionamos el nodo `TileMap` y vamos a la sección `TileSet` de la barra inferior.
+* Le damos a `+` en la parte inferior y creamos un `Atlas` a partir de la imagen `overworld.png`.
+* Configuramos el tamaño de la región a `64x64` y manteniendo la tecla `Control` seleccionaremos el `Tileset` completo para que permita utilizar todos los cuadros como tiles:
+
+![imagen0](https://github.com/hcosta/godot-descubre/assets/748822/7ffd506f-b4f2-4d5e-b9f3-f38efa2d8790)
+
+* Ahora debemos empezar a dibujar las capas del escenario en el apartado `Layers` del `TileMap`.
+* A la primera capa le daremos el nombre `Fondo `.
+* Vamos al apartado `TileMap` en barra inferior y utilizamos las herramientas de dibujo para crear un prado verde con algun lago en una esquina o lo que queráis, esto solo serán elementos de fondo.
+* Podemos hacerlo seleccionando el primer tile (cuadro verde), dibujando los cuadros uno a uno o trazando rectángulos.
+
+![imagen1](https://github.com/hcosta/godot-descubre/assets/748822/01a806a8-675b-41ff-89d2-c0689999ec15)
+
+* Una vez lo tengamos veremos que al ejecutar el juego ya no se debugea la información de nuestra cuadrícula, esto
+es porque el tilemap se dibuja por encima, para solucionarlo podemos crear otro nodo de tipo `Node2D` como hijo del `TileMap` con el nombre `TileMapDebug`. 
+* Ahora vamos a desconectar el script del `TileMap` y lo vamos a añadir al `TileMapDebug`, cambiando el `extends` a un `Node2D` y creando una referencia a su nodo padre `TileMap`, ejecutando de él las funciones como `local_to_map``, etc.
+
+```
+extends Node2D  # <--- 
+
+@export var debug := false
+@export var debug_font : Font
+@export var draw_mouse_cell : bool
+@export var draw_character_cell : bool
+
+@onready var character: CharacterBody2D = $"../../../CharacterBody2D" # <--- 
+@onready var tile_map: TileMap = $".." # <--- 
+
+var selected_mouse_cell := Vector2()
+var current_character_cell := Vector2()
+
+func _process(delta):
+	# Actualiza la celda actual bajo el personaje
+	current_character_cell = tile_map.local_to_map(character.position)
+	queue_redraw() # Solicita redibujar el TileMap
+
+func _input(event):
+	toggle_debug_mode(event) # Cambia el modo de depuración
+	check_mouse_click(event) # Verifica si se hizo clic y actualiza la celda seleccionada
+
+func toggle_debug_mode(event):
+	# Alterna el modo de depuración con una tecla
+	if event.is_action_pressed("ui_text_indent"):
+		debug = not debug
+		queue_redraw() # Solicita redibujar para aplicar cambios de depuración
+
+func check_mouse_click(event):
+	# Detecta clics y actualiza la celda seleccionada
+	if event.is_action_pressed("ui_click"):
+		var mouse_pos = get_local_mouse_position()
+		var clicked_cell = tile_map.local_to_map(mouse_pos)
+		
+		# Imprime información de la celda
+		print_cell_info(mouse_pos, clicked_cell) if debug else null
+		selected_mouse_cell = clicked_cell
+		queue_redraw()
+
+func print_cell_info(mouse_pos, cell):
+	# Imprime información sobre la celda clicada
+	print("Posición clicada: ", mouse_pos)
+	print("Celda clicada", cell, " Columna: ", cell.x, " Fila: ", cell.y)
+
+func _draw():
+	# Dibuja elementos de depuración y resalta celdas según corresponda
+	draw_debug_grid_and_text() if debug else null
+	highlight_cell(selected_mouse_cell, Color(1, 0, 0, 0.5)) if draw_mouse_cell else null
+	highlight_cell(current_character_cell, Color(1, 1, 0, 0.5)) if draw_character_cell else null
+
+func draw_debug_grid_and_text():
+	# Dibuja la cuadrícula de depuración y etiquetas de celdas
+	var viewport_size = get_viewport_rect().size
+	var tile_size = tile_map.tile_set.tile_size
+	draw_grid(viewport_size, tile_size, Color(0.3, 0.3, 0.3))
+	draw_grid_text(viewport_size, tile_size, debug_font, 16, Color(0, 0, 0))
+
+func draw_grid(viewport_size, tile_size, color):
+	# Dibuja líneas de cuadrícula
+	for x in range(0, viewport_size.x, tile_size.x):
+		draw_line(Vector2(x, 0), Vector2(x, viewport_size.y), color)
+	for y in range(0, viewport_size.y, tile_size.y):
+		draw_line(Vector2(0, y), Vector2(viewport_size.x, y), color)
+
+func draw_grid_text(viewport_size, tile_size, font, text_size, color):
+	# Dibuja coordenadas de celdas como texto
+	for x in range(0, viewport_size.x, tile_size.x):
+		for y in range(0, viewport_size.y, tile_size.y):
+			var cell_position = Vector2(x, y + tile_size.y/2 + text_size/2)
+			var text = "(%02d,%02d)" % [x / tile_size.x, y / tile_size.y]
+			draw_string(font, cell_position, text, 1, tile_size.x, text_size, color)
+
+func highlight_cell(cell, color):
+	# Resalta una celda específica
+	var cell_position = tile_map.map_to_local(cell) - Vector2(tile_map.tile_set.tile_size.x/2, tile_map.tile_set.tile_size.y/2)
+	draw_rect(Rect2(cell_position, tile_map.tile_set.tile_size), color, true)
 ```
 
-# 41. **Colisiones en Tilemaps**
-_Implementar una capa de colisiones sobre le tilemap_
+* Una vez tengamos el `Debug` funcionando vamos a añadir más capas por encima de nuestro `TileMap`, por ejemplo una capa llamada `Fondo Adornos` que por defecto aparecerá por encima del `Fondo`. 
+* Si volvemos al `TileMap` ahora podemos dibujar flores y pequeñas piedras selecionando dicha capa, añadid solo elementos que el personaje pueda pisar, dejad los márgenes de la escena libres por ahora.
 
-```gdscript
-```
+![imagen2](https://github.com/hcosta/godot-descubre/assets/748822/2d28a31a-0319-4411-bddc-3e502e890877)
+
+* Ahora vamos a añadir una nueva capa llamada `Obstáculos`, esta capa la vamos a utilizar de límite para que el personaje no pueda cruzar la zona. Lo haremos con árboles, troncos y piedras grandes:
+
+![imagen3](https://github.com/hcosta/godot-descubre/assets/748822/8ffbe290-5dd1-450e-98f3-1794f75d9605)
+
+* Como véis la clave consiste en dibujar primero las capas del fondo y luego ir añadiendo más por encima.
+* En la próxima práctica acabaremos de pulir el experimento añadiendo las colisiones.
+
+# Colisiones en Tilemaps
+
+_Implementar las colisiones entre el personaje, los obstáculos, edificios, etc._.
+
+* Para añadir colisiones a nuestro `TileMap` el primer paso es crear una capa de físicas `Physics Layers` en el propio `TileSet`, para ello lo tenemos que desplegarlo.
+* Una vez añadida iremos al apartado `TileSet > Pintar` y en `Propiedades de Pintura` seleccionaremos `Capa de Fisica 0`.
+* Ahora podremos pintar sobre los tiles las áreas de colisión que queramos. Dibujad áreas a la piedra, al árbol y a la casa, pero dejad la puerta de la casa libre:
+
+![imagen5](https://github.com/hcosta/godot-descubre/assets/748822/a5d671c9-9981-42b4-887f-7d14e066b823)
+
+* Ahora añadimos una `CollisionShape2D` circular al personaje, de `20px` justo en su centro, esto es importante:
+
+![imagen6](https://github.com/hcosta/godot-descubre/assets/748822/fa0e476f-826a-4452-ae02-f36058adf884)
+
+* Y listo, las colisiones están implementadas y podemos movernos con las teclas por el escenario:
+
+![animation7-gif](https://github.com/hcosta/godot-descubre/assets/748822/f814b80b-0abe-4543-8ecb-4de7eabdf739)
+
+* Por defecto el `CharacterBody2D` detecta cuando hay alguna colisión cuerpos físicos en los tiles y ahí sucede la magia.
+* Sin embargo nuestro agente de navegación no funcionará correctamente en este punto.
+* Para que funcione necesitamos que la `NavigationRegion2D` detecte los tiles con físicas y genere una malla de navegación específica.
+* Si presionamos el botón "Crear polígono de navegación" no funcionará porque éste solo detecta colisiones en la primera capa del `TileMap`.
+* En otras palabras, necesitamos establecer al principio de todo la capa `Obstáculos` para que concuerde con la primera posición:
+
+![imagen8](https://github.com/hcosta/godot-descubre/assets/748822/bd84cdca-5da8-4b55-b40e-4eb2553c6e5e)
+
+* EL problema es que al hacerlo dejaremos de ver los obstáculos en la pantalla. Podemos arreglar esto dibujando la capa `Obstáculos` por encima de las otras aunque realmente sea la primera. 
+* Esto lo conseguiremos cambiando el `Z-Index` de cada capa manualmente, por ejemplo `Obstáculos - 2`, `Fondo - 0`, `Fondo Adornos - 1`:
+
+![imagen9](https://github.com/hcosta/godot-descubre/assets/748822/13d4a24c-5d56-4812-8051-37ff6a2a5b95)
+
+* Dado que hemos cambiado la profundidad de dibujado de las capas vamos a configurar al personaje para que se dibuje por encima de ellas estableciendo al `CharacterBody2D` un `Ordering > Z-Index` más alto, por ejemplo de `10`.
+* En este punto si seleccionamos el `NavigationRegion2D` y `Recreamos el polígono de navegación` veremos que se crea una región por la que se puede mover el personaje al hacer clic.
+
+![imagen10](https://github.com/hcosta/godot-descubre/assets/748822/0e090111-466c-439b-a33a-79c60077b0d5)
+
+* Si probamos el juego nuestro personaje se quedará atorado en las esquinas de las colisiones:
+
+![animation11](https://github.com/hcosta/godot-descubre/assets/748822/1daabe78-b4a9-439d-a07c-0ee92c83d81e)
+
+* Para solucionarlo vamos a configurar el radio de los agentes de navegación del `NavigationRegion2D > Agents` a `20px`, lo mismo que mide el círculo de nuestra colisión.
+* Volvemos a `recrear el polígono de navegación`, ahora se verá que queda menos espacio entre los tiles:
+
+![imagen12](https://github.com/hcosta/godot-descubre/assets/748822/d3f42ba5-1858-46cf-bb43-2bc00f5c6b38)
+
+* ¡Y problema solucionado!
+
+![animation12](https://github.com/hcosta/godot-descubre/assets/748822/2542f071-d84e-4815-b559-d27b953892e5)
 
 # 42. **Cambio de escenas**
 _Crear un script que cambie entre escenas al ocurrir algún evento concreto._
