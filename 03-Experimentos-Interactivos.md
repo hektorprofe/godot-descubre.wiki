@@ -988,6 +988,7 @@ _En este lección vamos a aprender a manejar el escenario usando cuadriculas con
 
 * Añadimos un Tilemap en la parte superior del escenario, lo configuramos a 64x64.
 * Si no se ve el preview hacer clic en la escena y ya se vera bien las líneas.
+* Vamos a crearle un nodo hijo `TileMapDebug` para debugear diferentes situaciones.
 * Añadirle un script para determinar la posición de clic y la celda:
 
 ```gdscript
