@@ -1261,7 +1261,7 @@ func move_agent():
 func _on_navigation_agent_2d_target_reached() -> void:
 	is_target_reached = true
 ```
-* Podemos reducir el `Path Desired Distance` a `1` y el `Target Desired Distance` a `2` para que no se pase de largo en la cantidad de movimiento y activar el `Debug > Enabled` para visualizar una línea hasta el destino.
+* Podemos reducir el `Path Desired Distance` a `5` para que no se pase de largo en la cantidad de movimiento y activar el `Debug > Enabled` para visualizar una línea hasta el destino.
 
 ![animation3-gif](https://github.com/hcosta/godot-descubre/assets/748822/74ca54be-7e34-45df-963d-0b720220089c)
 
