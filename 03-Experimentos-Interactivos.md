@@ -1312,7 +1312,7 @@ Diseñar un escenario utilizando los tiles en Godot._
 es porque el tilemap se dibuja por encima, para solucionarlo podemos crear otro nodo de tipo `Node2D` como hijo del `TileMap` con el nombre `TileMapDebug`. 
 * Ahora vamos a desconectar el script del `TileMap` y lo vamos a añadir al `TileMapDebug`, cambiando el `extends` a un `Node2D` y creando una referencia a su nodo padre `TileMap`, ejecutando de él las funciones como `local_to_map``, etc.
 
-```
+```gdscript
 extends Node2D  # <--- 
 
 @export var debug := false
