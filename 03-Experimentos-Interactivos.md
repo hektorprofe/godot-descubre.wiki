@@ -740,7 +740,32 @@ $AudioStreamPlayer.play()
 * Si el reproductor está situado en un nodo a la izquierda del viewport escucharemos el sonido por ese lado.
 * Pero si está situado a la derecha lo escucharemos por el otro altavoz.
 
-# 34. **Animaciones con código**
+# 34. **Cambio de escenas**
+_Crear un script que cambie entre escenas al ocurrir algún evento concreto._
+
+```gdscript
+extends Node
+
+func _ready():
+    # Esto asegura que el nodo no sea eliminado al cambiar de escena.
+    if is_inside_tree():
+        get_tree().root.add_child(self)
+        self.owner = get_tree().root
+
+func _input(event):
+    if event is InputEventKey and event.pressed:
+        if event.scancode == KEY_F1:
+            change_scene("res://Scene1.tscn")
+        elif event.scancode == KEY_F2:
+            change_scene("res://Scene2.tscn")
+        elif event.scancode == KEY_F3:
+            change_scene("res://Scene3.tscn")
+
+func change_scene(scene_path: String): 
+    get_tree().change_scene(scene_path)
+```
+
+# 35. **Animaciones con código**
 _Configurar una animación de movimiento en diferentes direcciones con código._
 
 Preparamos el fondo:
@@ -860,7 +885,7 @@ func animate():
 
 * En este punto tenemos un personaje animado en cuatro direcciones.
 
-# 35. **Animaciones con árboles**
+# 36. **Animaciones con árboles**
 _Sustituir la animación por código con una máquina de estados en un AnimationTree._
 
 Configurar un árbol de animación:
@@ -930,7 +955,7 @@ func move():
 
 * En la siguiente lección veremos como automatizar todavía más este sistema.
 
-# 36. **Animaciones condicionadas**
+# 37. **Animaciones condicionadas**
 _Realizar el cambio de estados automáticamente usando condiciones._
 
 * Anteriormente hemos visto cómo configurar un árbol de animaciones con una máquina de estados manejada mediante código.
@@ -982,7 +1007,7 @@ is_walking = direction.length()
 * El resultado final es el mismo pero tiene una ventaja clave.
 * En lugar de hacer código dependiente de los estados del árbol de animaciones, ahora es el árbol de animaciones quien depende de nuestro código y eso nos da un control total a la hora de manejar el sistema de animaciones.
 
-# 37. **Cuadrículas con Tilemaps**
+# 38. **Cuadrículas con Tilemaps**
 
 _En este lección vamos a aprender a manejar el escenario usando cuadriculas con el nodo Tilemap._
 
@@ -1063,7 +1088,7 @@ func _draw():
 
 ![anim2](https://github.com/hcosta/godot-descubre/assets/748822/9da4ec54-bf1e-43e3-b423-3fab6364bc69)
 
-# 38. **Seguimiento de celdas**
+# 39. **Seguimiento de celdas**
 
 _En esta lección continuaremos el ejemplo anterior para identificar y debugear celdas especificas._
 
@@ -1210,7 +1235,7 @@ func highlight_cell(cell, color):
 
 * Repasad a fuego este experimento porque lo que os he enseñado es la base para crear videojuegos basados en retículas cuadradas, isométricas y hexagonales.
 
-# 39. **Navegación con Agente**
+# 40. **Navegación con Agente**
 
 _Mover el personaje a una posición de la escena al hacer clic teniendo en cuenta las colisiones._
 
@@ -1288,7 +1313,7 @@ func _input(event):
 * Lo que hemos hecho es un movimiento libre pero también es posible realizar un movimiento basado en cuadricula.
 * Sin embargo para hacerlo se necesita implementar un algoritmo de navegación llamado [AStarGrid2D](https://docs.godotengine.org/es/4.x/classes/class_astargrid2d.html). No voy a enseñarlo en esta serie porque su uso es más avanzado y requiere desarrollar mucha lógica personalizada, me lo reservo para un futuro curso centrado en algun videojuego basado en cuadrícula.
 
-# 40. Escenarios con Tilemaps
+# 41. Escenarios con Tilemaps
 
 Diseñar un escenario utilizando los tiles en Godot._
 
@@ -1403,7 +1428,7 @@ func highlight_cell(cell, color):
 * Como véis la clave consiste en dibujar primero las capas del fondo y luego ir añadiendo más por encima.
 * En la próxima práctica acabaremos de pulir el experimento añadiendo las colisiones.
 
-# 41. Colisiones en Tilemaps
+# 42. Colisiones en Tilemaps
 
 _Implementar las colisiones entre el personaje, los obstáculos, edificios, etc._.
 
@@ -1452,27 +1477,5 @@ _Implementar las colisiones entre el personaje, los obstáculos, edificios, etc.
 
 ![animation12](https://github.com/hcosta/godot-descubre/assets/748822/2542f071-d84e-4815-b559-d27b953892e5)
 
-# 42. **Cambio de escenas**
-_Crear un script que cambie entre escenas al ocurrir algún evento concreto._
-
-```gdscript
-extends Node
-
-func _ready():
-    # Esto asegura que el nodo no sea eliminado al cambiar de escena.
-    if is_inside_tree():
-        get_tree().root.add_child(self)
-        self.owner = get_tree().root
-
-func _input(event):
-    if event is InputEventKey and event.pressed:
-        if event.scancode == KEY_F1:
-            change_scene("res://Scene1.tscn")
-        elif event.scancode == KEY_F2:
-            change_scene("res://Scene2.tscn")
-        elif event.scancode == KEY_F3:
-            change_scene("res://Scene3.tscn")
-
-func change_scene(scene_path: String): 
-    get_tree().change_scene(scene_path)
-```
+* Espero que os haya gustado esta introducción a los Tilemaps y la navegación con agentes.
+* Con esto acabamos el capítulo de experimentos interactivos y damos paso a uno de experimentos con interfaces gráficas, os espero!
