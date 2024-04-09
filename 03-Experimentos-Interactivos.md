@@ -1403,7 +1403,7 @@ func highlight_cell(cell, color):
 * Como véis la clave consiste en dibujar primero las capas del fondo y luego ir añadiendo más por encima.
 * En la próxima práctica acabaremos de pulir el experimento añadiendo las colisiones.
 
-# Colisiones en Tilemaps
+# 41. Colisiones en Tilemaps
 
 _Implementar las colisiones entre el personaje, los obstáculos, edificios, etc._.
 
