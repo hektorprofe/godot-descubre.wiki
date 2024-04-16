@@ -225,19 +225,23 @@ Mostrar una explosión de partículas cuando un objeto es golpeado.
 ```gdscript
 ```
 
-# 60. **Efecto de Teletransporte**
+# 60. **Animación de Latido**
 
-Usar partículas para simular un personaje que se teletransporta.
-
-```gdscript
-```
-
-# 61. **Efecto de ????**
+Lorem.
 
 ```gdscript
 ```
 
-# 62. **Efecto de ????**
+# 61. **Efecto de Rebote**
+
+Lorem.
+
+```gdscript
+```
+
+# 62. **Efecto de Puerta**
+
+Lorem.
 
 ```gdscript
 ```
