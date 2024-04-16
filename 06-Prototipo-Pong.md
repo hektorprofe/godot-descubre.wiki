@@ -1,6 +1,6 @@
 Simplemente controlas paletas que mueven de arriba a abajo para rebotar una bola. Es el más sencillo en términos de mecánicas y gráficos.
 
-# 01. Historia
+# 63. Historia
 
 Bienvenidos a la primera unidad de esta serie gratuita sobre videojuegos Arcade aquí en Hektor Profe. 
 
@@ -16,7 +16,7 @@ Se convirtió en una sensación cultural, apareciendo en bares y arcades, y conv
 
 A lo largo de las próximas lecciones aprenderás paso a paso a recrear tu propia versión de este histórico juego con un enemigo controlado por la CPU.
 
-# 02. Recursos
+# 64. Recursos
 
 Estudiar un diseño en Krita para entender los tamaños con los siguientes elementos:
 
@@ -27,13 +27,13 @@ Estudiar un diseño en Krita para entender los tamaños con los siguientes eleme
 * Sprite para la bola
 * Fuente marcador (Micro5 Regular) https://fonts.google.com/specimen/Micro+5
 
-# 03. Escena
+# 65. Escena
 
 * Crear el proyecto `Neon Pong` y la escena principal `Pong`.
 * Establecer el tamaño estudiado en el diseño: `1280x720` a la ventana.
 * Añadir el Sprite2D `Background` para el fondo y descentrarlo en `Offset`.
 
-# 04. Paredes
+# 66. Paredes
 
 * Crear dos nodos `StaticBody2D` (`TopWall` y `BottomWall`) cada uno con un `CollisionShape2D` rectangular que ocupe la parte superior e inferior:
 
@@ -43,7 +43,7 @@ Estudiar un diseño en Krita para entender los tamaños con los siguientes eleme
 
 ![image](https://github.com/hcosta/godot-arcades/assets/748822/ceb3051d-6ddb-4ced-b281-9e7a658a7309)
 
-# 05. Palas
+# 67. Palas
 
 * Creamos un Nodo llamado `PlayerPaddle` tipo `RigidBody2D` con 2 hijos `Sprite2D` y `CollisionShape2D` (Segmento). Le asignamos el sprite `Paddle_1.png` y le damos la forma de colisión muy fina (esto reducirá las posibilidades de que la bola se quede atrapada verticalmente entre la pala y la pared):
 
@@ -78,7 +78,7 @@ func _physics_process(delta):
 
 ![image](https://github.com/hcosta/godot-arcades/assets/748822/fb745509-237f-400b-b2bd-3dfa56a19203)
 
-# 06. Bola
+# 68. Bola
 
 * Creamos un nodo tipo `CharacterBody2D` llamado `Ball` con 2 hijos `Sprite2D` y `CollisionShape2D` circular (importante).
 * ¿Por qué un `CharacterBody2D` si en realidad nuestro personaje es la paleta? Pues porque como explica la definición del tipo: `Se trata de un cuerpo físico 2D especializado en personajes movidos mediante scripts de código`. Antes de Godot 4 este tipo se llamaba cuerpo cinemático `KinematicBody2D` pero ha sido simplificado para llamarlo simplemente cuerpo de personaje. Este Nodo contiene funciones internas para detectar colisiones y realizar movimientos que nos vendrán muy bien al trabajar con físicas.
@@ -138,7 +138,7 @@ func _physics_process(delta):
 
 * Con esto la jugabilidad central del juego está programada.
 
-# 07. Enemigo
+# 69. Enemigo
 
 ```gdscript
 # EnemyPaddle.gd
@@ -157,7 +157,7 @@ func _physics_process(delta: float) -> void:
 
 ![pong3](https://github.com/hcosta/godot-arcades/assets/748822/96d6b1be-754d-4bb7-8359-6d9cb8753e18)
 
-# 08. Bucle de Juego
+# 70. Bucle de Juego
 
 * El bucle de juego es el proceso repetitivo que mantiene la jugabilidad en marcha. En este aso es muy simple porque tiene la duración de una ronda. Cada ronda acaba cuando un jugador marca punto y a continuación empieza la siguiente ronda.
 * Al principio de cada ronda reiniciaremos la posición de la bola y las palas para empezar la partida. Para hacerlo automáticamente vamos a crear un Nodo `Timer` en la escena que nos sirva de temporizador para iniciar el juego, lo podemos llamar `GameTimer`:
@@ -222,7 +222,7 @@ func _on_enemy_scored(body: Node2D) -> void:
 
 ![pong4](https://github.com/hcosta/godot-arcades/assets/748822/f064db69-5d30-422e-8e93-02f7b7c1d911)
 
-# 09. Interfaz Gráfica
+# 71. Interfaz Gráfica
 
 * Nuestra interfaz gráfica es muy simple, solo tendremos dos marcadores de puntos, uno para cada jugador.
 * Creamos dos Nodos de tipo `Label` llamados `PlayerPoints` y `EnemyPoints`, con un texto inicial `0` en cada uno y centramos el texto `Horizontal Align > Center`.
@@ -273,7 +273,7 @@ func _on_enemy_scored(body: Node2D) -> void:
 
 ![pong6](https://github.com/hcosta/godot-arcades/assets/748822/8ed9a4fa-d243-4712-8510-5fc2f7267670)
 
-# 10. Detalles y Efectos
+# 72. Detalles y Efectos
 
 * **Bug desplazamiento horizontal de las palas al recibir fuerzas externas**: Lo solucionaremos almacenando la posición inicial y rectificándola en cada fotograma para ambas palas:
 
