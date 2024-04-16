@@ -151,46 +151,8 @@ Mostrar una lista de puntuaciones altas en pantalla.
 
 Recoger información del usuario con LineEdit y mostrarla en pantalla.
 
-# 52. **UI animada AnimationPlayer**
-
-Crear una animación para la aparición de un menú.
-
-# 53. **Cambio Dinámico de Escenas**
-
-Usar botones para cambiar entre múltiples escenas.
-
-# 54. **Popup de Información**
-
-Mostrar una ventana emergente con información o ayuda.
-
-# 55. **Ajustes Sonido con HSlider**
-
-Controlar el volumen del juego con un deslizador horizontal.
-
-# 56. **Selector Personaje TextureRect**
-
-Elegir un personaje de varios mostrados en pantalla.
-
-# 57. **Navegación con TabContainer**
-
-Usar pestañas para cambiar entre diferentes pantallas de configuración o menús.
-
-# 58. **Visualización Imágenes Sprite**
-
-Mostrar y cambiar imágenes en respuesta a la interacción del usuario.
-
-# 59. **Tutorial Paso a Paso**
-
-Crear una serie de pantallas de tutorial que el usuario puede avanzar.
-
-# 60. **Menú Pausa**
-
 Implementar un menú de pausa que detiene el tiempo de juego y muestra opciones.
 
-# 61. **Vista Cuadricular Elementos**
+# 52. **Elementos en GridContainer**
 
 Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
-
-# 62. **Estrellas de Calificación**
-
-Permitir a los usuarios calificar con estrellas y mostrar la calificación promedio.
