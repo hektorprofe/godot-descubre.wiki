@@ -1,4 +1,4 @@
-# 10. **Introducción a GDScript**
+# 10. **GDScript**
 
 _Escribir un script simple que imprima "¡Hola Godot!" en la consola._
 
