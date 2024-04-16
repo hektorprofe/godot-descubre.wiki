@@ -225,16 +225,16 @@ Mostrar una explosión de partículas cuando un objeto es golpeado.
 ```gdscript
 ```
 
-# 60. **Animación de Latido**
+# 60. **Efecto de Latido**
 
-Lorem.
+Usando animaciones.
 
 ```gdscript
 ```
 
 # 61. **Efecto de Rebote**
 
-Lorem.
+Usando animaciones.
 
 ```gdscript
 ```
