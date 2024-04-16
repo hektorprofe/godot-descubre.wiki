@@ -2,7 +2,7 @@ Escena con nombre `SandboxEffects.tscn` y los scripts en un directorio `scripts/
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
-# 53. **Efecto de Fondo Parallax**
+# 53. **Efecto de Parallax**
 
 _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
@@ -52,7 +52,7 @@ func _process(delta):
     scroll_offset += parallax_speed * delta
 ```
 
-# 54. **Efecto de Cielo Estrellado**
+# 54. **Efecto de Estrellas**
 
 _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
@@ -73,7 +73,7 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
         * Time > Lifetime: `60`
         * Time > Preprocess: `60`
 
-# 55. **Efecto de Estrella Fugaz**
+# 55. **Efecto de Cometa**
 
 ![vfx5](https://github.com/hcosta/godot-descubre/assets/748822/26ff3d4c-1fd0-477d-83f1-4728d0cd8463)
 
