@@ -2,7 +2,7 @@ Escena con nombre `SandboxEffects.tscn` y los scripts en un directorio `scripts/
 
 Vamos escondiendo los nodos que no usemos y yastá.
 
-# 63. **Efecto de Fondo Parallax**
+# 53. **Efecto de Fondo Parallax**
 
 _Crear un efecto de profundidad moviendo fondos a diferentes velocidades._
 
@@ -52,7 +52,7 @@ func _process(delta):
     scroll_offset += parallax_speed * delta
 ```
 
-# 64. **Efecto de Cielo Estrellado**
+# 54. **Efecto de Cielo Estrellado**
 
 _Crea una estrella que cruza el cielo nocturno dejando un rastro._
 
@@ -73,7 +73,7 @@ _Crea una estrella que cruza el cielo nocturno dejando un rastro._
         * Time > Lifetime: `60`
         * Time > Preprocess: `60`
 
-# 65. **Efecto de Estrella Fugaz**
+# 55. **Efecto de Estrella Fugaz**
 
 ![vfx5](https://github.com/hcosta/godot-descubre/assets/748822/26ff3d4c-1fd0-477d-83f1-4728d0cd8463)
 
@@ -119,7 +119,7 @@ func _process(delta: float) -> void:
         * ![image](https://github.com/hcosta/godot-descubre/assets/748822/330bbc27-27a3-4c72-8546-37da319747fe)
 * Cuanto más rápido se mueva la estrella, más largo será el rastro.
 
-# 66. **Efecto de Lluvia**
+# 56. **Efecto de Lluvia**
 
 _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.com/watch?v=p4z_j3dS5ds](https://www.youtube.com/watch?v=p4z_j3dS5ds)_
 
@@ -145,7 +145,7 @@ _Simular lluvia con el sistema de partículas. Tutorial: [https://www.youtube.co
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/de3e9c2f-c328-4b9d-b71c-b33cf7df5c38)
 
-# 67. **Efecto de Humo**
+# 57. **Efecto de Humo**
 
 _Simular humo ascendente desde una chimenea._
 
@@ -172,7 +172,7 @@ _Simular humo ascendente desde una chimenea._
     * Time > Lifetime: `2`
     * Preprocess > Lifetime: `2`
 
-# 68. **Efecto de Fuego**
+# 58. **Efecto de Fuego**
 
 _Configurar partículas para simular el fuego de una antorcha._
 
@@ -218,26 +218,26 @@ _Configurar partículas para simular el fuego de una antorcha._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/37060b2a-a2dd-4822-af65-5648e71d1553)
 
-# 69. **Efecto de Explosión**
+# 59. **Efecto de Explosión**
 
 Mostrar una explosión de partículas cuando un objeto es golpeado.
 
 ```gdscript
 ```
 
-# 70. **Efecto de Teletransporte**
+# 60. **Efecto de Teletransporte**
 
 Usar partículas para simular un personaje que se teletransporta.
 
 ```gdscript
 ```
 
-# 71. **Efecto de ????**
+# 61. **Efecto de ????**
 
 ```gdscript
 ```
 
-# 72. **Efecto de ????**
+# 62. **Efecto de ????**
 
 ```gdscript
 ```
