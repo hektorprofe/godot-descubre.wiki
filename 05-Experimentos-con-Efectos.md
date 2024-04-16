@@ -239,9 +239,9 @@ Usando animaciones.
 ```gdscript
 ```
 
-# 62. **Efecto de Puerta**
+# 62. **Efecto de Transición**
 
-Lorem.
+Usando animaciones.
 
 ```gdscript
 ```
