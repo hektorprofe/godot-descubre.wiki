@@ -218,20 +218,6 @@ _Configurar partículas para simular el fuego de una antorcha._
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/37060b2a-a2dd-4822-af65-5648e71d1553)
 
-# 59. **Efecto de Explosión**
-
-Mostrar una explosión de partículas cuando un objeto es golpeado.
-
-```gdscript
-```
-
-# 60. **Efecto de Latido**
-
-Usando animaciones.
-
-```gdscript
-```
-
 # 61. **Efecto de Rebote**
 
 Usando animaciones.
