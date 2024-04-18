@@ -765,8 +765,6 @@ func change_scene(scene_path: String):
     get_tree().change_scene(scene_path)
 ```
 
-# ================
-
 # 35. **Animaciones con código**
 _Configurar una animación de movimiento en diferentes direcciones con código._
 
