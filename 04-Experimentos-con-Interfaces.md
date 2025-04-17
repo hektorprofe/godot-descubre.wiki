@@ -134,25 +134,3 @@ func actualizar(value):
 ```
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/dec9ae22-ef61-4eef-bdc2-fd4ac0ddcd29)
-
-# 48. **Pantalla Inicio TextureButton**
-
-Crear una pantalla de inicio con botones que tienen imágenes.
-
-# 49. **Barra Progreso de Carga**
-
-Simular una barra de progreso que se llena al presionar un botón.
-
-# 50. **Tablas Puntuación ItemList**
-
-Mostrar una lista de puntuaciones altas en pantalla.
-
-# 51. **Formulario Entrada de Datos**
-
-Recoger información del usuario con LineEdit y mostrarla en pantalla.
-
-Implementar un menú de pausa que detiene el tiempo de juego y muestra opciones.
-
-# 52. **Elementos en GridContainer**
-
-Usar GridContainer para mostrar íconos o elementos seleccionables en una cuadrícula.
