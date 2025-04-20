@@ -4,4 +4,4 @@ Vídeo completo [disponible en Odysse](https://odysee.com/@hektor:3/curso-descub
 
 [![Curso Descubre Godot 4](https://github.com/user-attachments/assets/f7945ad4-4626-44da-b878-52c5f14ab135)](https://odysee.com/@hektor:3/curso-descubre-Godot-4:7)
 
-En el sidebar derecho está el guión de todas las lecciones con apuntes.
+* En el sidebar derecho está el guión de todas las lecciones con apuntes.
