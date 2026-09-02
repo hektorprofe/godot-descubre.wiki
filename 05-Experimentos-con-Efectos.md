@@ -217,17 +217,3 @@ _Configurar partículas para simular el fuego de una antorcha._
 * Le damos un tamaño como 100x100 píxeles, un `Energy` de `2.5` y modo `Add`.
 
 ![image](https://github.com/hcosta/godot-descubre/assets/748822/37060b2a-a2dd-4822-af65-5648e71d1553)
-
-# 61. **Efecto de Rebote**
-
-Usando animaciones.
-
-```gdscript
-```
-
-# 62. **Efecto de Transición**
-
-Usando animaciones.
-
-```gdscript
-```
